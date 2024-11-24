@@ -262,3 +262,70 @@ void pTranspose(Matrix *m) {
     Matrix temp = transpose(*m);
     *m = temp;
 }
+
+
+void incrementImportance(Matrix *m, int fromUser, int toUser) {
+    /* Membuat indeks matriks berdasarkan ID user (asumsi ID user dimulai dari 1) */
+    int fromIdx = fromUser - 1;
+    int toIdx = toUser - 1;
+    
+    /* Validasi indeks */
+    if (!isMatrixIdxValid(fromIdx, toIdx)) {
+        return;
+    }
+    
+    /* Increment nilai kepentingan */
+    ELMT(*m, fromIdx, toIdx) += 1;
+}
+
+int getImportanceValue(Matrix m, int fromUser, int toUser) {
+    /* Membuat indeks matriks berdasarkan ID user (asumsi ID user dimulai dari 1) */
+    int fromIdx = fromUser - 1;
+    int toIdx = toUser - 1;
+    
+    /* Validasi indeks */
+    if (!isMatrixIdxValid(fromIdx, toIdx)) {
+        return -1; // atau nilai error lainnya
+    }
+    
+    return ELMT(m, fromIdx, toIdx);
+}
+
+void displayImportanceMatrix(Matrix m) {
+    int i, j;
+    int n = ROW_EFF(m);
+    
+    // Buat separator sesuai jumlah pengguna
+    for (i = 0; i < n + 1; i++) {
+        printf("-----");
+    }
+    printf("\n");
+    
+    // Header ID
+    printf("| ID |");
+    for (i = 0; i < n; i++) {
+        printf(" %02d |", i + 1);
+    }
+    printf("\n");
+    
+    // Separator
+    for (i = 0; i < n + 1; i++) {
+        printf("-----");
+    }
+    printf("\n");
+    
+    // Isi matriks
+    for (i = 0; i < n; i++) {
+        printf("| %02d |", i + 1);
+        for (j = 0; j < n; j++) {
+            printf(" %02d |", ELMT(m, i, j));
+        }
+        printf("\n");
+    }
+    
+    // Separator penutup
+    for (i = 0; i < n + 1; i++) {
+        printf("-----");
+    }
+    printf("\n");
+}

@@ -131,4 +131,13 @@ void pTranspose(Matrix *m);
 /* I.S. m terdefinisi dan IsSquare(m) */
 /* F.S. m "di-transpose", yaitu setiap elemen m(i,j) ditukar nilainya dengan elemen m(j,i) */
 
+void incrementImportance(Matrix *m, int fromUser, int toUser);
+/* Menambah nilai kepentingan dari fromUser ke toUser sebesar 1 */
+
+int getImportanceValue(Matrix m, int fromUser, int toUser);
+/* Mendapatkan nilai kepentingan dari fromUser ke toUser */
+
+void displayImportanceMatrix(Matrix m);
+/* Menampilkan matriks dengan format sesuai spesifikasi status kepentingan */
+
 #endif
