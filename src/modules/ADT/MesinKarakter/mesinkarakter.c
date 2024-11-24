@@ -7,21 +7,28 @@
 char currentChar;
 boolean EOP;
 
-static FILE *pita;
+FILE *pita;
+boolean isFile;
 static int nilaiKembali;
 
-void START()
+void START(FILE *input, boolean file)
 {
-    pita = stdin;
+    pita = input;
+    isFile = file;
     ADV();
 }
 
 void ADV()
 {
-    nilaiKembali = fscanf(pita, "%c", &currentChar);
-    EOP = (currentChar == MARK);
-    if (EOP)
-    {
-        fclose(pita);
+    if (!isFile){
+        nilaiKembali = fscanf(pita, "%c", &currentChar);
+        EOP = (currentChar == MARK);
+    }
+    else{
+        currentChar = fgetc(pita);
+        EOP = currentChar == EOF;
+        if (EOP){
+            fclose(pita);
+        }
     }
 }
