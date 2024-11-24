@@ -1,4 +1,3 @@
-#include "../boolean.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "mesinkata.h"
@@ -116,6 +115,54 @@ Word ReadWord(){
     }
     currentWord.TabWord[currentWord.Length] = '\0';
     return currentWord;
+}
+
+int stringLength(char inputString[])
+{
+    int lengthString = 0;
+    while (inputString[lengthString] != '\0')
+    {
+        lengthString += 1;
+    }
+    return lengthString;
+}
+
+boolean wordStringCompare(Word w, char string[]){
+    if (w.Length != stringLength(string))
+    {
+        return false;
+    }
+    else
+    {
+        int i;
+        for (i = 0; i < w.Length; i++)
+        {
+            if (w.TabWord[i] != string[i])
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+boolean stringStringCompare(char string1[], char string2[]){
+    if (stringLength(string1) != stringLength(string2))
+    {
+        return false;
+    }
+    else
+    {
+        int i;
+        for (i = 0; string1[i] != 0; i++)
+        {
+            if (string1[i] != string2[i])
+            {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 char* concatCharPtr(char* dir1, char* dir2){

@@ -4,7 +4,7 @@
 #ifndef __MESINKATA_H__
 #define __MESINKATA_H__
 
-#include "../boolean.h"
+#include "../../boolean.h"
 #include "../MesinKarakter/mesinkarakter.h"
 
 #define NMax 300
@@ -59,6 +59,12 @@ void CopyLine();
 
 Word ReadWord();
 /* Mengembalikan Word yang diberikan pengguna melalui terminal */
+
+int stringLength(char inputString[]);
+
+boolean wordStringCompare(Word w, char string[]);
+
+boolean stringStringCompare(char string1[], char string2[]);
 
 char* concatCharPtr(char* dir1, char* dir2);
 
