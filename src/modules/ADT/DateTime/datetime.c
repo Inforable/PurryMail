@@ -4,6 +4,7 @@
 
 void CreateDATETIME(DATETIME *D)
 {
+    // Membuat tanggal default sebagai 01 januari 2024 00:00
     D->day = 1;
     D->month = 1;
     D->year = 2024;
@@ -76,25 +77,25 @@ int DATETIMEToMinutes(DATETIME D)
     int totalMinutes = 0;
 
     // Konversi tahun ke menit
-    for (int y = BASE_YEAR; y < D.year; y++)
+    for (int y = BASE_YEAR; y < GetYear(D); y++)
     {
         totalMinutes += (isLeapYear(y) ? 366 : 365) * 24 * 60;
     }
 
     // Konversi bulan ke menit
-    for (int m = 1; m < D.month; m++)
+    for (int m = 1; m < GetMonth(D); m++)
     {
-        totalMinutes += getDaysInMonth(m, D.year) * 24 * 60;
+        totalMinutes += getDaysInMonth(m, GetYear(D)) * 24 * 60;
     }
 
     // Konversi hari ke menit
-    totalMinutes += (D.day - 1) * 24 * 60;
+    totalMinutes += (GetDay(D) - 1) * 24 * 60;
 
     // Konversi jam ke menit
-    totalMinutes += D.hour * 60;
+    totalMinutes += GetHour(D) * 60;
 
     // Tambahkan menit
-    totalMinutes += D.minute;
+    totalMinutes += GetMinute(D);
 
     return totalMinutes;
 }
