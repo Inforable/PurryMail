@@ -184,7 +184,7 @@ boolean isValidEmailFormat(char *email)
     int len = 0;
     int TLDLen = 0;
 
-    // Check if first character is valid
+    // mengecek apakah karakter pertama valid
     if (!((email[0] >= 'a' && email[0] <= 'z') ||
           (email[0] >= 'A' && email[0] <= 'Z') ||
           (email[0] >= '0' && email[0] <= '9') ||
@@ -199,7 +199,7 @@ boolean isValidEmailFormat(char *email)
     {
         switch (state)
         {
-        case 0: // Local-part validation
+        case 0: // validasi bagian local
             if (email[i] == '@')
             {
                 if (len == 0)
@@ -270,9 +270,6 @@ boolean isValidEmailFormat(char *email)
 }
 
 void intToUserID(int id, char* userID) {
-    /* Mengkonversi ID integer ke format "USERXXX" 
-       I.S. : id adalah integer positif, userID adalah array karakter dengan ukuran minimal 8
-       F.S. : userID berisi string dalam format "USERXXX" dimana XXX adalah id dengan leading zeros */
     sprintf(userID, "USER%03d", id);
 }
 

@@ -61,11 +61,26 @@ Word ReadWord();
 /* Mengembalikan Word yang diberikan pengguna melalui terminal */
 
 int stringLength(char inputString[]);
+/* Menghitung panjang string dari array karakter
+I.S. : inputString terdefinisi dan diakhiri dengan null terminator
+F.S. : mengembalikan panjang string, yaitu jumlah karakter sebelum null terminator */
 
 boolean wordStringCompare(Word w, char string[]);
+/* Membandingkan kesamaan antara tipe Word dengan string
+I.S. : w terdefinisi, string terdefinisi dan diakhiri dengan null terminator
+F.S. : mengembalikan true jika konten Word dan string identik (panjang sama dan
+karakter-karakternya sama), mengembalikan false jika tidak */
 
 boolean stringStringCompare(char string1[], char string2[]);
+/* Membandingkan kesamaan antara dua buah string
+I.S. : string1 dan string2 terdefinisi dan diakhiri dengan null terminator
+F.S. : mengembalikan true jika kedua string identik (panjang sama dan
+karakter-karakternya sama), mengembalikan false jika tidak */
 
 char* concatCharPtr(char* dir1, char* dir2);
-
+/* Menggabungkan dua buah string
+I.S. : dir1 dan dir2 terdefinisi dan diakhiri dengan null terminator
+F.S. : mengembalikan pointer ke string baru hasil penggabungan dir1 dan dir2.
+String hasil berisi karakter-karakter dir1 diikuti karakter-karakter dir2
+dan diakhiri dengan null terminator. Memory untuk string hasil sudah dialokasi. */
 #endif
