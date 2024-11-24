@@ -1,0 +1,133 @@
+#include "datetime.h"
+#include <stdio.h>
+#include <time.h>
+
+void CreateDATETIME(DATETIME *D)
+{
+    D->day = 1;
+    D->month = 1;
+    D->year = 2024;
+    D->hour = 0;
+    D->minute = 0;
+}
+
+int GetDay(DATETIME D)
+{
+    return D.day;
+}
+
+int GetMonth(DATETIME D)
+{
+    return D.month;
+}
+
+int GetYear(DATETIME D)
+{
+    return D.year;
+}
+
+int GetHour(DATETIME D)
+{
+    return D.hour;
+}
+
+int GetMinute(DATETIME D)
+{
+    return D.minute;
+}
+
+void SetDATETIME(DATETIME *D, int day, int month, int year, int hour, int minute)
+{
+    D->day = day;
+    D->month = month;
+    D->year = year;
+    D->hour = hour;
+    D->minute = minute;
+}
+
+void BacaDATETIME(DATETIME *D)
+{
+    int year, month, day, hour, minute;
+    scanf("%d-%d-%d %d:%d", &year, &month, &day, &hour, &minute);
+    SetDATETIME(D, day, month, year, hour, minute);
+}
+
+void TulisDATETIME(DATETIME D)
+{
+    printf("%02d-%02d-%04d @ %02d.%02d", GetDay(D), GetMonth(D), GetYear(D), GetHour(D), GetMinute(D));
+}
+
+void GetCurrentDATETIME(DATETIME *D)
+{
+    time_t t = time(NULL);
+    struct tm *now = localtime(&t);
+
+    SetDATETIME(D,
+                now->tm_mday,        // day
+                now->tm_mon + 1,     // month (0-based)
+                now->tm_year + 1900, // year (counted from 1900)
+                now->tm_hour,        // hour
+                now->tm_min);        // minute
+}
+
+int DATETIMEToMinutes(DATETIME D)
+{
+    const int BASE_YEAR = 1900;
+    int totalMinutes = 0;
+
+    // Konversi tahun ke menit
+    for (int y = BASE_YEAR; y < D.year; y++)
+    {
+        totalMinutes += (isLeapYear(y) ? 366 : 365) * 24 * 60;
+    }
+
+    // Konversi bulan ke menit
+    for (int m = 1; m < D.month; m++)
+    {
+        totalMinutes += getDaysInMonth(m, D.year) * 24 * 60;
+    }
+
+    // Konversi hari ke menit
+    totalMinutes += (D.day - 1) * 24 * 60;
+
+    // Konversi jam ke menit
+    totalMinutes += D.hour * 60;
+
+    // Tambahkan menit
+    totalMinutes += D.minute;
+
+    return totalMinutes;
+}
+
+int CompareDATETIME(DATETIME D1, DATETIME D2)
+{
+    int minutes1 = DATETIMEToMinutes(D1);
+    int minutes2 = DATETIMEToMinutes(D2);
+
+    if (minutes1 < minutes2)
+        return -1;
+    if (minutes1 > minutes2)
+        return 1;
+    return 0;
+}
+
+boolean isLeapYear(int year)
+{
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+int getDaysInMonth(int month, int year)
+{
+    if (month == 4 || month == 6 || month == 9 || month == 11)
+    {
+        return 30;
+    }
+    else if (month == 2)
+    {
+        return isLeapYear(year) ? 29 : 28;
+    }
+    else
+    {
+        return 31;
+    }
+}
