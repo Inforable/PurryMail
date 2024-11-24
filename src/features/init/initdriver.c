@@ -4,7 +4,16 @@
 
 int main(){
     int pagination, important;
-    readUmumConfig("../config/umum.config", &pagination, &important);
+    ListPengguna l;
+    CreateListPengguna(&l);
+    readUmumConfig("../../../config/umum.config", &pagination, &important);
+    readPenggunaConfig("../../../config/pengguna.config", &l);
     printf("Pagination: %d\n", pagination);
     printf("Important: %d\n", important);
+    printf("Jumlah Pengguna: %d\n", ListPenggunaLength(l));
+    for (int i = 0; i < ListPenggunaLength(l); i++){
+        printf("ID: %d\n", l.contents[i].id);
+        printf("Email: %s\n", l.contents[i].email);
+        printf("Password: %s\n", l.contents[i].password);
+    }
 }
