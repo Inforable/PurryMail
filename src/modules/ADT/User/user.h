@@ -5,8 +5,9 @@
 #include "../ADT/MesinKata/mesinkata.h"
 #include "../ADT/Pengguna/listpengguna.h"
 #include "../../boolean.h"
+#include "../../features/Init/init.h"
 
-extern User* currentUser;
+extern User *currentUser;
 
 /* ********** HANDLER LOGIN/REGISTER ********** */
 boolean handleRegister(ListPengguna *l);
@@ -15,8 +16,8 @@ boolean handleRegister(ListPengguna *l);
    F.S. - jika registrasi berhasil:
           * pengguna baru ditambahkan ke l
           * mengembalikan true
-          - jika gagal: mengembalikan false 
-   Proses: 
+          - jika gagal: mengembalikan false
+   Proses:
    1. Meminta input email dan password
    2. Validasi:
       - Email belum terdaftar
@@ -31,7 +32,7 @@ boolean handleLogin(ListPengguna *l);
    F.S. - jika login berhasil:
           * currentUser terisi dengan user yang login
           * mengembalikan true
-          - jika gagal: mengembalikan false 
+          - jika gagal: mengembalikan false
    Proses:
    1. Meminta input email dan password
    2. Validasi:
@@ -65,7 +66,6 @@ boolean validateEmail(ListPengguna *l, char *email, Word emailWord);
         - Belum terdaftar (menggunakan isUserAlreadyExist)
         mengembalikan false jika tidak valid */
 
-
 boolean validatePassword(char *password);
 /* Memvalidasi password yang diinput
    I.S. password terdefinisi
@@ -88,7 +88,6 @@ boolean createAndSaveUser(ListPengguna *l, char *email, char *password);
         - Mengembalikan true jika berhasil
         - Mengembalikan false jika gagal */
 
-
 void setCurrentUser(ListPengguna *l, int userID);
 /* Mengatur user yang sedang login
    I.S. l terdefinisi, userID valid
@@ -100,7 +99,7 @@ boolean isLoggedIn();
    Mengembalikan true jika ada (currentUser != NULL)
    Mengembalikan false jika tidak ada */
 
-boolean canAccessCommand(char *command);
+boolean canAccessCommand(Word command);
 /* Mengecek apakah command dapat diakses dalam state saat ini
    I.S. command terdefinisi
    F.S. mengembalikan true jika command dapat diakses:
@@ -137,7 +136,6 @@ void displayNotLoggedInError();
 /* Menampilkan pesan error ketika mencoba mengakses fitur tanpa login
    I.S. sembarang
    F.S. Pesan error tidak login ditampilkan ke layar */
-
 
 void displayAlreadyLoggedInError();
 /* Menampilkan pesan error ketika mencoba login/register saat sudah login

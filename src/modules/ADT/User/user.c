@@ -1,7 +1,7 @@
 /* File: user.c */
 #include <stdio.h>
 #include "user.h"
-#include "../../features/Init/init.h"
+
 
 // Definisi variabel global
 User* currentUser = NULL;
