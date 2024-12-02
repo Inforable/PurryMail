@@ -1,6 +1,3 @@
-/* File: mesinkata.h */
-/* Definisi Mesin Word: Model Akuisisi Versi I */
-
 #ifndef __MESINKATA_H__
 #define __MESINKATA_H__
 
@@ -77,10 +74,23 @@ I.S. : string1 dan string2 terdefinisi dan diakhiri dengan null terminator
 F.S. : mengembalikan true jika kedua string identik (panjang sama dan
 karakter-karakternya sama), mengembalikan false jika tidak */
 
-char* concatCharPtr(char* dir1, char* dir2);
+char *concatCharPtr(char *dir1, char *dir2);
 /* Menggabungkan dua buah string
 I.S. : dir1 dan dir2 terdefinisi dan diakhiri dengan null terminator
 F.S. : mengembalikan pointer ke string baru hasil penggabungan dir1 dan dir2.
 String hasil berisi karakter-karakter dir1 diikuti karakter-karakter dir2
 dan diakhiri dengan null terminator. Memory untuk string hasil sudah dialokasi. */
+
+void wordToString(Word word, char *str);
+/* Mengkopi Word menjadi string (array of char) dengan null terminator
+   I.S. : word terdefinisi, str merupakan array karakter dengan ukuran yang cukup
+   F.S. : string str berisi kopi karakter-karakter dari word dan diakhiri dengan null terminator
+   Proses : Melakukan kopi karakter satu per satu */
+
+void stringCopy(char *dest, char *src);
+/* Menyalin string dari src ke dest
+   I.S. : src terdefinisi, dest adalah array karakter dengan ukuran yang cukup
+   F.S. : dest berisi kopi karakter-karakter dari src dan diakhiri dengan null terminator
+   Proses : Melakukan kopi karakter satu per satu sampai bertemu null terminator */
+
 #endif

@@ -192,3 +192,20 @@ char* concatCharPtr(char* dir1, char* dir2){
     
     return string3;
 }
+
+void wordToString(Word word, char* str) {
+    int i;
+    for (i = 0; i < word.Length; i++) {
+        str[i] = word.TabWord[i];
+    }
+    str[word.Length] = '\0'; // Menambahkan null terminator
+}
+
+void stringCopy(char* dest, char* src) {
+    int i = 0;
+    while (src[i] != '\0') {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\0';  // Menambahkan null terminator
+}
