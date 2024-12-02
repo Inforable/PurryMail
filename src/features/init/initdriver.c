@@ -3,14 +3,17 @@
 #include <stdlib.h>
 
 int main(){
-    int pagination, important;
+    int pagination, important, opt;
     ListPengguna l;
     ListDinEmail le;
     CreateListDinEmail(&le);
     CreateListPengguna(&l);
-    readUmumConfig("../../../config/umum.config", &pagination, &important);
-    readPenggunaConfig("../../../config/pengguna.config", &l);
-    readEmailConfig("../../../config/email.config", &le);
+    printf("1. Load\n2. Save\nOptions: "); ReadWord(); opt = wordToInt(currentWord);
+    if(opt == 1){
+        loadAll(&l, &le, &pagination, &important);
+    }else if(opt == 2){
+        saveAll(l, le, pagination, important);
+    }
     printf("Pagination: %d\n", pagination);
     printf("Important: %d\n", important);
     printf("Jumlah Pengguna: %d\n", ListPenggunaLength(l));
@@ -20,5 +23,4 @@ int main(){
         printf("Password: %s\n", l.contents[i].password);
     }
     printf("Jumlah Email: %d\n", le.neff);
-    printf("ID: %d\n", le.buffer[0].id);
 }

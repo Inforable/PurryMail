@@ -2,6 +2,7 @@
 #include "../../modules/ADT/Pengguna/listpengguna.h"
 #include "../../modules/ADT/Email/email.h"
 #include <stdio.h>
+#include <sys/stat.h>
 
 int wordToInt(Word w);
 /* Mengubah Word menjadi integer
@@ -48,3 +49,15 @@ void readPenggunaConfig(char *filename, ListPengguna *l);
      * Masukkan ke dalam ListPengguna l */
 
 void readEmailConfig(char *filename, ListDinEmail *le);
+
+void saveUmumConfig(char *filename, int pagination, int important);
+
+void savePenggunaConfig(char *filename, ListPengguna l);
+
+void saveEmailConfig(char *filename, ListDinEmail le);
+
+boolean isExist(char* dirName);
+
+void saveAll(ListPengguna l, ListDinEmail le, int pagination, int important);
+
+void loadAll(ListPengguna *l, ListDinEmail *le, int *pagination, int *important);

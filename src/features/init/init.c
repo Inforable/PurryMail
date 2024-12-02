@@ -1,5 +1,6 @@
 #include "init.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 int wordToInt(Word w){
     int i,res = 0;
@@ -112,4 +113,103 @@ void readEmailConfig(char *filename, ListDinEmail *le){
         insertEmail(le, email);
     }
     printf("Config email berhasil dibaca\n");
+}
+
+void saveUmumConfig(char *filename, int pagination, int important){
+    FILE *file = fopen(filename, "w");
+    if (file == NULL){
+        printf("File %s not found\n", filename);
+        return;
+    }
+    fprintf(file, "%d\n", pagination);
+    fprintf(file, "%d", important);
+    fclose(file);
+    printf("Config umum berhasil disimpan\n");
+}
+
+void savePenggunaConfig(char *filename, ListPengguna l){
+    FILE *file = fopen(filename, "w");
+    if (file == NULL){
+        printf("File %s not found\n", filename);
+        return;
+    }
+    int cnt = ListPenggunaLength(l);
+    fprintf(file, "%d\n", cnt);
+    for (int i = 0; i < cnt; i++){
+        fprintf(file, "%d\n", l.contents[i].id);
+        fprintf(file, "%s\n", l.contents[i].email);
+        if(i == cnt-1) fprintf(file, "%s", l.contents[i].password);
+        else fprintf(file, "%s\n", l.contents[i].password);
+    }
+    fclose(file);
+    printf("Config pengguna berhasil disimpan\n");
+}
+
+void saveEmailConfig(char *filename, ListDinEmail le){
+    FILE *file = fopen(filename, "w");
+    if (file == NULL){
+        printf("File %s not found\n", filename);
+        return;
+    }
+    int cnt = le.neff;
+    fprintf(file, "%d\n", cnt);
+    for (int i = 0; i < cnt; i++){
+        fprintf(file, "%d\n", EMAIL_ID(le.buffer[i]));
+        fprintf(file, "%d\n", SENDER_ID(le.buffer[i]));
+        fprintf(file, "%d\n", RECIPIENT_ID(le.buffer[i]));
+        fprintf(file, "%d\n", CC_RECIPIENT_ID(le.buffer[i]));
+        fprintf(file, "%s\n", DATETIMEToString(TIMESTAMP(le.buffer[i])));
+        fprintf(file, "%s\n", SUBJECT(le.buffer[i]));
+        fprintf(file, "%s\n", BODY(le.buffer[i]));
+        fprintf(file, "%d\n", REPLY_TO_ID(le.buffer[i]));
+        fprintf(file, "%d\n", IS_READ(le.buffer[i]));
+        fprintf(file, "%d\n", IS_READCC(le.buffer[i]));
+        fprintf(file, "%d\n", IS_STARRED(le.buffer[i]));
+        if(i == cnt-1) fprintf(file, "%d", IMPORTANCE(le.buffer[i]));
+        else fprintf(file, "%d\n", IMPORTANCE(le.buffer[i]));
+    }
+    fclose(file);
+    printf("Config email berhasil disimpan\n");
+}
+
+boolean isExist(char* dirName){
+    struct stat dir;
+    if (stat(dirName, &dir) == 0 && S_ISDIR(dir.st_mode)) return true;
+    else return false;
+}
+
+void saveAll(ListPengguna l, ListDinEmail le, int pagination, int important){
+    char* dirName = (char*) malloc(100 * sizeof(char));
+    printf("Masukkan nama folder penyimpanan\n");
+    Word dirWord = ReadWord();
+    for(int i = 0; i <= dirWord.Length; i++){
+        if(i==dirWord.Length) dirName[i] = '\0'; else dirName[i] = dirWord.TabWord[i];
+    }
+    if (!isExist(dirName)){
+        printf("Folder %s tidak dapat ditemukan. Akan dilakukan pembuatan %s terlebih dahulu.\n", dirName, dirName);
+        mkdir(dirName, 0777);
+        printf("Folder %s berhasil dibuat.", dirName);
+    }
+    printf("\nAnda akan melakukan penyimpanan di %s.\n", dirName);
+    saveUmumConfig(concatCharPtr(dirName, "/umum.config"), pagination, important);
+    savePenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
+    saveEmailConfig(concatCharPtr(dirName, "/email.config"), le);
+    printf("\nPenyimpanan berhasil dilakukan!\n");
+}
+
+void loadAll(ListPengguna *l, ListDinEmail *le, int *pagination, int *important){
+    char* dirName = (char*) malloc(100 * sizeof(char));
+    printf("Masukkan nama folder yang ingin dimuat\n");
+    Word dirWord = ReadWord();
+    for(int i = 0; i <= dirWord.Length; i++){
+        if(i==dirWord.Length) dirName[i] = '\0'; else dirName[i] = dirWord.TabWord[i];
+    }
+    if (!isExist(dirName)){
+        printf("\nFolder %s tidak dapat ditemukan.\n", dirName); return;
+    }
+    printf("\nAnda akan memuat data dari %s.\n", dirName);
+    readUmumConfig(concatCharPtr(dirName, "/umum.config"), pagination, important);
+    readPenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
+    readEmailConfig(concatCharPtr(dirName, "/email.config"), le);
+    printf("\nPemuatan berhasil dilakukan!\n");
 }
