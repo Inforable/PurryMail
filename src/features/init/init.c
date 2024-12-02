@@ -67,3 +67,41 @@ void readPenggunaConfig(char *filename, ListPengguna *l){
     printf("Config pengguna berhasil dibaca\n");
 }
 
+void readEmailConfig(char *filename, ListDinEmail *le){
+    int cnt;
+    Email email;
+    CreateEmail(&email);
+    FILE *file = fopen(filename, "r");
+    if (file == NULL){
+        printf("File %s not found\n", filename);
+        return;
+    }
+    STARTWORD(file, true);
+    cnt = wordToInt(currentWord);
+    for (int i = 0; i < cnt; i++){
+        ADVWORD(true);
+        EMAIL_ID(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        SENDER_ID(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        RECIPIENT_ID(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        CC_RECIPIENT_ID(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        printf("%d\n", wordToInt(currentWord));
+        ADVWORD(true);
+        cutWord(currentWord, SUBJECT(email));
+        ADVWORD(true);
+        cutWord(currentWord, BODY(email));
+        ADVWORD(true);
+        REPLY_TO_ID(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        IS_READ(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        IS_STARRED(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        IMPORTANCE(email) = wordToInt(currentWord);
+        insertEmail(le, email);
+    }
+    printf("Config email berhasil dibaca\n");
+}

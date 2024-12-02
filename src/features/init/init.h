@@ -1,5 +1,6 @@
 #include "../../modules/ADT/MesinKata/mesinkata.h"
 #include "../../modules/ADT/Pengguna/listpengguna.h"
+#include "../../modules/ADT/Email/email.h"
 #include <stdio.h>
 
 int wordToInt(Word w);
@@ -45,3 +46,5 @@ void readPenggunaConfig(char *filename, ListPengguna *l);
      * Baca email
      * Baca password
      * Masukkan ke dalam ListPengguna l */
+
+void readEmailConfig(char *filename, ListDinEmail *le);
