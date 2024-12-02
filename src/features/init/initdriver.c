@@ -20,4 +20,5 @@ int main(){
         printf("Password: %s\n", l.contents[i].password);
     }
     printf("Jumlah Email: %d\n", le.neff);
+    printf("ID: %d\n", le.buffer[0].id);
 }

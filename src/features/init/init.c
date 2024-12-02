@@ -64,12 +64,16 @@ void readPenggunaConfig(char *filename, ListPengguna *l){
         ADVWORD(true);
         cutWord(currentWord, l->contents[i].password);
     }
+    ADVWORD(true);
     printf("Config pengguna berhasil dibaca\n");
 }
 
 void readEmailConfig(char *filename, ListDinEmail *le){
     int cnt;
     Email email;
+    char datestring[19];
+    DATETIME date;
+    CreateDATETIME(&date);
     CreateEmail(&email);
     FILE *file = fopen(filename, "r");
     if (file == NULL){
@@ -88,7 +92,9 @@ void readEmailConfig(char *filename, ListDinEmail *le){
         ADVWORD(true);
         CC_RECIPIENT_ID(email) = wordToInt(currentWord);
         ADVWORD(true);
-        printf("%d\n", wordToInt(currentWord));
+        wordToString(currentWord, datestring);
+        dateTimeParser(datestring, &date);
+        TIMESTAMP(email) = date;
         ADVWORD(true);
         cutWord(currentWord, SUBJECT(email));
         ADVWORD(true);
@@ -97,6 +103,8 @@ void readEmailConfig(char *filename, ListDinEmail *le){
         REPLY_TO_ID(email) = wordToInt(currentWord);
         ADVWORD(true);
         IS_READ(email) = wordToInt(currentWord);
+        ADVWORD(true);
+        IS_READCC(email) = wordToInt(currentWord);
         ADVWORD(true);
         IS_STARRED(email) = wordToInt(currentWord);
         ADVWORD(true);
