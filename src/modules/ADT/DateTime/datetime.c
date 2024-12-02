@@ -10,6 +10,7 @@ void CreateDATETIME(DATETIME *D)
     D->year = 2024;
     D->hour = 0;
     D->minute = 0;
+    D->second = 0;
 }
 
 int GetDay(DATETIME D)
@@ -131,4 +132,54 @@ int getDaysInMonth(int month, int year)
     {
         return 31;
     }
+}
+
+void dateTimeParser(char datestring[19], DATETIME *parsedDateTime){
+    int i,res = 0;
+
+    while(datestring[i] != '-'){
+        res = res*10 + (datestring[i] - '0');
+        i++;
+    }
+    parsedDateTime->year = res;
+
+    res = 0;
+    i++;
+    while(datestring[i] != '-'){
+        res = res*10 + (datestring[i] - '0');
+        i++;
+    }
+    parsedDateTime->month = res;
+
+    res = 0;
+    i++;
+    while(datestring[i] != ' '){
+        res = res*10 + (datestring[i] - '0');
+        i++;
+    }
+    parsedDateTime->day = res;
+
+    res = 0;
+    i++;
+    while(datestring[i] != '.'){
+        res = res*10 + (datestring[i] - '0');
+        i++;
+    }
+    parsedDateTime->hour = res;
+
+    res = 0;
+    i++;
+    while(datestring[i] != '.'){
+        res = res*10 + (datestring[i] - '0');
+        i++;
+    }
+    parsedDateTime->minute = res;
+
+    res = 0;
+    i++;
+    while(datestring[i] != '\0'){
+        res = res*10 + (datestring[i] - '0');
+        i++;
+    }
+    parsedDateTime->second = res;
 }

@@ -11,6 +11,7 @@ typedef struct {
     int year;       // YYYY
     int hour;       // 0-23
     int minute;     // 0-59
+    int second;    // 0-59
 } DATETIME;
 
 /* *** Konstruktor DATETIME *** */
@@ -62,4 +63,9 @@ int getDaysInMonth(int month, int year);
 
 int DATETIMEToMinutes(DATETIME D);
 /* Mengembalikan jumlah menit dari suatu datetime*/
+
+boolean isLeapYear(int year);
+
+
+void dateTimeParser(char datestring[19], DATETIME *parsedDateTime);
 #endif
