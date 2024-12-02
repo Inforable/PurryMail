@@ -1,10 +1,10 @@
 #ifndef EMAIL_H
 #define EMAIL_H
 
-#include "../boolean.h"
-#include "../ADT/MesinKata/mesinkata.h"
-#include "../ADT/Datetime/datetime.h"
-#include "../ADT/Tree/tree.h"
+#include "../../boolean.h"
+#include "../MesinKata/mesinkata.h"
+#include "../DateTime/datetime.h"
+// #include "../Tree/tree.h"
 
 #define MAX_SUBJECT_LENGTH 100
 #define MAX_BODY_LENGTH 1000
@@ -21,6 +21,7 @@ typedef struct {
     char body[MAX_BODY_LENGTH];     /* Isi email */
     int replyToId;                 /* ID email yang dibalas, -1 jika bukan balasan */
     boolean isRead;                /* Status sudah dibaca atau belum */
+    boolean isReadCC;              /* Status sudah dibaca atau belum */
     boolean isStarred;            /* Status untuk fitur Starred Email (bonus) */
     int importance;               /* Nilai kepentingan email */
 } Email;
@@ -54,6 +55,7 @@ void insertEmail(ListDinEmail *l, Email val);
 #define BODY(e) (e).body
 #define REPLY_TO_ID(e) (e).replyToId
 #define IS_READ(e) (e).isRead
+#define IS_READCC(e) (e).isReadCC
 #define IS_STARRED(e) (e).isStarred
 #define IMPORTANCE(e) (e).importance
 
