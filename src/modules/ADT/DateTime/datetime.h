@@ -2,6 +2,7 @@
 #define DATETIME_H
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <time.h>
 #include "../../boolean.h"
 
@@ -34,7 +35,9 @@ int GetHour(DATETIME D);
 int GetMinute(DATETIME D);
 /* Mengembalikan nilai minute dari DATETIME */
 
-void SetDATETIME(DATETIME *D, int day, int month, int year, int hour, int minute);
+int GetSecond(DATETIME D);
+
+void SetDATETIME(DATETIME *D, int day, int month, int year, int hour, int minute, int second);
 /* Mengubah nilai D dengan nilai sesuai parameter */
 
 void BacaDATETIME(DATETIME *D);
@@ -46,8 +49,10 @@ void TulisDATETIME(DATETIME D);
 void GetCurrentDATETIME(DATETIME *D);
 /* Mengisi nilai DATETIME dengan waktu sekarang */
 
-int DATETIMEToMinutes(DATETIME D);
+int DATETIMEToSeconds(DATETIME D);
 /* Mengkonversi DATETIME menjadi menit sejak 1 Januari 0000 00:00 */
+
+char* DATETIMEToString(DATETIME D);
 
 int CompareDATETIME(DATETIME D1, DATETIME D2);
 /* Membandingkan dua DATETIME, mengembalikan: */
@@ -60,9 +65,6 @@ boolean isTahunKabisat(int year);
 
 int getDaysInMonth(int month, int year);
 /* Mendapatkan jumlah hari dalam suatu bulan*/
-
-int DATETIMEToMinutes(DATETIME D);
-/* Mengembalikan jumlah menit dari suatu datetime*/
 
 boolean isLeapYear(int year);
 

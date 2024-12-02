@@ -38,25 +38,35 @@ int GetMinute(DATETIME D)
     return D.minute;
 }
 
-void SetDATETIME(DATETIME *D, int day, int month, int year, int hour, int minute)
+int GetSecond(DATETIME D){
+    return D.second;
+}
+
+void SetDATETIME(DATETIME *D, int day, int month, int year, int hour, int minute, int second)
 {
     D->day = day;
     D->month = month;
     D->year = year;
     D->hour = hour;
     D->minute = minute;
+    D->second = second;
 }
 
 void BacaDATETIME(DATETIME *D)
 {
-    int year, month, day, hour, minute;
-    scanf("%d-%d-%d %d:%d", &year, &month, &day, &hour, &minute);
-    SetDATETIME(D, day, month, year, hour, minute);
+    int year, month, day, hour, minute, second;
+    scanf("%d-%d-%d %d:%d:%d", &year, &month, &day, &hour, &minute, &second);
+    SetDATETIME(D, day, month, year, hour, minute, second);
 }
 
 void TulisDATETIME(DATETIME D)
 {
-    printf("%02d-%02d-%04d @ %02d.%02d", GetDay(D), GetMonth(D), GetYear(D), GetHour(D), GetMinute(D));
+    printf("%02d-%02d-%04d @ %02d.%02d.%02d", GetDay(D), GetMonth(D), GetYear(D), GetHour(D), GetMinute(D), GetSecond(D));
+}
+char* DATETIMEToString(DATETIME D){
+    char *res = (char*) malloc(20 * sizeof(char));
+    sprintf(res, "%04d-%02d-%02d %02d.%02d.%02d", GetYear(D), GetMonth(D), GetDay(D), GetHour(D), GetMinute(D), GetSecond(D));
+    return res;
 }
 
 void GetCurrentDATETIME(DATETIME *D)
@@ -69,46 +79,50 @@ void GetCurrentDATETIME(DATETIME *D)
                 now->tm_mon + 1,     // month (0-based)
                 now->tm_year + 1900, // year (counted from 1900)
                 now->tm_hour,        // hour
-                now->tm_min);        // minute
+                now->tm_min,         // minute
+                now->tm_sec);        // second
 }
 
-int DATETIMEToMinutes(DATETIME D)
+int DATETIMEToSeconds(DATETIME D)
 {
     const int BASE_YEAR = 1900;
-    int totalMinutes = 0;
+    int totalSeconds = 0;
 
     // Konversi tahun ke menit
     for (int y = BASE_YEAR; y < GetYear(D); y++)
     {
-        totalMinutes += (isLeapYear(y) ? 366 : 365) * 24 * 60;
+        totalSeconds += (isLeapYear(y) ? 366 : 365) * 24 * 60 * 60;
     }
 
     // Konversi bulan ke menit
     for (int m = 1; m < GetMonth(D); m++)
     {
-        totalMinutes += getDaysInMonth(m, GetYear(D)) * 24 * 60;
+        totalSeconds += getDaysInMonth(m, GetYear(D)) * 24 * 60 *60;
     }
 
     // Konversi hari ke menit
-    totalMinutes += (GetDay(D) - 1) * 24 * 60;
+    totalSeconds += (GetDay(D) - 1) * 24 * 60 *60;
 
     // Konversi jam ke menit
-    totalMinutes += GetHour(D) * 60;
+    totalSeconds += GetHour(D) * 60 * 60;
 
     // Tambahkan menit
-    totalMinutes += GetMinute(D);
+    totalSeconds += GetMinute(D) *60;
 
-    return totalMinutes;
+    // Tambahkan detik
+    totalSeconds += GetSecond(D);
+
+    return totalSeconds;
 }
 
 int CompareDATETIME(DATETIME D1, DATETIME D2)
 {
-    int minutes1 = DATETIMEToMinutes(D1);
-    int minutes2 = DATETIMEToMinutes(D2);
+    int seconds1 = DATETIMEToSeconds(D1);
+    int seconds2 = DATETIMEToSeconds(D2);
 
-    if (minutes1 < minutes2)
+    if (seconds1 < seconds2)
         return -1;
-    if (minutes1 > minutes2)
+    if (seconds1 > seconds2)
         return 1;
     return 0;
 }
