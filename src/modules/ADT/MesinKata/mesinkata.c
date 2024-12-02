@@ -166,29 +166,25 @@ boolean stringStringCompare(char string1[], char string2[]){
 }
 
 char* concatCharPtr(char* dir1, char* dir2){
+    if (dir1 == NULL || dir2 == NULL) return NULL;
 
-    int i,len = 0;
-    while(dir1[i] != '\0'){
-        i++;
-        len++;
-    } 
-    i = 0; 
-    while(dir2[i] != '\0'){
-        i++; 
-        len++;
+    int len1 = 0, len2 = 0;
+
+    while (dir1[len1] != '\0') len1++;
+    while (dir2[len2] != '\0') len2++;
+
+    char* string3 = (char*)malloc(sizeof(char) * (len1 + len2 + 1)); 
+    if (string3 == NULL) return NULL;
+
+    for (int i = 0; i < len1; i++) {
+        string3[i] = dir1[i];
     }
-    
-    char* string3 = (char*)malloc(sizeof(char)*(len+1)); 
-    int j = 0; i = 0;
 
-    while(dir1[i] != '\0'){
-        string3[i] = dir1[i]; 
-        i++;
-    } while(dir2[j] != '\0'){
-        string3[i] = dir2[j];
-        i++;
-        j++;
-    } string3[len] = '\0';
+    for (int j = 0; j < len2; j++) {
+        string3[len1 + j] = dir2[j];
+    }
+
+    string3[len1 + len2] = '\0';
     
     return string3;
 }
