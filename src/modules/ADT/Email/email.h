@@ -45,6 +45,37 @@ void insertEmail(ListDinEmail *l, Email val);
 /* I.S. l terdefinisi, mungkin kosong */
 /* F.S. val menjadi elemen terakhir l */
 
+/* *** KONSTRUKTOR DRAFT *** */
+void buatDraft(Email *email);
+/* Membuat draft baru.*/
+/* I.S. Tidak ada draft yang dibuat.*/
+/* F.S. Draft baru berhasil dibuat dan masuk ke menu pembuatan draft.*/
+/* Jika ada draft yang sudah dibuat, draft akan prosedur akan memanggil draft lama.*/
+
+void batalDraft(Email *email);
+/* I.S. Draft sedang dalam proses pembuatan atau penyuntingan.*/
+/* F.S. Draft dihapus dan program keluar dari menu pembuatan draft.*/
+
+void ubahDraft(Email *email, Email *newEmail);
+/* I.S. Draft sudsh ada dan belum dikirim.*/
+/* F.S. Draft berhasil diubah dan disimpan sebagai versi terbaru.*/
+
+void kirimDraft(Email *email);
+/* I.S. Draft tersedua dan siap untuk dikirim.*/
+/* F.S. Draft dipindahkan ke daftar email terkirim dan program keluar dari menu pembuatan draft.*/
+
+void lihatDraft(Email email);
+/* I.S. Program berada di draft yang tersedia.*/
+/* F.S. Informasi dari draft saat ini berhasil ditampilkan.*/
+
+void undoDraft(Email *email, Email *prevEmail);
+/* I.S. Ada versi sebelumnya dari draft yang bisa dikembalikan.*/
+/* F.S. Draft dikembalikan ke versi sebelumnya (jika ada).*/
+
+void redoDraft(Email *email, Email *prevEmail);
+/* I.S. Draft telah di-undo sebelumnya, dan ada versi berikutnya yang bisa dikembalikan.*/
+/* F.S. Draft dikembalikan ke versi setelah undo (jika ada)*/
+
 /* *** SELEKTOR *** */
 #define EMAIL_ID(e) (e).id
 #define SENDER_ID(e) (e).senderId
