@@ -3,6 +3,7 @@
 
 #include "../../boolean.h"
 #include "../MesinKata/mesinkata.h"
+#include "../Email/email.h"
 
 #define CAPACITY_STATIK 20
 #define IDX_MIN_STATIK 0
@@ -11,15 +12,17 @@
 #define MAX_EMAIL_LENGTH 256
 #define MAX_PASSWORD_LENGTH 21
 
-typedef struct{
-    int id; // id pengguna
-    char email[MAX_EMAIL_LENGTH]; // email pengguna
-    char password[MAX_PASSWORD_LENGTH]; // nama pengguna
+typedef struct
+{
+       int id;                             // id pengguna
+       char email[MAX_EMAIL_LENGTH];       // email pengguna
+       char password[MAX_PASSWORD_LENGTH]; // nama pengguna
 } User;
 
 typedef int IdxType;
-typedef struct{
-    User contents[CAPACITY_STATIK];
+typedef struct
+{
+       User contents[CAPACITY_STATIK];
 } ListPengguna;
 
 /* ********** KONSTRUKTOR ********** */
@@ -134,9 +137,9 @@ boolean isUserAlreadyExist(ListPengguna l, Word username);
   F.S. : mengembalikan true jika username sudah ada dalam list l,
          false jika belum ada */
 
-void findEmailID(Word emailInput, ListPengguna* l, int *userID, boolean *emailExist);
+void findEmailID(Word emailInput, ListPengguna *l, int *userID, boolean *emailExist);
 /* Mencari ID pengguna berdasarkan email
-  I.S. : emailInput terdefinisi, l terdefinisi 
+  I.S. : emailInput terdefinisi, l terdefinisi
   F.S. : userID berisi indeks pengguna jika ditemukan (IDX_UNDEF_STATIK jika tidak ditemukan)
          emailExist berisi true jika email ditemukan, false jika tidak */
 
@@ -146,19 +149,19 @@ boolean passwordChecker(int userID, ListPengguna l, Word passwordInput);
   F.S. : mengembalikan true jika password sesuai dengan yang tersimpan,
          false jika tidak sesuai */
 
-boolean isValidEmailLength(char* email);
+boolean isValidEmailLength(char *email);
 /* Mengecek apakah panjang email valid (kurang dari 255 karakter)
   I.S. : email terdefinisi
   F.S. : mengembalikan true jika panjang email valid (< 255 karakter),
          false jika tidak valid */
 
-boolean isValidPasswordLength(char* password);
+boolean isValidPasswordLength(char *password);
 /* Mengecek apakah panjang password valid (kurang dari 20 karakter)
   I.S. : password terdefinisi
   F.S. : mengembalikan true jika panjang password valid (< 20 karakter),
          false jika tidak valid  */
 
-boolean isValidEmailFormat(char* email);
+boolean isValidEmailFormat(char *email);
 /* Memvalidasi format email sesuai regex ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
   I.S. : email terdefinisi
   F.S. : mengembalikan true jika format email valid sesuai kriteria:
@@ -168,7 +171,7 @@ boolean isValidEmailFormat(char* email);
          - Tidak boleh ada bagian yang kosong
          mengembalikan false jika format tidak valid */
 
-void intToUserID(int id, char* userID);
+void intToUserID(int id, char *userID);
 /* Mengubah ID pengguna dari integer menjadi string dengan format "USERXXX"
       dengan XXX adalah id dengan leading zeros
       contoh: id = 1 -> "USER001"
@@ -176,6 +179,19 @@ void intToUserID(int id, char* userID);
              id = 100 -> "USER100"
    I.S. id adalah bilangan integer positif antara 1..CAPACITY_STATIK,
         userID adalah array karakter dengan ukuran minimal 8
-   F.S. userID berisi string dengan format "USERXXX" dimana XXX adalah 
+   F.S. userID berisi string dengan format "USERXXX" dimana XXX adalah
         id dengan leading zeros */
+
+int emailToId(ListPengguna l, char *email);
+/* Mengubah email menjadi ID pengguna
+   I.S. l terdefinisi, email adalah string valid
+   F.S. Mengembalikan ID pengguna jika email ditemukan,
+        mengembalikan EMAIL_MARK jika tidak ditemukan */
+
+void idToEmail(ListPengguna l, int id, char *email);
+/* Mengubah ID menjadi email pengguna
+   I.S. l terdefinisi, id valid, email adalah array karakter dengan ukuran cukup
+   F.S. email berisi alamat email pengguna dengan id yang sesuai
+        Jika id tidak ditemukan, email berisi string kosong */
+
 #endif
