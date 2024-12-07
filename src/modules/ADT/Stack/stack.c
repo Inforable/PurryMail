@@ -1,49 +1,50 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include "stack.h"
 
-void CreateStack(Stack *s)
-{
-    s->top = NULL;
+/* *** Konstruktor/Kreator *** */
+void CreateStack(Stack *s) {
+    s->idxTop = IDX_UNDEF_STACK;
 }
 
-boolean isStackEmpty(Stack s)
-{
-    return s.top == NULL;
+/* *** Validator *** */
+boolean isEmpty(Stack s) {
+    return s.idxTop == IDX_UNDEF_STACK;
 }
 
-StackElType getTop(Stack s)
-{
-    return s.top->info;
+boolean isFull(Stack s) {
+    return s.idxTop == STACK_CAPACITY - 1;
 }
 
-void push(Stack *s, StackElType x)
-{
-    Address p = (Address)malloc(sizeof(Node));
-    if (p != NULL)
-    {
-        p->info = x;
-        p->next = s->top;
-        s->top = p;
+/* *** Primitif Add/Delete *** */
+void Push(Stack *s, StackElType val) {
+    if (!isFull(*s)) {
+        s->idxTop++;
+        s->buffer[s->idxTop] = val;
     }
 }
 
-void pop(Stack *s, StackElType *x)
-{
-    if (!isStackEmpty(*s))
-    {
-        Address p = s->top;
-        *x = p->info;
-        s->top = p->next;
-        free(p);
+boolean Pop(Stack *s, StackElType *val) {
+    if (isEmpty(*s)) {
+        return false;
     }
+    *val = s->buffer[s->idxTop];
+    s->idxTop--;
+    return true;
 }
 
-void deallocStack(Stack *s)
-{
-    while (!isStackEmpty(*s))
-    {
-        StackElType temp;
-        pop(s, &temp);
+/* *** Operator Tambahan untuk UNDO/REDO *** */
+boolean Peek(Stack s, StackElType *val) {
+    if (isEmpty(s)) {
+        return false;
     }
+    *val = s.buffer[s.idxTop];
+    return true;
+}
+
+void clearStack(Stack *s) {
+    s->idxTop = IDX_UNDEF_STACK;
+}
+
+int stackLength(Stack s) {
+    return s.idxTop + 1;
 }

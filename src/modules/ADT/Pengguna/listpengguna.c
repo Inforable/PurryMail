@@ -291,3 +291,13 @@ void idToEmail(ListPengguna l, int id, char* email) {
     }
     email[0] = '\0';  // Email kosong jika ID tidak ditemukan
 }
+
+void getUserEmail(ListPengguna l, int userId, char *email) {
+    for (int i = 0; i < CAPACITY_STATIK; i++) {
+        if (l.contents[i].id == userId) {
+            stringCopy(email, l.contents[i].email);
+            return;
+        }
+    }
+    stringCopy(email, "unknown@email.com"); // Default jika tidak ditemukan
+}

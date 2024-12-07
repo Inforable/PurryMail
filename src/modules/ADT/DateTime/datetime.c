@@ -149,7 +149,7 @@ int getDaysInMonth(int month, int year)
 }
 
 void dateTimeParser(char datestring[19], DATETIME *parsedDateTime){
-    int i,res = 0;
+    int i = 0, res = 0;
 
     while(datestring[i] != '-'){
         res = res*10 + (datestring[i] - '0');

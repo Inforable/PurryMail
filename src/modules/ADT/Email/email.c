@@ -74,7 +74,7 @@ void batalDraft(Email *email){
     email->isRead = false;
     email->isStarred = false;
     email->importance = 0;
-    print("Draft email berhasil dibatalkan!\n");
+    printf("Draft email berhasil dibatalkan!\n");
     createdDraft = false;
 }
 
@@ -84,7 +84,7 @@ void ubahDraft(Email *email, Email *newEmail){
 
 void kirimDraft(Email *email){
     //kirim
-    print("Draft email berhasil dikirim!\n");
+    printf("Draft email berhasil dikirim!\n");
     createdDraft = false;
 }
 
