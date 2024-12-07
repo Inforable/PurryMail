@@ -205,3 +205,24 @@ void stringCopy(char* dest, char* src) {
     }
     dest[i] = '\0';  // Menambahkan null terminator
 }
+
+boolean stringNCompare(char* str1, char* str2, int n) {
+    int i;
+    
+    // Jika n <= 0, dianggap sama
+    if (n <= 0) return true;
+    
+    for (i = 0; i < n; i++) {
+        // Jika salah satu string habis sebelum n karakter
+        if (str1[i] == '\0' || str2[i] == '\0') {
+            return false;
+        }
+        
+        // Jika karakter berbeda
+        if (str1[i] != str2[i]) {
+            return false;
+        }
+    }
+    
+    return true;
+}
