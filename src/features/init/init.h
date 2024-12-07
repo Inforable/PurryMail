@@ -1,6 +1,7 @@
 #include "../../modules/ADT/MesinKata/mesinkata.h"
 #include "../../modules/ADT/Pengguna/listpengguna.h"
 #include "../../modules/ADT/Email/email.h"
+#include "../../modules/ADT/User/user.h"
 #include <stdio.h>
 #include <sys/stat.h>
 

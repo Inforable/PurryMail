@@ -199,17 +199,31 @@ void saveAll(ListPengguna l, ListDinEmail le, int pagination, int important){
 
 void loadAll(ListPengguna *l, ListDinEmail *le, int *pagination, int *important){
     char* dirName = (char*) malloc(100 * sizeof(char));
+    if (dirName == NULL) {
+        perror("Gagal mengalokasikan memori");
+        return;
+    }
+
     printf("Masukkan nama folder yang ingin dimuat\n");
     Word dirWord = ReadWord();
     for(int i = 0; i <= dirWord.Length; i++){
-        if(i==dirWord.Length) dirName[i] = '\0'; else dirName[i] = dirWord.TabWord[i];
+        if(i == dirWord.Length) {
+            dirName[i] = '\0';
+        } else {
+            dirName[i] = dirWord.TabWord[i];
+        }
     }
+
     if (!isExist(dirName)){
-        printf("\nFolder %s tidak dapat ditemukan.\n", dirName); return;
+        printf("\nFolder %s tidak dapat ditemukan.\n", dirName);
+        free(dirName);
+        return;
     }
-    printf("\nAnda akan memuat data dari %s.\n", dirName);
+
+    // printf("\nAnda akan memuat data dari %s.\n", dirName); // Komentar atau hapus output ini
     readUmumConfig(concatCharPtr(dirName, "/umum.config"), pagination, important);
     readPenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
     readEmailConfig(concatCharPtr(dirName, "/email.config"), le);
-    printf("\nPemuatan berhasil dilakukan!\n");
+    printf("Pemuatan berhasil dilakukan!\n"); // Komentar atau hapus output ini
+    free(dirName);
 }

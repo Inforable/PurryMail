@@ -6,21 +6,74 @@ int main(){
     int pagination, important, opt;
     ListPengguna l;
     ListDinEmail le;
+    int isAuthenticated = 0;
+
     CreateListDinEmail(&le);
     CreateListPengguna(&l);
-    printf("1. Load\n2. Save\nOptions: "); ReadWord(); opt = wordToInt(currentWord);
-    if(opt == 1){
-        loadAll(&l, &le, &pagination, &important);
-    }else if(opt == 2){
-        saveAll(l, le, pagination, important);
+
+    printf("Selamat datang di PurryMail!\n");
+
+    // Load data terlebih dahulu
+    loadAll(&l, &le, &pagination, &important);
+
+    while (1) {
+        if (!isAuthenticated) {
+            printf("1. Register\n2. Login\n3. Quit\nOptions: ");
+            scanf("%d", &opt);
+            getchar(); // consume newline character
+
+            switch (opt) {
+                case 1:
+                    if (handleRegister(&l)) {
+                        printf("Registrasi berhasil!\n");
+                    } else {
+                        printf("Registrasi gagal.\n");
+                    }
+                    break;
+                case 2:
+                    if (handleLogin(&l)) {
+                        isAuthenticated = 1;
+                        printf("Login berhasil!\n");
+                    } else {
+                        printf("Login gagal.\n");
+                    }
+                    break;
+                case 3:
+                    char save;
+                    printf("Apakah Anda ingin menyimpan perubahan? (y/n) ");
+                    scanf("%c", &save);
+                    if (save == 'y') {
+                        saveAll(l, le, pagination, important);
+                    }
+                    printf("Terima kasih telah menggunakan PurryMail!\n");
+                    return 0;
+                default:
+                    printf("Pilihan tidak valid.\n");
+            }
+        } else {
+            printf("1. Logout\n2. Quit\n3. Daftar Inbox\nOptions: ");
+            scanf("%d", &opt);
+            getchar(); // consume newline character
+
+            switch (opt) {
+                case 1:
+                    handleLogout();
+                    isAuthenticated = 0;
+                    printf("Logout berhasil!\n");
+                    break;
+                case 2:
+                    char save;
+                    printf("Apakah Anda ingin menyimpan perubahan? (y/n) ");
+                    scanf("%c", &save);
+                    if (save == 'y') {
+                        saveAll(l, le, pagination, important);
+                    }
+                    printf("Terima kasih telah menggunakan PurryMail!\n");
+                    return 0;
+                default:
+                    printf("Pilihan tidak valid.\n");
+            }
+        }
     }
-    printf("Pagination: %d\n", pagination);
-    printf("Important: %d\n", important);
-    printf("Jumlah Pengguna: %d\n", ListPenggunaLength(l));
-    for (int i = 0; i < ListPenggunaLength(l); i++){
-        printf("ID: %d\n", l.contents[i].id);
-        printf("Email: %s\n", l.contents[i].email);
-        printf("Password: %s\n", l.contents[i].password);
-    }
-    printf("Jumlah Email: %d\n", le.neff);
+    return 0;
 }
