@@ -2,8 +2,8 @@
 #ifndef TREE_H
 #define TREE_H
 
-#include "../boolean.h"
-#include "../ADT/Email/email.h"
+#include "../../boolean.h"
+#include "../Email/email.h"
 
 typedef struct tNode* Address;
 typedef struct tNode {

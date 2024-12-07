@@ -2,10 +2,10 @@
 #ifndef USER_H
 #define USER_H
 
-#include "../ADT/MesinKata/mesinkata.h"
-#include "../ADT/Pengguna/listpengguna.h"
+#include "../MesinKata/mesinkata.h"
+#include "../Pengguna/listpengguna.h"
 #include "../../boolean.h"
-#include "../../features/Init/init.h"
+#include "../../../features/Init/init.h"
 
 extern User *currentUser;
 

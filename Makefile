@@ -3,7 +3,7 @@ CFLAGS = -Wall -Werror -std=c17
 
 # Compile all C files in the src, src/* and src/*/* directories
 build:
-	$(CC) $(CFLAGS) $(wildcard src/*.c src/*/*.c src/*/*/*.c) -o bin/main
+	$(CC) $(CFLAGS) $(wildcard src/*.c src/*/*.c src/*/*/*.c src/*/*/*/*.c) -o bin/main
 
 # Run the compiled program
 run:

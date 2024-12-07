@@ -194,7 +194,7 @@ void idToEmail(ListPengguna l, int id, char *email);
    F.S. email berisi alamat email pengguna dengan id yang sesuai
         Jika id tidak ditemukan, email berisi string kosong */
 
-void getUserEmail(ListPengguna l, int userId, char *email);
+void getUserEmail(ListPengguna l, int id, char *email);
 /* Mendapatkan email user berdasarkan ID
    I.S. l terdefinisi, userId valid, email adalah array char dengan ukuran cukup
    F.S. email berisi alamat email user dengan userId yang sesuai */

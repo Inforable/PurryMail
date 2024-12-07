@@ -98,7 +98,7 @@ void dequeuePQ(PrioQueue *pq, ElType *val)
 
 void displayPQ(PrioQueue pq)
 {
-    if (isEmpty(pq))
+    if (isPQEmpty(pq))
     {
         printf("[]\n");
     }

@@ -186,3 +186,29 @@ void getUnreadEmails(Inbox *inbox, Inbox *unread) {
         }
     }
 }
+
+void incrementImportance(Matrix *importanceMatrix, int senderId, int recipientId) {
+    importanceMatrix->mem[senderId][recipientId]++;
+}
+
+boolean isDatetimeLess(DATETIME dt1, DATETIME dt2) {
+    if (dt1.year < dt2.year) return true;
+    if (dt1.year > dt2.year) return false;
+
+    if (dt1.month < dt2.month) return true;
+    if (dt1.month > dt2.month) return false;
+
+    if (dt1.day < dt2.day) return true;
+    if (dt1.day > dt2.day) return false;
+
+    if (dt1.hour < dt2.hour) return true;
+    if (dt1.hour > dt2.hour) return false;
+
+    if (dt1.minute < dt2.minute) return true;
+    if (dt1.minute > dt2.minute) return false;
+
+    if (dt1.second < dt2.second) return true;
+    if (dt1.second > dt2.second) return false;
+
+    return false;
+}

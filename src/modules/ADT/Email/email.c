@@ -230,17 +230,23 @@ void getStarredEmails(ListDinEmail l, ListDinEmail *starred)
     }
 }
 
-/* *** VALIDASI *** */
-boolean isValidEmailId(ListDinEmail l, int emailId)
-{
-    for (int i = 0; i < l.neff; i++)
-    {
-        if (l.buffer[i].id == emailId)
-        {
-            return true;
-        }
-    }
-    return false;
+void batalDraft(Email *email){
+    if(!createdDraft){
+        printf("Belum ada draft yang dibuat");
+        return;
+    } 
+    email->id = EMAIL_MARK;
+    email->senderId = EMAIL_MARK;
+    email->recipientId = EMAIL_MARK;
+    email->ccRecipientId = EMAIL_MARK;
+    email->subject[0] = '\0';
+    email->body[0] = '\0';
+    email->replyToId = EMAIL_MARK;
+    email->isRead = false;
+    email->isStarred = false;
+    email->importance = 0;
+    printf("Draft email berhasil dibatalkan!\n");
+    createdDraft = false;
 }
 
 boolean isValidSubject(char *subject)
@@ -249,10 +255,10 @@ boolean isValidSubject(char *subject)
     return len > 0 && len < MAX_SUBJECT_LENGTH;
 }
 
-boolean isValidBody(char *body)
-{
-    int len = stringLength(body);
-    return len > 0 && len < MAX_BODY_LENGTH;
+void kirimDraft(Email *email){
+    //kirim
+    printf("Draft email berhasil dikirim!\n");
+    createdDraft = false;
 }
 
 void generateEmailId(Email *email)
