@@ -7,11 +7,49 @@
 User* currentUser = NULL;
 
 /* ********** HANDLER LOGIN/REGISTER ********** */
-boolean handleRegister(ListPengguna *l)
-{
+boolean handleLogin(ListPengguna *l, NotificationManager *nm) {
     // Validasi state awal
-    if (isLoggedIn())
-    {
+    if (isLoggedIn()) {
+        displayAlreadyLoggedInError();
+        return false;
+    }
+
+    // Input dan validasi email dan password
+    Word emailInput = getEmailInput();
+    Word passwordInput = getPasswordInput();
+
+    // Validasi kredensial
+    int userID;
+    boolean emailExist;
+    findEmailID(emailInput, l, &userID, &emailExist);
+
+    if (!validateCredentials(l, emailExist, userID, passwordInput)) {
+        displayLoginError();
+        return false;
+    }
+
+    // Set current user
+    setCurrentUser(l, userID);
+
+    // Tampilkan pesan sukses login
+    displayLoginSuccess();
+
+    // Dapatkan dan tampilkan notifikasi user
+    Notifikasi* userNotif = getUserNotifications(nm, userID);
+    if (userNotif != NULL) {
+        // Bersihkan notifikasi lama (lebih dari 7 hari)
+        cleanupOldNotifications(userNotif, 7 * 24 * 3600);
+        
+        // Tampilkan notifikasi
+        displayUserNotifications(*userNotif);
+    }
+
+    return true;
+}
+
+boolean handleRegister(ListPengguna *l, NotificationManager *nm) {
+    // Validasi state awal
+    if (isLoggedIn()) {
         displayAlreadyLoggedInError();
         return false;
     }
@@ -34,43 +72,17 @@ boolean handleRegister(ListPengguna *l)
         return false;
     }
 
-    // Membuat dan menyimpan user baru
+    // Buat dan simpan user baru
     if (createAndSaveUser(l, email, password)) {
+        // Inisialisasi notifikasi untuk user baru
+        addUserNotifications(nm, ListPenggunaLength(*l));
+        
         displayRegisterSuccess(email);
         return true;
     }
 
     displayRegisterError();
     return false;
-}
-
-boolean handleLogin(ListPengguna *l)
-{
-    // Validasi state awal
-    if (isLoggedIn())
-    {
-        displayAlreadyLoggedInError();
-        return false;
-    }
-
-    // Input email dan password
-    Word emailInput = getEmailInput();
-    Word passwordInput = getPasswordInput();
-
-    // Validasi kredensial
-    int userID;
-    boolean emailExist;
-    findEmailID(emailInput, l, &userID, &emailExist);
-
-    if (!validateCredentials(l, emailExist, userID, passwordInput)) {
-        displayLoginError();
-        return false;
-    }
-
-    // Set current user dan tampilkan pesan sukses
-    setCurrentUser(l, userID);
-    displayLoginSuccess();
-    return true;
 }
 
 void handleLogout()
@@ -210,4 +222,86 @@ void displayNotLoggedInError()
 void displayAlreadyLoggedInError()
 {
     printf("\nAnda tidak dapat melakukan registrasi karena telah login sebagai %s\n", currentUser->email);
+}
+
+void CreateNotificationManager(NotificationManager *nm) {
+    nm->neff = 0;
+    for (int i = 0; i < CAPACITY_STATIK; i++) {
+        nm->notifData[i].userId = -1;
+        CreateNotifikasi(&(nm->notifData[i].notifications));
+    }
+}
+
+void addUserNotifications(NotificationManager *nm, int userId) {
+    if (nm->neff < CAPACITY_STATIK) {
+        nm->notifData[nm->neff].userId = userId;
+        CreateNotifikasi(&(nm->notifData[nm->neff].notifications));
+        nm->neff++;
+    }
+}
+
+Notifikasi* getUserNotifications(NotificationManager *nm, int userId) {
+    for (int i = 0; i < nm->neff; i++) {
+        if (nm->notifData[i].userId == userId) {
+            return &(nm->notifData[i].notifications);
+        }
+    }
+    return NULL;
+}
+
+void displayUserNotifications(Notifikasi notif) {
+    if (isNotifikasiEmpty(notif)) {
+        printf("\nTidak ada notifikasi.\n");
+        return;
+    }
+
+    printf("\nNotifikasi:\n");
+    
+    // Buat temporary notifikasi untuk menampilkan
+    Notifikasi tempNotif = notif;
+    while (!isNotifikasiEmpty(tempNotif)) {
+        Notification currentNotif;
+        dequeueNotifikasi(&tempNotif, &currentNotif);
+        
+        // Convert timestamp ke format yang readable
+        time_t timestamp = (time_t)currentNotif.time;
+        struct tm* timeinfo = localtime(&timestamp);
+        char timeStr[20];
+        strftime(timeStr, sizeof(timeStr), "%Y-%m-%d %H:%M:%S", timeinfo);
+        
+        // Tampilkan notifikasi
+        printf("%s %s%s\n", 
+            timeStr,
+            currentNotif.importance ? "[IMPORTANT] " : "",
+            currentNotif.subject);
+    }
+}
+
+/* *** HELPER FUNCTIONS IMPLEMENTATION *** */
+void cleanupOldNotifications(Notifikasi *notif, int maxAge) {
+    if (isNotifikasiEmpty(*notif)) {
+        return;
+    }
+
+    time_t currentTime = time(NULL);
+    Notifikasi tempNotif;
+    CreateNotifikasi(&tempNotif);
+
+    // Pindahkan semua notifikasi yang masih valid ke tempNotif
+    while (!isNotifikasiEmpty(*notif)) {
+        Notification currentNotif;
+        dequeueNotifikasi(notif, &currentNotif);
+
+        // Cek umur notifikasi
+        if (currentTime - currentNotif.time <= maxAge) {
+            enqueueNotifikasi(&tempNotif, currentNotif);
+        }
+    }
+
+    // Kembalikan notifikasi valid ke notif asli
+    while (!isNotifikasiEmpty(tempNotif)) {
+        Notification currentNotif;
+        dequeueNotifikasi(&tempNotif, &currentNotif);
+        enqueueNotifikasi(notif, currentNotif);
+    }
 }

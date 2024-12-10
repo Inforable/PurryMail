@@ -10,7 +10,8 @@
 
 typedef Email StackElType;
 
-typedef struct {
+typedef struct
+{
     StackElType buffer[STACK_CAPACITY];
     int idxTop;
 } Stack;

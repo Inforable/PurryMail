@@ -152,8 +152,10 @@ boolean updateDraft(Draft *d, ListPengguna users, Word recipientEmail, Word ccEm
     return true;
 }
 
-boolean sendDraft(Draft *d, ListDinEmail *emails, Matrix *importanceMatrix) {
-    if (!isDraftActive(*d)) {
+boolean sendDraft(Draft *d, ListDinEmail *emails, Matrix *importanceMatrix)
+{
+    if (!isDraftActive(*d))
+    {
         printf("\nTidak ada draft yang sedang aktif.\n");
         return false;
     }
@@ -164,11 +166,14 @@ boolean sendDraft(Draft *d, ListDinEmail *emails, Matrix *importanceMatrix) {
     // Kirim email dan update status kepentingan
     boolean success = sendEmail(emails, d->content, importanceMatrix);
 
-    if (success) {
+    if (success)
+    {
         printf("\nDraft Email berhasil dikirim!\n");
         CreateDraft(d); // Reset draft dengan undoStack dan redoStack kosong
         return true;
-    } else {
+    }
+    else
+    {
         printf("\nGagal mengirim draft email.\n");
         return false;
     }
@@ -325,9 +330,11 @@ boolean createReplyDraft(Draft *d, ListDinEmail emails, int originalEmailId, int
     return true;
 }
 
-void saveDraftState(Draft* draft, char* filename) {
+void saveDraftState(Draft *draft, char *filename)
+{
     FILE *f = fopen(filename, "w");
-    if (f == NULL) {
+    if (f == NULL)
+    {
         printf("Error: Tidak dapat membuka file %s\n", filename);
         return;
     }
@@ -335,7 +342,8 @@ void saveDraftState(Draft* draft, char* filename) {
     // Tulis status aktif
     fprintf(f, "%d\n", draft->isActive);
 
-    if (draft->isActive) {
+    if (draft->isActive)
+    {
         // Tulis konten email draft saat ini
         fprintf(f, "%d\n", draft->content.id);
         fprintf(f, "%d\n", draft->content.senderId);
@@ -343,10 +351,14 @@ void saveDraftState(Draft* draft, char* filename) {
         fprintf(f, "%d\n", draft->content.ccRecipientId);
         fprintf(f, "%s\n", draft->content.subject);
         // Gunakan escape character untuk newline dalam body
-        for (int i = 0; draft->content.body[i] != '\0'; i++) {
-            if (draft->content.body[i] == '\n') {
+        for (int i = 0; draft->content.body[i] != '\0'; i++)
+        {
+            if (draft->content.body[i] == '\n')
+            {
                 fprintf(f, "\\n");
-            } else {
+            }
+            else
+            {
                 fprintf(f, "%c", draft->content.body[i]);
             }
         }
@@ -354,7 +366,8 @@ void saveDraftState(Draft* draft, char* filename) {
 
         // Tulis stack undo
         fprintf(f, "%d\n", stackLength(draft->undoStack)); // Jumlah email dalam stack
-        for (int i = 0; i <= draft->undoStack.idxTop; i++) {
+        for (int i = 0; i <= draft->undoStack.idxTop; i++)
+        {
             Email e = draft->undoStack.buffer[i];
             fprintf(f, "%d\n", e.id);
             fprintf(f, "%d\n", e.senderId);
@@ -362,10 +375,14 @@ void saveDraftState(Draft* draft, char* filename) {
             fprintf(f, "%d\n", e.ccRecipientId);
             fprintf(f, "%s\n", e.subject);
             // Tulis body dengan escape character
-            for (int j = 0; e.body[j] != '\0'; j++) {
-                if (e.body[j] == '\n') {
+            for (int j = 0; e.body[j] != '\0'; j++)
+            {
+                if (e.body[j] == '\n')
+                {
                     fprintf(f, "\\n");
-                } else {
+                }
+                else
+                {
                     fprintf(f, "%c", e.body[j]);
                 }
             }
@@ -374,17 +391,22 @@ void saveDraftState(Draft* draft, char* filename) {
 
         // Tulis stack redo dengan format yang sama
         fprintf(f, "%d\n", stackLength(draft->redoStack));
-        for (int i = 0; i <= draft->redoStack.idxTop; i++) {
+        for (int i = 0; i <= draft->redoStack.idxTop; i++)
+        {
             Email e = draft->redoStack.buffer[i];
             fprintf(f, "%d\n", e.id);
             fprintf(f, "%d\n", e.senderId);
             fprintf(f, "%d\n", e.recipientId);
             fprintf(f, "%d\n", e.ccRecipientId);
             fprintf(f, "%s\n", e.subject);
-            for (int j = 0; e.body[j] != '\0'; j++) {
-                if (e.body[j] == '\n') {
+            for (int j = 0; e.body[j] != '\0'; j++)
+            {
+                if (e.body[j] == '\n')
+                {
                     fprintf(f, "\\n");
-                } else {
+                }
+                else
+                {
                     fprintf(f, "%c", e.body[j]);
                 }
             }
@@ -395,9 +417,11 @@ void saveDraftState(Draft* draft, char* filename) {
     fclose(f);
 }
 
-void loadDraftState(Draft* draft, char* filename) {
+void loadDraftState(Draft *draft, char *filename)
+{
     FILE *f = fopen(filename, "r");
-    if (f == NULL) {
+    if (f == NULL)
+    {
         printf("Error: File %s tidak ditemukan\n", filename);
         return;
     }
@@ -410,24 +434,29 @@ void loadDraftState(Draft* draft, char* filename) {
     fscanf(f, "%d\n", &isActive);
     draft->isActive = isActive;
 
-    if (isActive) {
+    if (isActive)
+    {
         // Baca konten email draft
         fscanf(f, "%d\n", &draft->content.id);
         fscanf(f, "%d\n", &draft->content.senderId);
         fscanf(f, "%d\n", &draft->content.recipientId);
         fscanf(f, "%d\n", &draft->content.ccRecipientId);
-        
+
         // Baca subject
         fgets(draft->content.subject, MAX_SUBJECT_LENGTH, f);
-        draft->content.subject[strcspn(draft->content.subject, "\n")] = 0;
+        draft->content.subject[stringSpan(draft->content.subject, "\n")] = 0;
 
         // Baca body dengan handling escape character
         char c;
         int idx = 0;
-        while ((c = fgetc(f)) != '\n') {
-            if (c == '\\' && (c = fgetc(f)) == 'n') {
+        while ((c = fgetc(f)) != '\n')
+        {
+            if (c == '\\' && (c = fgetc(f)) == 'n')
+            {
                 draft->content.body[idx++] = '\n';
-            } else {
+            }
+            else
+            {
                 draft->content.body[idx++] = c;
             }
         }
@@ -436,23 +465,28 @@ void loadDraftState(Draft* draft, char* filename) {
         // Baca stack undo
         int undoCount;
         fscanf(f, "%d\n", &undoCount);
-        for (int i = 0; i < undoCount; i++) {
+        for (int i = 0; i < undoCount; i++)
+        {
             Email e;
             CreateEmail(&e);
             fscanf(f, "%d\n", &e.id);
             fscanf(f, "%d\n", &e.senderId);
             fscanf(f, "%d\n", &e.recipientId);
             fscanf(f, "%d\n", &e.ccRecipientId);
-            
+
             fgets(e.subject, MAX_SUBJECT_LENGTH, f);
-            e.subject[strcspn(e.subject, "\n")] = 0;
+            e.subject[stringSpan(e.subject, "\n")] = 0;
 
             // Baca body
             idx = 0;
-            while ((c = fgetc(f)) != '\n') {
-                if (c == '\\' && (c = fgetc(f)) == 'n') {
+            while ((c = fgetc(f)) != '\n')
+            {
+                if (c == '\\' && (c = fgetc(f)) == 'n')
+                {
                     e.body[idx++] = '\n';
-                } else {
+                }
+                else
+                {
                     e.body[idx++] = c;
                 }
             }
@@ -464,22 +498,27 @@ void loadDraftState(Draft* draft, char* filename) {
         // Baca stack redo dengan format yang sama
         int redoCount;
         fscanf(f, "%d\n", &redoCount);
-        for (int i = 0; i < redoCount; i++) {
+        for (int i = 0; i < redoCount; i++)
+        {
             Email e;
             CreateEmail(&e);
             fscanf(f, "%d\n", &e.id);
             fscanf(f, "%d\n", &e.senderId);
             fscanf(f, "%d\n", &e.recipientId);
             fscanf(f, "%d\n", &e.ccRecipientId);
-            
+
             fgets(e.subject, MAX_SUBJECT_LENGTH, f);
-            e.subject[strcspn(e.subject, "\n")] = 0;
+            e.subject[stringSpan(e.subject, "\n")] = 0;
 
             idx = 0;
-            while ((c = fgetc(f)) != '\n') {
-                if (c == '\\' && (c = fgetc(f)) == 'n') {
+            while ((c = fgetc(f)) != '\n')
+            {
+                if (c == '\\' && (c = fgetc(f)) == 'n')
+                {
                     e.body[idx++] = '\n';
-                } else {
+                }
+                else
+                {
                     e.body[idx++] = c;
                 }
             }
@@ -490,4 +529,196 @@ void loadDraftState(Draft* draft, char* filename) {
     }
 
     fclose(f);
+}
+
+/* *** OPERASI DRAFT DENGAN NOTIFIKASI *** */
+boolean createNewDraftWithNotification(Draft *d, ListPengguna users, int senderId,
+                                       Word recipientEmail, Word ccEmail, Word subject, Word body, Matrix *importanceMatrix)
+{
+
+    if (isDraftActive(*d))
+    {
+        printf("\nMaaf, sudah ada draft terbuat! Silahkan finalisasi draft yang sudah dibuat.\n");
+        return false;
+    }
+
+    // Validasi penerima
+    if (!isValidDraftRecipient(users, recipientEmail))
+    {
+        return false;
+    }
+
+    // Validasi CC jika ada
+    if (ccEmail.Length > 0 && !isValidDraftCc(users, ccEmail))
+    {
+        return false;
+    }
+
+    // Validasi subject dan body
+    if (!isValidDraftSubject(subject) || !isValidDraftBody(body))
+    {
+        return false;
+    }
+
+    // Buat draft baru
+    CreateDraft(d);
+    d->content.senderId = senderId;
+
+    // Set recipient
+    char recipientStr[255];
+    cutWord(recipientEmail, recipientStr);
+    int recipientId;
+    boolean emailExists;
+    findEmailID(recipientEmail, &users, &recipientId, &emailExists);
+    d->content.recipientId = recipientId;
+
+    // Set CC jika ada
+    if (ccEmail.Length > 0)
+    {
+        char ccStr[255];
+        cutWord(ccEmail, ccStr);
+        int ccId;
+        findEmailID(ccEmail, &users, &ccId, &emailExists);
+        d->content.ccRecipientId = ccId;
+    }
+    else
+    {
+        d->content.ccRecipientId = EMAIL_MARK;
+    }
+
+    // Set subject dan body
+    char subjectStr[MAX_SUBJECT_LENGTH];
+    char bodyStr[MAX_BODY_LENGTH];
+    cutWord(subject, subjectStr);
+    cutWord(body, bodyStr);
+    stringCopy(d->content.subject, subjectStr);
+    stringCopy(d->content.body, bodyStr);
+
+    // Set importance awal berdasarkan matriks kepentingan
+    d->content.importance = getEmailImportance(*importanceMatrix, d->content);
+
+    d->isActive = true;
+    Push(&d->undoStack, d->content);
+    clearStack(&d->redoStack);
+
+    printf("\nDraft berhasil dibuat\n");
+    return true;
+}
+
+boolean sendDraftWithNotification(Draft *d, ListDinEmail *emails,
+                                  Matrix *importanceMatrix, NotificationManager *nm)
+{
+
+    if (!isDraftActive(*d))
+    {
+        printf("\nTidak ada draft yang sedang aktif.\n");
+        return false;
+    }
+
+    // Set timestamp pengiriman
+    GetCurrentDATETIME(&d->content.timestamp);
+
+    // Update importance matrix dan nilai importance
+    updateImportanceOnSend(importanceMatrix, d->content);
+    d->content.importance = getEmailImportance(*importanceMatrix, d->content);
+
+    // Kirim email
+    if (!sendEmailWithNotification(emails, d->content, importanceMatrix,
+                                   getUserNotifications(nm, d->content.recipientId)))
+    {
+        printf("\nGagal mengirim draft email.\n");
+        return false;
+    }
+
+    // Jika ada CC, buat notifikasi untuk penerima CC
+    if (d->content.ccRecipientId != EMAIL_MARK)
+    {
+        Notifikasi *ccNotif = getUserNotifications(nm, d->content.ccRecipientId);
+        if (ccNotif != NULL)
+        {
+            Email ccEmail = d->content;
+            ccEmail.recipientId = d->content.ccRecipientId;
+            ccEmail.ccRecipientId = EMAIL_MARK;
+            createEmailNotification(ccEmail, *importanceMatrix, ccNotif);
+        }
+    }
+
+    printf("\nDraft Email berhasil dikirim!\n");
+    CreateDraft(d); // Reset draft
+    return true;
+}
+
+boolean createReplyDraftWithNotification(Draft *d, ListDinEmail *emails,
+                                         int originalEmailId, int senderId, Matrix *importanceMatrix, NotificationManager *nm)
+{
+
+    if (isDraftActive(*d))
+    {
+        printf("\nMaaf, sudah ada draft terbuat! Silahkan finalisasi draft yang sudah dibuat.\n");
+        return false;
+    }
+
+    // Cari email original
+    Email *originalEmail = NULL;
+    for (int i = 0; i < emails->neff; i++)
+    {
+        if (emails->buffer[i].id == originalEmailId)
+        {
+            originalEmail = &emails->buffer[i];
+            break;
+        }
+    }
+
+    if (originalEmail == NULL)
+    {
+        printf("\nEmail yang ingin dibalas tidak ditemukan.\n");
+        return false;
+    }
+
+    // Buat draft baru untuk balasan
+    CreateDraft(d);
+    d->content.senderId = senderId;
+    d->content.recipientId = originalEmail->senderId;
+    d->content.ccRecipientId = EMAIL_MARK; // CC perlu diisi manual
+    d->content.replyToId = originalEmailId;
+
+    // Format subject untuk reply
+    char replySubject[MAX_SUBJECT_LENGTH];
+    int depth = getEmailDepth(originalEmail->subject);
+    formatReplySubject(replySubject, depth + 1);
+    stringCopy(d->content.subject, replySubject);
+
+    // Set importance awal berdasarkan importance email original
+    d->content.importance = originalEmail->importance;
+
+    d->isActive = true;
+    Push(&d->undoStack, d->content);
+    clearStack(&d->redoStack);
+
+    return true;
+}
+
+void handleReplyNotification(Email reply, Tree *emailThread,
+                             Matrix *importanceMatrix, NotificationManager *nm)
+{
+
+    // Tambahkan reply ke thread
+    addReply(emailThread, reply, reply.replyToId);
+
+    // Dapatkan notifikasi penerima
+    Notifikasi *recipientNotif = getUserNotifications(nm, reply.recipientId);
+    if (recipientNotif != NULL)
+    {
+        // Buat notifikasi dengan format khusus untuk balasan
+        Notification newNotif;
+        newNotif.time = DATETIMEToSeconds(reply.timestamp);
+        newNotif.importance = reply.importance;
+
+        // Format subject untuk menunjukkan ini balasan
+        char notifSubject[150];
+        sprintf(notifSubject, "Reply to: %s", reply.subject);
+        stringCopy(newNotif.subject, notifSubject);
+
+        enqueueNotifikasi(recipientNotif, newNotif);
+    }
 }

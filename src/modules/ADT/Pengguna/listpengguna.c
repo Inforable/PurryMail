@@ -192,7 +192,7 @@ boolean isValidEmailFormat(char *email)
           email[0] == '%' || email[0] == '+' ||
           email[0] == '-'))
     {
-        return false; //karakter tidak sesuai regex
+        return false; // karakter tidak sesuai regex
     }
 
     while (email[i] != '\0')
@@ -218,7 +218,7 @@ boolean isValidEmailFormat(char *email)
             }
             else
             {
-                return false; //karakter tidak sesuai regex
+                return false; // karakter tidak sesuai regex
             }
             break;
 
@@ -241,11 +241,11 @@ boolean isValidEmailFormat(char *email)
             }
             else
             {
-                return false; //karakter tidak sesuai regex
+                return false; // karakter tidak sesuai regex
             }
             break;
 
-        case 2: // Validasi TLD 
+        case 2: // Validasi TLD
             if ((email[i] >= 'a' && email[i] <= 'z') ||
                 (email[i] >= 'A' && email[i] <= 'Z'))
             {
@@ -269,32 +269,42 @@ boolean isValidEmailFormat(char *email)
     return true;
 }
 
-void intToUserID(int id, char* userID) {
+void intToUserID(int id, char *userID)
+{
     sprintf(userID, "USER%03d", id);
 }
 
-int emailToId(ListPengguna l, char* email) {
-    for (int i = 0; i < ListPenggunaLength(l); i++) {
-        if (stringStringCompare(l.contents[i].email, email)) {
+int emailToId(ListPengguna l, char *email)
+{
+    for (int i = 0; i < ListPenggunaLength(l); i++)
+    {
+        if (stringStringCompare(l.contents[i].email, email))
+        {
             return l.contents[i].id;
         }
     }
     return EMAIL_MARK;
 }
 
-void idToEmail(ListPengguna l, int id, char* email) {
-    for (int i = 0; i < ListPenggunaLength(l); i++) {
-        if (l.contents[i].id == id) {
+void idToEmail(ListPengguna l, int id, char *email)
+{
+    for (int i = 0; i < ListPenggunaLength(l); i++)
+    {
+        if (l.contents[i].id == id)
+        {
             stringCopy(email, l.contents[i].email);
             return;
         }
     }
-    email[0] = '\0';  // Email kosong jika ID tidak ditemukan
+    email[0] = '\0'; // Email kosong jika ID tidak ditemukan
 }
 
-void getUserEmail(ListPengguna l, int userId, char *email) {
-    for (int i = 0; i < CAPACITY_STATIK; i++) {
-        if (l.contents[i].id == userId) {
+void getUserEmail(ListPengguna l, int userId, char *email)
+{
+    for (int i = 0; i < CAPACITY_STATIK; i++)
+    {
+        if (l.contents[i].id == userId)
+        {
             stringCopy(email, l.contents[i].email);
             return;
         }

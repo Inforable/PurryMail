@@ -1,12 +1,16 @@
-/* File: tree.h */
 #ifndef TREE_H
 #define TREE_H
 
 #include "../../boolean.h"
 #include "../Email/email.h"
+#include "../Matrix/matrix.h"
+#include "../Tree/tree.h"
+#include "../../../features/notifikasi/notifikasi.h"
+#include "../../../features/statusKepentingan/statusKepentingan.h"
 
-typedef struct tNode* Address;
-typedef struct tNode {
+typedef struct tNode *Address;
+typedef struct tNode
+{
     Email info;
     Address firstChild;
     Address nextSibling;
@@ -63,5 +67,39 @@ void deallocTree(Tree *t);
 /* Menghapus semua node pada tree */
 /* I.S. Tree t terdefinisi */
 /* F.S. Semua node pada tree dihapus dan dikembalikan ke sistem */
+
+/* *** Additional Helper Functions *** */
+void updateThreadImportance(Tree t, Matrix *importanceMatrix);
+/* Mengupdate importance level untuk semua email dalam thread */
+/* I.S. Tree t terdefinisi, importanceMatrix terdefinisi */
+/* F.S. Importance values diupdate berdasarkan interaksi dalam thread */
+
+boolean isUserInThread(Tree t, int userId);
+/* Mengecek apakah user terlibat dalam thread */
+/* Mengembalikan true jika user adalah pengirim/penerima dalam thread */
+
+/* *** Fungsi Thread dengan Notifikasi *** */
+void addReplyWithNotification(Tree *t, Email reply, int parentId, 
+    Matrix *importanceMatrix, NotificationManager *nm);
+/* Menambahkan reply sebagai anak dari email dengan id parentId dan membuat notifikasi */
+/* I.S. Tree t terdefinisi, parentId valid, reply terdefinisi */
+/* F.S. Reply ditambahkan sebagai anak dan notifikasi dibuat jika perlu */
+
+void notifyThreadParticipants(Tree t, Email newEmail, Matrix *importanceMatrix, 
+    NotificationManager *nm);
+/* Membuat notifikasi untuk semua partisipan dalam thread */
+/* I.S. Tree t terdefinisi, newEmail adalah email baru dalam thread */
+/* F.S. Notifikasi dibuat untuk semua partisipan yang relevan */
+
+/* *** Fungsi Thread Info untuk Notifikasi *** */
+int getThreadDepthForNotification(Tree t, int emailId);
+/* Menghitung kedalaman thread untuk format notifikasi */
+/* Mengembalikan kedalaman email dalam thread (1 untuk root) */
+
+void collectThreadParticipants(Tree t, int participants[], int *count);
+/* Mengumpulkan semua ID pengguna yang terlibat dalam thread */
+/* I.S. participants array kosong, count = 0 */
+/* F.S. participants berisi unique user IDs, count = jumlah partisipan */
+
 
 #endif

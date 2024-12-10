@@ -3,6 +3,7 @@
 #include "email.h"
 #include "init.h"
 
+
 /* *** KREATOR *** */
 void CreateEmail(Email *email)
 {
@@ -72,24 +73,6 @@ boolean isValidRecipient(ListPengguna l, int recipientId)
     return false;
 }
 
-boolean sendEmail(ListDinEmail *l, Email draft, int importance)
-{
-    if (l->neff >= MAX_EMAILS)
-    {
-        return false;
-    }
-    DATETIME temp;
-    GetCurrentDATETIME(&temp);
-
-    draft.id = l->neff + 1; // Generate ID baru
-    draft.importance = importance;
-    draft.timestamp = temp;
-    // Mengambil waktu saat ini
-
-    insertEmail(l, draft);
-    return true;
-}
-
 /* *** OPERASI INBOX *** */
 void markAsRead(ListDinEmail *l, int emailId)
 {
@@ -132,12 +115,14 @@ void getUnreadEmails(ListDinEmail l, ListDinEmail *unread)
     }
 }
 
-void displayEmail(Email e, Tree emailThread) {
+void displayEmail(Email e, Tree emailThread)
+{
     printf("[----------------------------[ Baca Pesan ]---------------------------]\n");
     printf("| Inbox ID: EMAIL%03d                                                  |\n", e.id);
     printf("| Subject: %-52s|\n", e.subject);
     printf("| Pengirim: USER%03d                                                   |\n", e.senderId);
-    if (e.ccRecipientId != EMAIL_MARK) {
+    if (e.ccRecipientId != EMAIL_MARK)
+    {
         printf("| Cc: USER%03d                                                        |\n", e.ccRecipientId);
     }
     printf("| Timestamp: ");
@@ -146,7 +131,8 @@ void displayEmail(Email e, Tree emailThread) {
     printf("[---------------------------------------------------------------------]\n\n");
 
     // If this is a reply, display the thread history
-    if (e.replyToId != EMAIL_MARK && emailThread != NULL) {
+    if (e.replyToId != EMAIL_MARK && emailThread != NULL)
+    {
         displayReplyThread(emailThread, e.id);
     }
 
@@ -185,20 +171,23 @@ void displayInbox(ListDinEmail l, int page, int itemsPerPage)
     printf("[---------------------------------------------------------------------]\n");
 }
 
-void displayDraft(Draft d) {
-    if (!isDraftActive(d)) {
+void displayDraft(Draft d)
+{
+    if (!isDraftActive(d))
+    {
         printf("\nTidak ada draft yang sedang aktif.\n");
         return;
     }
 
     printf("\nEmail Penerima: USER%03d\n", d.content.recipientId);
-    printf("Penerima CC: %s\n", 
-        d.content.ccRecipientId == EMAIL_MARK ? "*Tidak Ada*" : "USER%03d");
+    printf("Penerima CC: %s\n",
+           d.content.ccRecipientId == EMAIL_MARK ? "*Tidak Ada*" : "USER%03d");
     printf("Subjek: %s\n", d.content.subject);
     printf("Body:\n%s\n", d.content.body);
 }
 
-void displayDraftPrompts() {
+void displayDraftPrompts()
+{
     printf("Masukkan Email Penerima: ");
     printf("Masukkan Penerima CC: ");
     printf("Masukkan Subjek: ");
@@ -230,23 +219,17 @@ void getStarredEmails(ListDinEmail l, ListDinEmail *starred)
     }
 }
 
-void batalDraft(Email *email){
-    if(!createdDraft){
-        printf("Belum ada draft yang dibuat");
-        return;
-    } 
-    email->id = EMAIL_MARK;
-    email->senderId = EMAIL_MARK;
-    email->recipientId = EMAIL_MARK;
-    email->ccRecipientId = EMAIL_MARK;
-    email->subject[0] = '\0';
-    email->body[0] = '\0';
-    email->replyToId = EMAIL_MARK;
-    email->isRead = false;
-    email->isStarred = false;
-    email->importance = 0;
-    printf("Draft email berhasil dibatalkan!\n");
-    createdDraft = false;
+/* *** VALIDASI *** */
+boolean isValidEmailId(ListDinEmail l, int emailId)
+{
+    for (int i = 0; i < l.neff; i++)
+    {
+        if (l.buffer[i].id == emailId)
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 boolean isValidSubject(char *subject)
@@ -255,10 +238,10 @@ boolean isValidSubject(char *subject)
     return len > 0 && len < MAX_SUBJECT_LENGTH;
 }
 
-void kirimDraft(Email *email){
-    //kirim
-    printf("Draft email berhasil dikirim!\n");
-    createdDraft = false;
+boolean isValidBody(char *body)
+{
+    int len = stringLength(body);
+    return len > 0 && len < MAX_BODY_LENGTH;
 }
 
 void generateEmailId(Email *email)
@@ -310,68 +293,79 @@ void copyEmail(Email *dest, Email src)
     *dest = src; // Karena semua field adalah tipe dasar, copy langsung aman
 }
 
-void updateImportanceOnSend(Matrix *importanceMatrix, Email email) {
+void updateImportanceOnSend(Matrix *importanceMatrix, Email email)
+{
     // Update importance sender -> recipient
     incrementImportance(importanceMatrix, email.senderId, email.recipientId);
-    
+
     // If there's a CC recipient, update importance sender -> CC
-    if (email.ccRecipientId != EMAIL_MARK) {
+    if (email.ccRecipientId != EMAIL_MARK)
+    {
         incrementImportance(importanceMatrix, email.senderId, email.ccRecipientId);
     }
 }
 
-boolean isEmailImportant(Matrix importanceMatrix, Email email, int minImportance) {
+boolean isEmailImportant(Matrix importanceMatrix, Email email, int minImportance)
+{
     // Check importance between sender and recipient
     int importanceToRecipient = getImportanceValue(importanceMatrix, email.senderId, email.recipientId);
-    
+
     // If there's a CC, check importance between sender and CC
-    if (email.ccRecipientId != EMAIL_MARK) {
+    if (email.ccRecipientId != EMAIL_MARK)
+    {
         int importanceToCc = getImportanceValue(importanceMatrix, email.senderId, email.ccRecipientId);
         return importanceToRecipient >= minImportance || importanceToCc >= minImportance;
     }
-    
+
     return importanceToRecipient >= minImportance;
 }
 
-int getEmailImportance(Matrix importanceMatrix, Email email) {
+int getEmailImportance(Matrix importanceMatrix, Email email)
+{
     int importance = getImportanceValue(importanceMatrix, email.senderId, email.recipientId);
-    
-    if (email.ccRecipientId != EMAIL_MARK) {
+
+    if (email.ccRecipientId != EMAIL_MARK)
+    {
         int ccImportance = getImportanceValue(importanceMatrix, email.senderId, email.ccRecipientId);
-        if (ccImportance > importance) {
+        if (ccImportance > importance)
+        {
             importance = ccImportance;
         }
     }
-    
+
     return importance;
 }
 
 /* Modify the existing sendEmail function */
-boolean sendEmail(ListDinEmail *l, Email draft, Matrix *importanceMatrix) {
-    if (l->neff >= MAX_EMAILS) {
+boolean sendEmail(ListDinEmail *l, Email draft, Matrix *importanceMatrix)
+{
+    if (l->neff >= MAX_EMAILS)
+    {
         return false;
     }
 
     // Generate email ID and set timestamp
     generateEmailId(&draft);
     GetCurrentDATETIME(&draft.timestamp);
-    
+
     // Update importance matrix and get importance value
     updateImportanceOnSend(importanceMatrix, draft);
     draft.importance = getEmailImportance(*importanceMatrix, draft);
-    
+
     // Add email to list
     insertEmail(l, draft);
-    
+
     return true;
 }
 
-void displayReplyThread(Tree t, int emailId) {
+void displayReplyThread(Tree t, int emailId)
+{
     ListDinEmail thread;
     getEmailThread(t, emailId, &thread);
-    
+
     // Display all parent emails in the thread except the current one
-    for (int i = 0; i < thread.neff - 1; i++) {
+    for (int i = 0; i < thread.neff - 1; i++)
+    {
         Email e = thread.buffer[i];
         printf("[%s]\n", e.subject);
         printf("[---------------------------------------------------------------------]\n");
@@ -380,33 +374,39 @@ void displayReplyThread(Tree t, int emailId) {
     }
 }
 
-int calculateReplyDepth(Tree t, int emailId) {
+int calculateReplyDepth(Tree t, int emailId)
+{
     ListDinEmail thread;
     getEmailThread(t, emailId, &thread);
     return thread.neff; // The depth is the number of emails in the thread
 }
 
-void formatReplySubject(char *subject, int depth) {
+void formatReplySubject(char *subject, int depth)
+{
     char temp[MAX_SUBJECT_LENGTH];
     stringCopy(temp, subject);
-    
+
     // If the subject is already a reply, extract the original subject
-    if (stringNCompare(temp, "Re[", 3)) {
+    if (stringNCompare(temp, "Re[", 3))
+    {
         // Find the original subject after ": "
         char *originalSubject = strstr(temp, ": ");
-        if (originalSubject != NULL) {
+        if (originalSubject != NULL)
+        {
             originalSubject += 2; // Skip ": "
             sprintf(subject, "Re[%d]: %s", depth, originalSubject);
             return;
         }
     }
-    
+
     // If it's a new reply
     sprintf(subject, "Re[%d]: %s", depth, temp);
 }
 
-void handleReply(Tree *emailTree, Email originalEmail, Draft *draft) {
-    if (isDraftActive(*draft)) {
+void handleReply(Tree *emailTree, Email originalEmail, Draft *draft)
+{
+    if (isDraftActive(*draft))
+    {
         printf("\nMaaf, sudah ada draft terbuat! Silahkan finalisasi draft yang sudah dibuat.\n");
         return;
     }
@@ -418,8 +418,8 @@ void handleReply(Tree *emailTree, Email originalEmail, Draft *draft) {
     CreateDraft(draft);
     draft->content.senderId = originalEmail.recipientId; // Balasan dari penerima original
     draft->content.recipientId = originalEmail.senderId; // Ke pengirim original
-    draft->content.ccRecipientId = EMAIL_MARK; // CC dikosongkan untuk diisi manual
-    draft->content.replyToId = originalEmail.id; // Set reference ke email yang dibalas
+    draft->content.ccRecipientId = EMAIL_MARK;           // CC dikosongkan untuk diisi manual
+    draft->content.replyToId = originalEmail.id;         // Set reference ke email yang dibalas
 
     // Format subject dengan depth yang sesuai
     char newSubject[MAX_SUBJECT_LENGTH];
@@ -429,23 +429,27 @@ void handleReply(Tree *emailTree, Email originalEmail, Draft *draft) {
 
     // Aktifkan draft
     draft->isActive = true;
-    
+
     // Simpan versi awal di undoStack
     Push(&draft->undoStack, draft->content);
     clearStack(&draft->redoStack);
 }
 
-boolean createReplyDraft(Draft *d, Tree *emailTree, ListDinEmail *emails, int originalEmailId, int senderId) {
+boolean createReplyDraft(Draft *d, Tree *emailTree, ListDinEmail *emails, int originalEmailId, int senderId)
+{
     // Cari email original
     Email *originalEmail = NULL;
-    for (int i = 0; i < emails->neff; i++) {
-        if (emails->buffer[i].id == originalEmailId) {
+    for (int i = 0; i < emails->neff; i++)
+    {
+        if (emails->buffer[i].id == originalEmailId)
+        {
             originalEmail = &emails->buffer[i];
             break;
         }
     }
 
-    if (originalEmail == NULL) {
+    if (originalEmail == NULL)
+    {
         printf("\nEmail yang ingin dibalas tidak ditemukan.\n");
         return false;
     }
@@ -453,3 +457,95 @@ boolean createReplyDraft(Draft *d, Tree *emailTree, ListDinEmail *emails, int or
     handleReply(emailTree, *originalEmail, d);
     return true;
 }
+
+/* *** NOTIFICATION RELATED FUNCTIONS *** */
+
+void createEmailNotification(Email e, Matrix importanceMatrix, Notifikasi *notif)
+{
+    if (!isNotificationWorthy(e, importanceMatrix))
+    {
+        return;
+    }
+
+    // Buat notifikasi baru
+    Notification newNotif;
+
+    // Convert DATETIME ke detik untuk timestamp notifikasi
+    newNotif.time = DATETIMEToSeconds(e.timestamp);
+
+    // Set importance berdasarkan status email
+    newNotif.importance = e.importance;
+
+    // Copy subject
+    stringCopy(newNotif.subject, e.subject);
+
+    // Masukkan ke queue notifikasi
+    enqueueNotifikasi(notif, newNotif);
+}
+
+boolean isNotificationWorthy(Email e, Matrix importanceMatrix)
+{
+    // Email harus belum dibaca
+    if (e.isRead)
+    {
+        return false;
+    }
+
+    // Cek importance level berdasarkan matriks kepentingan
+    int importance = getImportanceValue(importanceMatrix, e.senderId, e.recipientId);
+    if (importance < MIN_INTERACTION_THRESHOLD)
+    {
+        return false;
+    }
+
+    // Jika ada CC, cek juga importance untuk CC
+    if (e.ccRecipientId != EMAIL_MARK)
+    {
+        int ccImportance = getImportanceValue(importanceMatrix, e.senderId, e.ccRecipientId);
+        if (ccImportance >= MIN_INTERACTION_THRESHOLD)
+        {
+            return true;
+        }
+    }
+
+    return true;
+}
+
+boolean sendEmailWithNotification(ListDinEmail *l, Email draft, Matrix *importanceMatrix, Notifikasi *notif)
+{
+    if (l->neff >= MAX_EMAILS)
+    {
+        return false;
+    }
+
+    // Set timestamp pengiriman
+    GetCurrentDATETIME(&draft.timestamp);
+
+    // Generate ID email
+    generateEmailId(&draft);
+
+    // Update importance matrix dan set nilai importance email
+    updateImportanceOnSend(importanceMatrix, draft);
+    draft.importance = getEmailImportance(*importanceMatrix, draft);
+
+    // Tambahkan ke list email
+    insertEmail(l, draft);
+
+    // Buat notifikasi untuk penerima utama
+    createEmailNotification(draft, *importanceMatrix, notif);
+
+    // Jika ada CC, buat notifikasi terpisah untuk penerima CC
+    if (draft.ccRecipientId != EMAIL_MARK)
+    {
+        // Buat salinan email untuk CC dengan recipientId yang berbeda
+        Email ccEmail = draft;
+        ccEmail.recipientId = draft.ccRecipientId;
+        ccEmail.ccRecipientId = EMAIL_MARK;
+        createEmailNotification(ccEmail, *importanceMatrix, notif);
+    }
+
+    return true;
+}
+
+/* Modifikasi fungsi yang sudah ada untuk mendukung notifikasi */
+

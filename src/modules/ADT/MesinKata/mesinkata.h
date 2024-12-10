@@ -93,11 +93,13 @@ void stringCopy(char *dest, char *src);
    F.S. : dest berisi kopi karakter-karakter dari src dan diakhiri dengan null terminator
    Proses : Melakukan kopi karakter satu per satu sampai bertemu null terminator */
 
-boolean stringNCompare(char* str1, char* str2, int n);
+boolean stringNCompare(char *str1, char *str2, int n);
 /* Membandingkan n karakter pertama dari dua string
    I.S. str1 dan str2 terdefinisi, n >= 0
    F.S. Mengembalikan:
         - true jika n karakter pertama kedua string sama
         - false jika berbeda atau salah satu string lebih pendek dari n */
+
+int stringSpan(char *str, char *reject);
 
 #endif

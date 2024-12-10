@@ -2,49 +2,45 @@
 #ifndef USER_H
 #define USER_H
 
+#include "../../boolean.h"
 #include "../MesinKata/mesinkata.h"
 #include "../Pengguna/listpengguna.h"
-#include "../../boolean.h"
+#include "../Tree/tree.h"
 #include "../../../features/Init/init.h"
+#include "../../../features/notifikasi/notifikasi.h"
 
 extern User *currentUser;
+#define CAPACITY_STATIK_U 20
 
-/* ********** HANDLER LOGIN/REGISTER ********** */
-boolean handleRegister(ListPengguna *l);
-/* Menangani proses registrasi dari input pengguna
-   I.S. l terdefinisi
-   F.S. - jika registrasi berhasil:
-          * pengguna baru ditambahkan ke l
-          * mengembalikan true
-          - jika gagal: mengembalikan false
-   Proses:
-   1. Meminta input email dan password
-   2. Validasi:
-      - Email belum terdaftar
-      - Format email valid
-      - Panjang email valid
-      - Panjang password valid
-   3. Jika valid, tambahkan pengguna baru ke list */
+typedef struct
+{
+   int userId;
+   Notifikasi notifications;
+} UserNotifications;
 
-boolean handleLogin(ListPengguna *l);
-/* Menangani proses login dari input pengguna
-   I.S. l terdefinisi
-   F.S. - jika login berhasil:
-          * currentUser terisi dengan user yang login
-          * mengembalikan true
-          - jika gagal: mengembalikan false
-   Proses:
-   1. Meminta input email dan password
-   2. Validasi:
-      - Email terdaftar
-      - Password sesuai
-   3. Jika valid, set currentUser */
+typedef struct
+{
+   UserNotifications notifData[CAPACITY_STATIK_U];
+   int neff;
+} NotificationManager;
+
+/* *** HANDLER LOGIN/REGISTER dengan NOTIFIKASI *** */
+boolean handleLogin(ListPengguna *l, NotificationManager *nm);
+/* Menangani proses login dengan tambahan menampilkan notifikasi
+   I.S. l dan nm terdefinisi
+   F.S. - jika login berhasil: currentUser terisi dan notifikasi ditampilkan
+        - jika gagal: mengembalikan false */
+
+boolean handleRegister(ListPengguna *l, NotificationManager *nm);
+/* Menangani proses registrasi dengan inisialisasi notifikasi
+   I.S. l dan nm terdefinisi
+   F.S. - jika registrasi berhasil: user baru ditambahkan dan storage notifikasi diinisialisasi
+        - jika gagal: mengembalikan false */
 
 void handleLogout();
-/* Menangani proses logout pengguna
+/* Menangani proses logout
    I.S. sembarang
-   F.S. - jika berhasil: currentUser = NULL
-        - jika gagal: tampilkan pesan error */
+   F.S. currentUser = NULL */
 
 /* ********** FUNGSI HELPER ********** */
 Word getEmailInput();
@@ -141,5 +137,31 @@ void displayAlreadyLoggedInError();
 /* Menampilkan pesan error ketika mencoba login/register saat sudah login
    I.S. sembarang
    F.S. Pesan error sudah login ditampilkan ke layar */
+
+/* *** NOTIFICATION MANAGER *** */
+void CreateNotificationManager(NotificationManager *nm);
+/* I.S. nm sembarang
+   F.S. Membuat notification manager kosong */
+
+void addUserNotifications(NotificationManager *nm, int userId);
+/* I.S. nm terdefinisi
+   F.S. Menambahkan storage notifikasi untuk user baru */
+
+Notifikasi *getUserNotifications(NotificationManager *nm, int userId);
+/* Mengembalikan pointer ke notifikasi milik userId, NULL jika tidak ditemukan */
+
+/* *** DISPLAY FUNCTIONS *** */
+void displayUserNotifications(Notifikasi notif);
+/* Menampilkan notifikasi user yang sedang login
+   I.S. notif terdefinisi
+   F.S. Notifikasi ditampilkan sesuai format */
+
+/* ... (fungsi-fungsi lain yang sudah ada sebelumnya) ... */
+
+/* *** HELPER FUNCTIONS *** */
+void cleanupOldNotifications(Notifikasi *notif, int maxAge);
+/* Membersihkan notifikasi yang lebih lama dari maxAge (dalam detik)
+   I.S. notif terdefinisi
+   F.S. Notifikasi lama dihapus dari queue */
 
 #endif

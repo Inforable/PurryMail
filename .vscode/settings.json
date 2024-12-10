@@ -1,3 +1,12 @@
 {
-    "makefile.configureOnOpen": true
+    "makefile.configureOnOpen": true,
+    "files.associations": {
+        "xmemory": "c",
+        "*.rh": "c",
+        "boolean.h": "c",
+        "init.h": "c",
+        "mesinkarakter.h": "c",
+        "mesinkata.h": "c"
+    },
+    "C_Cpp.default.compilerPath": "/usr/bin/gcc"
 }

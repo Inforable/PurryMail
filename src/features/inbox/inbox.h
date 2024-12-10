@@ -75,14 +75,4 @@ void getUnreadEmails(Inbox *inbox, Inbox *unread);
 /* I.S. inbox terdefinisi, unread belum terdefinisi */
 /* F.S. unread berisi email yang belum dibaca dari inbox */
 
-void incrementImportance(Matrix *importanceMatrix, int senderId, int recipientId);
-/* Menambah nilai kepentingan antara dua pengguna dalam matriks kepentingan */
-/* I.S. : m terdefinisi, fromUser dan toUser adalah ID pengguna yang valid (1..jumlah_pengguna) */
-/* F.S. : Nilai kepentingan dari fromUser ke toUser dalam matriks m bertambah 1.
-          Jika indeks tidak valid, matriks tidak berubah */
-
-boolean isDatetimeLess(DATETIME dt1, DATETIME dt2);
-/* Mengembalikan true jika dt1 lebih kecil dari dt2 */
-
-
 #endif

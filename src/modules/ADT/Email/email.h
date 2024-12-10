@@ -1,14 +1,13 @@
 #ifndef EMAIL_H
 #define EMAIL_H
 
-#include "../boolean.h"
-#include "../ADT/MesinKata/mesinkata.h"
-#include "../ADT/Datetime/datetime.h"
-#include "../ADT/Tree/tree.h"
-#include "../ADT/Pengguna/listpengguna.h"
-#include "../ADT/Matrix/matrix.h" 
-#include "../ADT/Draft/draft.h"
-
+#include "../../boolean.h"
+#include "../Draft/draft.h"
+#include "../Matrix/matrix.h"
+#include "../Datetime/datetime.h"
+#include "../MesinKata/mesinkata.h"
+#include "../Pengguna/listpengguna.h"
+#include "../../../features/notifikasi/notifikasi.h"
 
 #define MAX_SUBJECT_LENGTH 100
 #define MAX_BODY_LENGTH 1000
@@ -17,23 +16,23 @@
 
 typedef struct
 {
-    int id;                           /* ID unik email */
-    int senderId;                     /* ID pengirim */
-    int recipientId;                  /* ID penerima utama */
-    int ccRecipientId;                /* ID penerima CC, -1 jika tidak ada */
-    DATETIME timestamp;               /* Waktu pengiriman */
-    char subject[MAX_SUBJECT_LENGTH]; /* Subjek email */
-    char body[MAX_BODY_LENGTH];       /* Isi email */
-    int replyToId;                    /* ID email yang dibalas, -1 jika bukan balasan */
-    boolean isRead;                   /* Status sudah dibaca atau belum */
-    boolean isStarred;                /* Status untuk fitur Starred Email (bonus) */
-    int importance;                   /* Nilai kepentingan email */
+   int id;                           /* ID unik email */
+   int senderId;                     /* ID pengirim */
+   int recipientId;                  /* ID penerima utama */
+   int ccRecipientId;                /* ID penerima CC, -1 jika tidak ada */
+   DATETIME timestamp;               /* Waktu pengiriman */
+   char subject[MAX_SUBJECT_LENGTH]; /* Subjek email */
+   char body[MAX_BODY_LENGTH];       /* Isi email */
+   int replyToId;                    /* ID email yang dibalas, -1 jika bukan balasan */
+   boolean isRead;                   /* Status sudah dibaca atau belum */
+   boolean isStarred;                /* Status untuk fitur Starred Email (bonus) */
+   int importance;                   /* Nilai kepentingan email */
 } Email;
 
 typedef struct
 {
-    Email buffer[MAX_EMAILS]; /* Buffer penyimpanan email */
-    int neff;                 /* Jumlah email efektif */
+   Email buffer[MAX_EMAILS]; /* Buffer penyimpanan email */
+   int neff;                 /* Jumlah email efektif */
 } ListDinEmail;
 
 /* *** KREATOR *** */
@@ -194,8 +193,28 @@ void handleReply(Tree *emailTree, Email originalEmail, Draft *draft);
 /* Menangani pembuatan balasan email
    I.S. emailTree terdefinisi, originalEmail adalah email yang akan dibalas,
         draft adalah draft yang akan digunakan untuk balasan
-   F.S. Draft diisi dengan format balasan yang sesuai dan 
+   F.S. Draft diisi dengan format balasan yang sesuai dan
         terintegrasi dengan tree email */
 
+/* *** NOTIFICATION RELATED FUNCTIONS *** */
+void createEmailNotification(Email e, Matrix importanceMatrix, Notifikasi *notif);
+/* Membuat notifikasi dari sebuah email
+   I.S. email terdefinisi, importanceMatrix terdefinisi, notif terdefinisi
+   F.S. Notifikasi baru ditambahkan ke queue notifikasi jika email dianggap penting */
+
+boolean isNotificationWorthy(Email e, Matrix importanceMatrix);
+/* Mengecek apakah sebuah email layak dibuat notifikasinya
+   Mengembalikan true jika:
+   - Email belum dibaca (isRead = false)
+   - Level importance melebihi threshold
+   - Bukan email dari draft yang belum selesai */
+
+/* *** OPERASI PENGIRIMAN EMAIL DENGAN NOTIFIKASI *** */
+boolean sendEmailWithNotification(ListDinEmail *l, Email draft, Matrix *importanceMatrix, Notifikasi *notif);
+/* Mengirim email dan membuat notifikasi jika perlu
+   I.S. l, draft, importanceMatrix, dan notif terdefinisi
+   F.S. - Email terkirim dan ditambahkan ke list l
+        - Notifikasi dibuat jika email dianggap penting
+        - Mengembalikan true jika berhasil */
 
 #endif

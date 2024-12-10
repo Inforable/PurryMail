@@ -2,17 +2,20 @@
 #ifndef DRAFT_H
 #define DRAFT_H
 
+#include "../../boolean.h"
+#include "../User/user.h"
 #include "../Email/email.h"
 #include "../Stack/stack.h"
 #include "../Datetime/datetime.h"
 #include "../Pengguna/listpengguna.h"
-#include "../../boolean.h"
+#include "../../../features/notifikasi/notifikasi.h"
 
-typedef struct {
-    Email content;         // Konten email draft
-    Stack undoStack;       // Stack untuk UNDO
-    Stack redoStack;       // Stack untuk REDO
-    boolean isActive;      // Status apakah sedang dalam mode draft
+typedef struct
+{
+   Email content;    // Konten email draft
+   Stack undoStack;  // Stack untuk UNDO
+   Stack redoStack;  // Stack untuk REDO
+   boolean isActive; // Status apakah sedang dalam mode draft
 } Draft;
 
 /* *** KONSTRUKTOR *** */
@@ -22,12 +25,12 @@ void CreateDraft(Draft *d);
 
 /* *** OPERASI DRAFT *** */
 boolean createNewDraft(Draft *d, ListPengguna users, int senderId, Word recipientEmail, Word ccEmail, Word subject, Word body);
-/* Membuat draft baru dengan konten yang diberikan 
+/* Membuat draft baru dengan konten yang diberikan
    I.S. d terdefinisi, users terdefinisi, semua parameter valid
    F.S. Draft dibuat jika belum ada draft aktif, mengembalikan true jika berhasil */
 
 void cancelDraft(Draft *d);
-/* I.S. d terdefinisi 
+/* I.S. d terdefinisi
    F.S. d dikembalikan ke kondisi awal (tidak aktif) */
 
 boolean updateDraft(Draft *d, ListPengguna users, Word recipientEmail, Word ccEmail, Word subject, Word body);
@@ -79,7 +82,7 @@ boolean createReplyDraft(Draft *d, ListDinEmail emails, int originalEmailId, int
    I.S. d terdefinisi, emails terdefinisi, originalEmailId valid
    F.S. Draft balasan dibuat dengan format yang sesuai */
 
-void saveDraftState(Draft* draft, char* filename);
+void saveDraftState(Draft *draft, char *filename);
 /* Menyimpan state draft ke file
    I.S. draft terdefinisi, filename adalah nama file yang valid
    F.S. State draft tersimpan ke file, termasuk:
@@ -87,12 +90,41 @@ void saveDraftState(Draft* draft, char* filename);
         - Konten email draft saat ini
         - Stack undo/redo jika ada */
 
-void loadDraftState(Draft* draft, char* filename);
+void loadDraftState(Draft *draft, char *filename);
 /* Memuat state draft dari file
    I.S. draft sudah diinisialisasi, filename adalah nama file yang valid
    F.S. State draft termuat dari file, termasuk:
         - Status aktif/tidak
         - Konten email draft
         - Stack undo/redo */
+
+/* *** OPERASI DRAFT DENGAN NOTIFIKASI *** */
+boolean createNewDraftWithNotification(Draft *d, ListPengguna users, int senderId,
+                                       Word recipientEmail, Word ccEmail, Word subject, Word body, Matrix *importanceMatrix);
+/* Membuat draft baru dengan konten yang diberikan dan mempersiapkan notifikasi
+   I.S. d terdefinisi, users terdefinisi, semua parameter valid
+   F.S. Draft dibuat jika belum ada draft aktif, mengembalikan true jika berhasil */
+
+boolean sendDraftWithNotification(Draft *d, ListDinEmail *emails,
+                                  Matrix *importanceMatrix, NotificationManager *nm);
+/* Mengirim draft sebagai email dengan notifikasi
+   I.S. d terdefinisi dan aktif, emails terdefinisi, importanceMatrix terdefinisi
+   F.S. - Draft dikonversi menjadi email dan ditambahkan ke emails
+        - Notifikasi dibuat jika perlu
+        - Draft menjadi tidak aktif
+        - Mengembalikan true jika berhasil */
+
+/* *** OPERASI REPLY DENGAN NOTIFIKASI *** */
+boolean createReplyDraftWithNotification(Draft *d, ListDinEmail *emails,
+                                         int originalEmailId, int senderId, Matrix *importanceMatrix, NotificationManager *nm);
+/* Membuat draft balasan dengan persiapan notifikasi
+   I.S. d terdefinisi, emails terdefinisi, originalEmailId valid
+   F.S. Draft balasan dibuat dengan format yang sesuai dan persiapan notifikasi */
+
+void handleReplyNotification(Email reply, Tree *emailThread,
+                             Matrix *importanceMatrix, NotificationManager *nm);
+/* Menangani notifikasi untuk email balasan
+   I.S. reply terdefinisi, emailThread terdefinisi
+   F.S. Notifikasi balasan dibuat jika diperlukan */
 
 #endif
