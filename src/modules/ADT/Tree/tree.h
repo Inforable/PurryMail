@@ -1,22 +1,10 @@
 #ifndef TREE_H
 #define TREE_H
 
+#include "../types.h"
 #include "../../boolean.h"
-#include "../Email/email.h"
-#include "../Matrix/matrix.h"
-#include "../Tree/tree.h"
 #include "../../../features/notifikasi/notifikasi.h"
 #include "../../../features/statusKepentingan/statusKepentingan.h"
-
-typedef struct tNode *Address;
-typedef struct tNode
-{
-    Email info;
-    Address firstChild;
-    Address nextSibling;
-} Node;
-
-typedef Address Tree;
 
 /* *** Konstruktor *** */
 void CreateTree(Tree *t);
@@ -101,5 +89,5 @@ void collectThreadParticipants(Tree t, int participants[], int *count);
 /* I.S. participants array kosong, count = 0 */
 /* F.S. participants berisi unique user IDs, count = jumlah partisipan */
 
-
+void displayReplyThread(Tree t, int emailId);
 #endif

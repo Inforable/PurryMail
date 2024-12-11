@@ -1,13 +1,8 @@
 #ifndef INIT_H
 #define INIT_H
 
+#include "../../modules/ADT/types.h"
 #include "../../modules/ADT/MesinKata/mesinkata.h"
-#include "../../modules/ADT/Pengguna/listpengguna.h"
-#include "../../modules/ADT/Email/email.h"
-#include "../../modules/ADT/User/user.h"
-#include "../../modules/ADT/Tree/tree.h"
-#include "../../modules/ADT/Matrix/matrix.h"
-#include "../../features/notifikasi/notifikasi.h"
 #include <stdio.h>
 #include <sys/stat.h>
 

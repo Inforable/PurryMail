@@ -1,16 +1,6 @@
 #include <stdio.h>
 #include "statusKepentingan.h"
 
-int getImportanceValue(Matrix m, int fromUser, int toUser) {
-    int fromIdx = fromUser - 1;
-    int toIdx = toUser - 1;
-
-    if(isMatrixIdxValid(fromIdx, toIdx) && isIdxEff(m, fromIdx, toIdx)) {
-        return ELMT(m, fromIdx, toIdx);
-    }
-    return -1; 
-}
-
 void displayImportanceMatrix(Matrix m) {
     int borderLength = 6 + (COL_EFF(m) * 5);
 

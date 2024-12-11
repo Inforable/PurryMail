@@ -8,7 +8,7 @@ void CreateStack(Stack *s)
 }
 
 /* *** Validator *** */
-boolean isEmpty(Stack s)
+boolean isEmptyStack(Stack s)
 {
     return s.idxTop == IDX_UNDEF_STACK;
 }
@@ -30,7 +30,7 @@ void Push(Stack *s, StackElType val)
 
 boolean Pop(Stack *s, StackElType *val)
 {
-    if (isEmpty(*s))
+    if (isEmptyStack(*s))
     {
         return false;
     }
@@ -42,7 +42,7 @@ boolean Pop(Stack *s, StackElType *val)
 /* *** Operator Tambahan untuk UNDO/REDO *** */
 boolean Peek(Stack s, StackElType *val)
 {
-    if (isEmpty(s))
+    if (isEmptyStack(s))
     {
         return false;
     }

@@ -4,17 +4,10 @@
 #define NOTIFIKASI_H
 
 #include "../../modules/boolean.h"
-#include "../../modules/ADT/PriorityQueue/prioqueue.h"
+#include "../../modules/ADT/types.h"
 
 /* Konfigurasi Program */
 #define MIN_INTERACTION_THRESHOLD 5
-
-/* Definisi Notification */
-typedef struct {
-    int time;           /* Waktu dalam format UNIX timestamp */
-    int importance;     /* Tingkat kepentingan */
-    char subject[100];  /* Subjek email */
-} Notification;
 
 /* Selektor Notification */
 #define NOTIF_TIME(n) ((n).time)

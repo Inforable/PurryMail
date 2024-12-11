@@ -80,7 +80,21 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "init.h"
+#include "modules/boolean.h"
+#include "modules/ADT/MesinKata/mesinkata.h"
+#include "modules/ADT/DateTime/datetime.h"
+#include "modules/ADT/types.h"
+#include "modules/ADT/Matrix/matrix.h"
+#include "modules/ADT/Stack/stack.h"
+#include "modules/ADT/Tree/tree.h"
+#include "modules/ADT/User/user.h"
+#include "modules/ADT/Email/email.h"
+#include "modules/ADT/Draft/draft.h"
+#include "modules/ADT/Pengguna/listpengguna.h"
+#include "features/init/init.h"
+#include "features/inbox/inbox.h"
+#include "features/notifikasi/notifikasi.h"
+#include "features/statusKepentingan/statusKepentingan.h"
 
 void displayMenu() {
     printf("\nPurryMail Init Driver\n");
@@ -240,7 +254,7 @@ void handleInput(boolean carryOver) {
 
 int readChoice() {
     // Use mesinkata to read input
-    Word input;
+    // Word input;
     int choice = 0;
     
     START(stdin, false);
@@ -282,6 +296,7 @@ int main() {
             case 1: {
                 loadAll(&l, &le, &emailThread, &importanceMatrix, &nm, &pagination, &important);
                 isLoaded = true;
+                printf("Load Telah berhasil");
                 break;
             }
             case 2: {

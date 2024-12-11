@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "tree.h"
+#include "../DateTime/datetime.h"
+#include "../Email/email.h"
+#include "../User/user.h"
+#include "../Matrix/matrix.h"
 
 /* *** Konstruktor *** */
 void CreateTree(Tree *t)
@@ -225,7 +229,7 @@ void addReplyWithNotification(Tree *t, Email reply, int parentId,
         if (recipientNotif != NULL)
         {
             Notification newNotif;
-            newNotif.time = TIMEToDetik(reply.timestamp);
+            newNotif.time = GetSecond(reply.timestamp);
             newNotif.importance = reply.importance;
 
             // Format subject khusus untuk reply
@@ -269,7 +273,7 @@ void notifyThreadParticipants(Tree t, Email newEmail, Matrix *importanceMatrix,
             if (participantNotif != NULL)
             {
                 Notification newNotif;
-                newNotif.time = TIMEToDetik(newEmail.timestamp);
+                newNotif.time = GetSecond(newEmail.timestamp);
                 newNotif.importance = importance;
 
                 // Format subject untuk thread update
@@ -283,31 +287,38 @@ void notifyThreadParticipants(Tree t, Email newEmail, Matrix *importanceMatrix,
     }
 }
 
-void addUniqueParticipant(int userId, int participants[], int *count) {
-    if (userId == EMAIL_MARK) return;
-    
-    for (int i = 0; i < *count; i++) {
-        if (participants[i] == userId) return;
+void addUniqueParticipant(int userId, int participants[], int *count)
+{
+    if (userId == EMAIL_MARK)
+        return;
+
+    for (int i = 0; i < *count; i++)
+    {
+        if (participants[i] == userId)
+            return;
     }
     participants[(*count)++] = userId;
 }
 
+void collectThreadParticipants(Tree t, int participants[], int *count)
+{
+    if (t == NULL)
+        return;
 
-void collectThreadParticipants(Tree t, int participants[], int *count) {
-    if (t == NULL) return;
-    
     // Add sender and recipient of current node
     addUniqueParticipant(t->info.senderId, participants, count);
     addUniqueParticipant(t->info.recipientId, participants, count);
-    
+
     // Add CC recipient if exists
-    if (t->info.ccRecipientId != EMAIL_MARK) {
+    if (t->info.ccRecipientId != EMAIL_MARK)
+    {
         addUniqueParticipant(t->info.ccRecipientId, participants, count);
     }
-    
+
     // Recursively process children
     Address child = t->firstChild;
-    while (child != NULL) {
+    while (child != NULL)
+    {
         collectThreadParticipants(child, participants, count);
         child = child->nextSibling;
     }
@@ -377,4 +388,20 @@ boolean isUserInThread(Tree t, int userId)
     }
 
     return false;
+}
+
+void displayReplyThread(Tree t, int emailId)
+{
+    ListDinEmail thread;
+    getEmailThread(t, emailId, &thread);
+
+    // Display all parent emails in the thread except the current one
+    for (int i = 0; i < thread.neff - 1; i++)
+    {
+        Email e = thread.buffer[i];
+        printf("[%s]\n", e.subject);
+        printf("[---------------------------------------------------------------------]\n");
+        printf("%s\n", e.body);
+        printf("[---------------------------------------------------------------------]\n\n");
+    }
 }

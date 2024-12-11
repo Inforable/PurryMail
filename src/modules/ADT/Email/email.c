@@ -1,8 +1,10 @@
 #include <stdio.h>
 #include <string.h>
 #include "email.h"
-#include "init.h"
-
+#include "../Draft/draft.h"
+#include "../Tree/tree.h"
+#include "../Pengguna/listpengguna.h"
+#include "../Matrix/matrix.h"
 
 /* *** KREATOR *** */
 void CreateEmail(Email *email)
@@ -93,7 +95,7 @@ void sortByTimestamp(ListDinEmail *l)
     {
         for (int j = 0; j < l->neff - i - 1; j++)
         {
-            if (isDatetimeLess(TIMESTAMP(l->buffer[j + 1]), TIMESTAMP(l->buffer[j])))
+            if ((CompareDATETIME(TIMESTAMP(l->buffer[j + 1]), TIMESTAMP(l->buffer[j]))) == -1)
             {
                 Email temp = l->buffer[j];
                 l->buffer[j] = l->buffer[j + 1];
@@ -171,21 +173,6 @@ void displayInbox(ListDinEmail l, int page, int itemsPerPage)
     printf("[---------------------------------------------------------------------]\n");
 }
 
-void displayDraft(Draft d)
-{
-    if (!isDraftActive(d))
-    {
-        printf("\nTidak ada draft yang sedang aktif.\n");
-        return;
-    }
-
-    printf("\nEmail Penerima: USER%03d\n", d.content.recipientId);
-    printf("Penerima CC: %s\n",
-           d.content.ccRecipientId == EMAIL_MARK ? "*Tidak Ada*" : "USER%03d");
-    printf("Subjek: %s\n", d.content.subject);
-    printf("Body:\n%s\n", d.content.body);
-}
-
 void displayDraftPrompts()
 {
     printf("Masukkan Email Penerima: ");
@@ -248,13 +235,6 @@ void generateEmailId(Email *email)
 {
     static int nextId = 1;
     email->id = nextId++;
-}
-
-void formatReplySubject(char *subject, int depth)
-{
-    char temp[MAX_SUBJECT_LENGTH];
-    stringCopy(temp, subject);
-    sprintf(subject, "Re[%d]: %s", depth, temp);
 }
 
 int getEmailDepth(char *subject)
@@ -358,22 +338,6 @@ boolean sendEmail(ListDinEmail *l, Email draft, Matrix *importanceMatrix)
     return true;
 }
 
-void displayReplyThread(Tree t, int emailId)
-{
-    ListDinEmail thread;
-    getEmailThread(t, emailId, &thread);
-
-    // Display all parent emails in the thread except the current one
-    for (int i = 0; i < thread.neff - 1; i++)
-    {
-        Email e = thread.buffer[i];
-        printf("[%s]\n", e.subject);
-        printf("[---------------------------------------------------------------------]\n");
-        printf("%s\n", e.body);
-        printf("[---------------------------------------------------------------------]\n\n");
-    }
-}
-
 int calculateReplyDepth(Tree t, int emailId)
 {
     ListDinEmail thread;
@@ -401,61 +365,6 @@ void formatReplySubject(char *subject, int depth)
 
     // If it's a new reply
     sprintf(subject, "Re[%d]: %s", depth, temp);
-}
-
-void handleReply(Tree *emailTree, Email originalEmail, Draft *draft)
-{
-    if (isDraftActive(*draft))
-    {
-        printf("\nMaaf, sudah ada draft terbuat! Silahkan finalisasi draft yang sudah dibuat.\n");
-        return;
-    }
-
-    // Calculate reply depth
-    int depth = calculateReplyDepth(*emailTree, originalEmail.id);
-
-    // Create new draft
-    CreateDraft(draft);
-    draft->content.senderId = originalEmail.recipientId; // Balasan dari penerima original
-    draft->content.recipientId = originalEmail.senderId; // Ke pengirim original
-    draft->content.ccRecipientId = EMAIL_MARK;           // CC dikosongkan untuk diisi manual
-    draft->content.replyToId = originalEmail.id;         // Set reference ke email yang dibalas
-
-    // Format subject dengan depth yang sesuai
-    char newSubject[MAX_SUBJECT_LENGTH];
-    stringCopy(newSubject, originalEmail.subject);
-    formatReplySubject(newSubject, depth);
-    stringCopy(draft->content.subject, newSubject);
-
-    // Aktifkan draft
-    draft->isActive = true;
-
-    // Simpan versi awal di undoStack
-    Push(&draft->undoStack, draft->content);
-    clearStack(&draft->redoStack);
-}
-
-boolean createReplyDraft(Draft *d, Tree *emailTree, ListDinEmail *emails, int originalEmailId, int senderId)
-{
-    // Cari email original
-    Email *originalEmail = NULL;
-    for (int i = 0; i < emails->neff; i++)
-    {
-        if (emails->buffer[i].id == originalEmailId)
-        {
-            originalEmail = &emails->buffer[i];
-            break;
-        }
-    }
-
-    if (originalEmail == NULL)
-    {
-        printf("\nEmail yang ingin dibalas tidak ditemukan.\n");
-        return false;
-    }
-
-    handleReply(emailTree, *originalEmail, d);
-    return true;
 }
 
 /* *** NOTIFICATION RELATED FUNCTIONS *** */
@@ -548,4 +457,3 @@ boolean sendEmailWithNotification(ListDinEmail *l, Email draft, Matrix *importan
 }
 
 /* Modifikasi fungsi yang sudah ada untuk mendukung notifikasi */
-

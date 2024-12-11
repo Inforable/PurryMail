@@ -46,4 +46,22 @@ boolean isIdxEff(Matrix m, IdxType i, IdxType j);
 ElType getElmtDiagonal(Matrix m, IdxType i);
 /* Mengirimkan elemen m(i,i) */
 
-#endif // MATRIX_H
+void incrementImportance(Matrix *m, int fromUser, int toUser);
+/* Menambah nilai kepentingan dari fromUser ke toUser sebesar 1 */
+
+int getImportanceValue(Matrix m, int fromUser, int toUser);
+/* Mendapatkan nilai kepentingan dari fromUser ke toUser */
+
+void displayImportanceMatrix(Matrix m);
+/* Menampilkan matriks dengan format sesuai spesifikasi status kepentingan */
+
+boolean isSparse(Matrix m);
+/* Mengirimkan true jika m adalah matriks sparse: matriks “jarang” dengan definisi: 
+   hanya maksimal 5% dari memori matriks yang efektif bukan bernilai 0 */
+
+boolean isSymmetric(Matrix m);
+/* Mengirimkan true jika m adalah matriks simetri : isSquare(m) 
+   dan untuk setiap elemen m, m(i,j)=m(j,i) */
+
+boolean isSquare(Matrix m);
+#endif 

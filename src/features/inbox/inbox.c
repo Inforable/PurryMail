@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "inbox.h"
+#include "../../modules/ADT/Tree/tree.h"
+#include "../../modules/ADT/Pengguna/listpengguna.h"
 
 void CreateInbox(Inbox *inbox, int pageSize) {
     if (pageSize <= 0) {
@@ -167,22 +169,12 @@ void sortInboxByTimestamp(Inbox *inbox) {
     for (int i = 0; i < INBOX_NEFF(*inbox) - 1; i++) {
         for (int j = 0; j < INBOX_NEFF(*inbox) - i - 1; j++) {
             // Sort descending (terbaru ke terlama)
-            if (isDatetimeLess(INBOX_EMAILS(*inbox)[j].timestamp, 
-                             INBOX_EMAILS(*inbox)[j + 1].timestamp)) {
+            if ((CompareDATETIME(INBOX_EMAILS(*inbox)[j].timestamp, 
+                             INBOX_EMAILS(*inbox)[j + 1].timestamp)) == -1) {
                 Email temp = INBOX_EMAILS(*inbox)[j];
                 INBOX_EMAILS(*inbox)[j] = INBOX_EMAILS(*inbox)[j + 1];
                 INBOX_EMAILS(*inbox)[j + 1] = temp;
             }
-        }
-    }
-}
-
-void getUnreadEmails(Inbox *inbox, Inbox *unread) {
-    CreateInbox(unread, INBOX_PAGE_SIZE(*inbox));
-    
-    for (int i = 0; i < INBOX_NEFF(*inbox); i++) {
-        if (!INBOX_EMAILS(*inbox)[i].isRead) {
-            AddEmail(unread, INBOX_EMAILS(*inbox)[i]);
         }
     }
 }

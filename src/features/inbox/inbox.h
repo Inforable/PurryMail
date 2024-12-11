@@ -3,24 +3,14 @@
 #define INBOX_H
 
 #include "../../modules/boolean.h"
-#include "../../modules/ADT/Email/email.h"
 #include "../../modules/ADT/MesinKata/mesinkata.h"
-#include "../../modules/ADT/Tree/tree.h"
-#include "../../modules/ADT/Matrix/matrix.h"
 #include "../../modules/ADT/DateTime/datetime.h"
-#include "../../modules/ADT/Pengguna/listpengguna.h"
+#include "../../modules/ADT/types.h"
 
 #define DEFAULT_PAGE_SIZE 5
 #define MAX_EMAILS 1000
 
 /* Struktur untuk menyimpan daftar email dengan pagination */
-typedef struct
-{
-    Email *emails;   /* Array dinamis untuk menyimpan email */
-    int neff;        /* Jumlah email yang efektif */
-    int pageSize;    /* Jumlah email per halaman */
-    int currentPage; /* Halaman saat ini */
-} Inbox;
 
 /* *** SELEKTOR *** */
 #define INBOX_EMAILS(i) (i).emails
@@ -70,9 +60,5 @@ void sortInboxByTimestamp(Inbox *inbox);
 
 boolean validateEmailId(int emailId, Inbox *inbox);
 /* Mengembalikan true jika emailId valid untuk inbox yang diberikan */
-
-void getUnreadEmails(Inbox *inbox, Inbox *unread);
-/* I.S. inbox terdefinisi, unread belum terdefinisi */
-/* F.S. unread berisi email yang belum dibaca dari inbox */
 
 #endif

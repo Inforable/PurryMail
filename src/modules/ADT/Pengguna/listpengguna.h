@@ -1,29 +1,9 @@
 #ifndef ListPengguna_H
 #define ListPengguna_H
 
+#include "../types.h"
 #include "../../boolean.h"
 #include "../MesinKata/mesinkata.h"
-#include "../Email/email.h"
-
-#define CAPACITY_STATIK 20
-#define IDX_MIN_STATIK 0
-#define IDX_UNDEF_STATIK -1
-#define MARK_STATIK -6969
-#define MAX_EMAIL_LENGTH 256
-#define MAX_PASSWORD_LENGTH 21
-
-typedef struct
-{
-       int id;                             // id pengguna
-       char email[MAX_EMAIL_LENGTH];       // email pengguna
-       char password[MAX_PASSWORD_LENGTH]; // nama pengguna
-} User;
-
-typedef int IdxType;
-typedef struct
-{
-       User contents[CAPACITY_STATIK];
-} ListPengguna;
 
 /* ********** KONSTRUKTOR ********** */
 /* Konstruktor : create List kosong  */

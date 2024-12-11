@@ -5,18 +5,9 @@
 #define PRIOQUEUE_H
 
 #include "../../boolean.h"
-
-#define IDX_UNDEF -1
-#define CAPACITY 100
+#include "../types.h"
 
 /* Definisi elemen dan address */
-typedef int ElType;
-typedef struct
-{
-        ElType buffer[CAPACITY];
-        int idxHead;
-        int idxTail;
-} PrioQueue;
 
 /* ********* AKSES (Selektor) ********* */
 /* Jika q adalah Queue, maka akses elemen : */

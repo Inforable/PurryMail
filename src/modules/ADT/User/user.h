@@ -2,27 +2,11 @@
 #ifndef USER_H
 #define USER_H
 
+#include "../types.h"
 #include "../../boolean.h"
 #include "../MesinKata/mesinkata.h"
-#include "../Pengguna/listpengguna.h"
-#include "../Tree/tree.h"
 #include "../../../features/Init/init.h"
 #include "../../../features/notifikasi/notifikasi.h"
-
-extern User *currentUser;
-#define CAPACITY_STATIK_U 20
-
-typedef struct
-{
-   int userId;
-   Notifikasi notifications;
-} UserNotifications;
-
-typedef struct
-{
-   UserNotifications notifData[CAPACITY_STATIK_U];
-   int neff;
-} NotificationManager;
 
 /* *** HANDLER LOGIN/REGISTER dengan NOTIFIKASI *** */
 boolean handleLogin(ListPengguna *l, NotificationManager *nm);

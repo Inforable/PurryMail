@@ -1,39 +1,12 @@
 #ifndef EMAIL_H
 #define EMAIL_H
 
+#include "../types.h"
 #include "../../boolean.h"
-#include "../Draft/draft.h"
-#include "../Matrix/matrix.h"
 #include "../Datetime/datetime.h"
 #include "../MesinKata/mesinkata.h"
-#include "../Pengguna/listpengguna.h"
 #include "../../../features/notifikasi/notifikasi.h"
 
-#define MAX_SUBJECT_LENGTH 100
-#define MAX_BODY_LENGTH 1000
-#define MAX_EMAILS 1000
-#define EMAIL_MARK -1
-
-typedef struct
-{
-   int id;                           /* ID unik email */
-   int senderId;                     /* ID pengirim */
-   int recipientId;                  /* ID penerima utama */
-   int ccRecipientId;                /* ID penerima CC, -1 jika tidak ada */
-   DATETIME timestamp;               /* Waktu pengiriman */
-   char subject[MAX_SUBJECT_LENGTH]; /* Subjek email */
-   char body[MAX_BODY_LENGTH];       /* Isi email */
-   int replyToId;                    /* ID email yang dibalas, -1 jika bukan balasan */
-   boolean isRead;                   /* Status sudah dibaca atau belum */
-   boolean isStarred;                /* Status untuk fitur Starred Email (bonus) */
-   int importance;                   /* Nilai kepentingan email */
-} Email;
-
-typedef struct
-{
-   Email buffer[MAX_EMAILS]; /* Buffer penyimpanan email */
-   int neff;                 /* Jumlah email efektif */
-} ListDinEmail;
 
 /* *** KREATOR *** */
 void CreateEmail(Email *email);
@@ -73,11 +46,6 @@ Email createDraft(int senderId, int recipientId, int ccRecipientId,
 boolean isValidRecipient(ListPengguna l, int recipientId);
 /* Mengecek apakah penerima email valid */
 
-boolean sendEmail(ListDinEmail *l, Email draft, int importance);
-/* Mengirim draft email */
-/* I.S. draft terdefinisi, importance >= 0 */
-/* F.S. Email terkirim dan masuk ke list l, mengembalikan true jika berhasil */
-
 /* *** OPERASI INBOX *** */
 void markAsRead(ListDinEmail *l, int emailId);
 /* Menandai email sebagai sudah dibaca */
@@ -89,12 +57,7 @@ void sortByTimestamp(ListDinEmail *l);
 /* I.S. l terdefinisi */
 /* F.S. l terurut menurun berdasarkan timestamp */
 
-void getUnreadEmails(ListDinEmail l, ListDinEmail *unread);
-/* Mendapatkan daftar email yang belum dibaca */
-/* I.S. l terdefinisi */
-/* F.S. unread berisi email-email yang belum dibaca */
-
-void displayEmail(Email e);
+void displayEmail(Email e, Tree emailThread);
 /* Menampilkan detail sebuah email */
 /* I.S. e terdefinisi */
 /* F.S. Informasi email ditampilkan ke layar */
@@ -188,13 +151,6 @@ boolean sendEmail(ListDinEmail *l, Email draft, Matrix *importanceMatrix);
    F.S. - Email terkirim dan ditambahkan ke list l
         - Status kepentingan di importanceMatrix diupdate
         - Mengembalikan true jika berhasil */
-
-void handleReply(Tree *emailTree, Email originalEmail, Draft *draft);
-/* Menangani pembuatan balasan email
-   I.S. emailTree terdefinisi, originalEmail adalah email yang akan dibalas,
-        draft adalah draft yang akan digunakan untuk balasan
-   F.S. Draft diisi dengan format balasan yang sesuai dan
-        terintegrasi dengan tree email */
 
 /* *** NOTIFICATION RELATED FUNCTIONS *** */
 void createEmailNotification(Email e, Matrix importanceMatrix, Notifikasi *notif);

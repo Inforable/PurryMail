@@ -3,18 +3,7 @@
 #define STACK_H
 
 #include "../../boolean.h"
-#include "../Email/email.h"
-
-#define IDX_UNDEF_STACK -1
-#define STACK_CAPACITY 100
-
-typedef Email StackElType;
-
-typedef struct
-{
-    StackElType buffer[STACK_CAPACITY];
-    int idxTop;
-} Stack;
+#include "../types.h"
 
 /* *** Konstruktor/Kreator *** */
 void CreateStack(Stack *s);
@@ -24,7 +13,7 @@ void CreateStack(Stack *s);
 /* Proses : Melakukan alokasi dan membuat stack kosong */
 
 /* *** Validator *** */
-boolean isEmpty(Stack s);
+boolean isEmptyStack(Stack s);
 /* Mengirim true jika s kosong: lihat definisi di atas */
 boolean isFull(Stack s);
 /* Mengirim true jika tabel penampung nilai s stack penuh */

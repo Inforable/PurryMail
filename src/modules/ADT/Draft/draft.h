@@ -3,20 +3,9 @@
 #define DRAFT_H
 
 #include "../../boolean.h"
-#include "../User/user.h"
-#include "../Email/email.h"
-#include "../Stack/stack.h"
+#include "../types.h"
 #include "../Datetime/datetime.h"
-#include "../Pengguna/listpengguna.h"
 #include "../../../features/notifikasi/notifikasi.h"
-
-typedef struct
-{
-   Email content;    // Konten email draft
-   Stack undoStack;  // Stack untuk UNDO
-   Stack redoStack;  // Stack untuk REDO
-   boolean isActive; // Status apakah sedang dalam mode draft
-} Draft;
 
 /* *** KONSTRUKTOR *** */
 void CreateDraft(Draft *d);

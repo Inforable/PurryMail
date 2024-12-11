@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "draft.h"
+#include "../Email/email.h"
+#include "../Stack/stack.h"
+#include "../User/user.h"
+#include "../Tree/tree.h"
+#include "../Pengguna/listpengguna.h"
+#include "../../../features/init/init.h"
 
 /* *** KONSTRUKTOR *** */
 void CreateDraft(Draft *d)
@@ -201,7 +207,7 @@ boolean undoDraft(Draft *d)
         return false;
     }
 
-    if (isEmpty(d->undoStack))
+    if (isEmptyStack(d->undoStack))
     {
         printf("\nBelum ada perubahan yang dapat di-undo\n");
         return false;
@@ -227,7 +233,7 @@ boolean redoDraft(Draft *d)
         return false;
     }
 
-    if (isEmpty(d->redoStack))
+    if (isEmptyStack(d->redoStack))
     {
         printf("\nBelum ada perubahan yang dapat di-redo\n");
         return false;
@@ -286,6 +292,8 @@ boolean isValidDraftBody(Word body)
     return isValidBody(bodyStr);
 }
 
+#define MAX_REPLY_SUBJECT_LENGTH (MAX_SUBJECT_LENGTH + 10)
+
 /* *** REPLY FUNCTIONS *** */
 boolean createReplyDraft(Draft *d, ListDinEmail emails, int originalEmailId, int senderId)
 {
@@ -320,7 +328,7 @@ boolean createReplyDraft(Draft *d, ListDinEmail emails, int originalEmailId, int
 
     // Format subject untuk reply
     char replySubject[MAX_SUBJECT_LENGTH];
-    sprintf(replySubject, "Re[1]: %s", originalEmail->subject);
+    sprintf(replySubject, "Re[1]: %.*s", MAX_SUBJECT_LENGTH - 8, originalEmail->subject);
     stringCopy(d->content.subject, replySubject);
 
     d->isActive = true;
