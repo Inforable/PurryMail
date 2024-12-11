@@ -6,7 +6,10 @@
         "boolean.h": "c",
         "init.h": "c",
         "mesinkarakter.h": "c",
-        "mesinkata.h": "c"
+        "mesinkata.h": "c",
+        "user.h": "c",
+        "tree.h": "c",
+        "statuskepentingan.h": "c"
     },
     "C_Cpp.default.compilerPath": "/usr/bin/gcc"
 }
