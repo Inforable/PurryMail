@@ -24,6 +24,7 @@ Tree emailThread;
 Matrix importanceMatrix;
 NotificationManager notifManager;
 Draft currentDraft;
+Draft deleteDraft;
 int paginationSize;
 int importanceThreshold;
 Inbox userInbox;
@@ -36,6 +37,7 @@ void handleDraftCommand()
         return;
     }
 
+    currentDraft = deleteDraft; //mendelete draft sebelumnya (temporary solution)
     printf("\nMasukkan Email Penerima: ");
     Word recipientEmail = ReadWord(); // Read until ;
     if (!isValidDraftRecipient(userList, recipientEmail))
@@ -80,13 +82,13 @@ void handleDraftMenu()
         printf("\n>> ");
         Word command = ReadWord();
 
-        // Validasi MARK
-        if (command.TabWord[command.Length - 1] != MARK)
-        {
-            printf("Command harus diakhiri dengan titik koma (;)\n");
-            continue;
-        }
-        command.Length--; // Remove MARK
+        // // Validasi MARK
+        // if (command.TabWord[command.Length - 1] != MARK)
+        // {
+        //     printf("Command harus diakhiri dengan titik koma (;)\n");
+        //     continue;
+        // }
+        // command.Length--; // Remove MARK
 
         if (wordStringCompare(command, "KIRIM_DRAFT"))
         {
@@ -135,13 +137,13 @@ void handleInboxCommand()
         printf("\n>> ");
         Word command = ReadWord();
 
-        // Validasi MARK
-        if (command.TabWord[command.Length - 1] != MARK)
-        {
-            printf("Command harus diakhiri dengan titik koma (;)\n");
-            continue;
-        }
-        command.Length--; // Remove MARK
+        // // Validasi MARK
+        // if (command.TabWord[command.Length - 1] != MARK)
+        // {
+        //     printf("Command harus diakhiri dengan titik koma (;)\n");
+        //     continue;
+        // }
+        // command.Length--; // Remove MARK
 
         if (wordStringCompare(command, "DAFTAR_INBOX"))
         {
@@ -220,13 +222,6 @@ int main()
     char folderPath[100];
     cutWord(configFolder, folderPath);
 
-    // Validasi folder konfigurasi
-    if (!isExist(folderPath))
-    {
-        printf("Folder %s tidak ditemukan!\n", folderPath);
-        return 1;
-    }
-
     // Load configuration
     loadAll(&userList, &emailList, &emailThread, &importanceMatrix,
             &notifManager, &paginationSize, &importanceThreshold);
@@ -241,13 +236,13 @@ int main()
         printf("\n>> ");
         Word command = ReadWord();
 
-        // Validasi MARK
-        if (command.TabWord[command.Length - 1] != MARK)
-        {
-            printf("Command harus diakhiri dengan titik koma (;)\n");
-            continue;
-        }
-        command.Length--; // Remove MARK
+        // // Validasi MARK
+        // if (command.TabWord[command.Length - 1] != MARK)
+        // {
+        //     printf("Command harus diakhiri dengan titik koma (;)\n");
+        //     continue;
+        // }
+        // command.Length--; // Remove MARK
 
         if (wordStringCompare(command, "REGISTER"))
         {
