@@ -79,6 +79,7 @@ void handleDraftMenu()
 
     while (inDraftMode)
     {
+        printf("(Anda Berada di draft)\n\n");
         printf("\n>> ");
         Word command = ReadWord();
 
@@ -134,6 +135,7 @@ void handleInboxCommand()
     boolean inInboxMode = true;
     while (inInboxMode)
     {
+        printf("(Anda Berada di INBOX)\n\n");
         printf("\n>> ");
         Word command = ReadWord();
 
@@ -221,6 +223,13 @@ int main()
     Word configFolder = ReadWord();
     char folderPath[100];
     cutWord(configFolder, folderPath);
+    
+    // Validasi folder konfigurasi
+    if (!isExist(folderPath))
+    {
+        printf("Folder %s tidak ditemukan!\n", folderPath);
+        return 1;
+    }
 
     // Load configuration
     loadAll(&userList, &emailList, &emailThread, &importanceMatrix,
@@ -233,6 +242,7 @@ int main()
     boolean isRunning = true;
     while (isRunning)
     {
+        printf("(Anda Berada di menu utama)\n\n");
         printf("\n>> ");
         Word command = ReadWord();
 
