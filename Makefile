@@ -10,7 +10,7 @@ FEATURES_DIR = $(SRC_DIR)/features
 
 # ADT Object files
 ADT_OBJ = \
-	$(ADT_DIR)/DateTime/datetime.o \
+	$(ADT_DIR)/Datetime/datetime.o \
 	$(ADT_DIR)/Draft/draft.o \
 	$(ADT_DIR)/Email/email.o \
 	$(ADT_DIR)/Matrix/matrix.o \
@@ -63,7 +63,7 @@ clean:
 
 # Dependencies
 # ADT Dependencies
-$(ADT_DIR)/DateTime/datetime.o: $(ADT_DIR)/DateTime/datetime.c $(ADT_DIR)/DateTime/datetime.h
+$(ADT_DIR)/Datetime/datetime.o: $(ADT_DIR)/Datetime/datetime.c $(ADT_DIR)/Datetime/datetime.h
 $(ADT_DIR)/Draft/draft.o: $(ADT_DIR)/Draft/draft.c $(ADT_DIR)/Draft/draft.h
 $(ADT_DIR)/Email/email.o: $(ADT_DIR)/Email/email.c $(ADT_DIR)/Email/email.h
 $(ADT_DIR)/Matrix/matrix.o: $(ADT_DIR)/Matrix/matrix.c $(ADT_DIR)/Matrix/matrix.h
