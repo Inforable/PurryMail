@@ -638,8 +638,8 @@ boolean sendDraftWithNotification(Draft *d, ListDinEmail *emails,
     GetCurrentDATETIME(&d->content.timestamp);
 
     // Update importance matrix dan nilai importance
-    updateImportanceOnSend(importanceMatrix, d->content);
-    d->content.importance = getEmailImportance(*importanceMatrix, d->content);
+    // updateImportanceOnSend(importanceMatrix, d->content);
+    // d->content.importance = getEmailImportance(*importanceMatrix, d->content);
 
     // Kirim email
     if (!sendEmailWithNotification(emails, d->content, importanceMatrix,

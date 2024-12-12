@@ -308,5 +308,5 @@ void loadAll(char *dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread
     // }
 
     // free(dirName);
-    printf("Pemuatan berhasil dilakukan!\n");
+    // printf("Pemuatan berhasil dilakukan!\n");
 }
