@@ -89,14 +89,6 @@ void handleDraftMenu()
         printf("\n>> ");
         Word command = ReadWord();
 
-        // // Validasi MARK
-        // if (command.TabWord[command.Length - 1] != MARK)
-        // {
-        //     printf("Command harus diakhiri dengan titik koma (;)\n");
-        //     continue;
-        // }
-        // command.Length--; // Remove MARK
-
         if (wordStringCompare(command, "KIRIM_DRAFT"))
         {
             if (sendDraft(&currentDraft, &emailList, &importanceMatrix))
@@ -144,14 +136,6 @@ void handleInboxCommand()
         printf("(Anda Berada di INBOX)\n\n");
         printf("\n>> ");
         Word command = ReadWord();
-
-        // // Validasi MARK
-        // if (command.TabWord[command.Length - 1] != MARK)
-        // {
-        //     printf("Command harus diakhiri dengan titik koma (;)\n");
-        //     continue;
-        // }
-        // command.Length--; // Remove MARK
 
         if (wordStringCompare(command, "DAFTAR_INBOX"))
         {
@@ -273,7 +257,7 @@ int main()
         if (!isLoggedIn())
         {
             printf("Menu yang dapat digunakan:\n");
-            printf("1. Register\n2. Login\n3. Logout\n4. Load\n5. Save\n6. Quit\n");
+            printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. LOAD\n5. SAVE\n6. QUIT\n");
             printf(">> ");
             command = ReadWord();
 
@@ -358,7 +342,7 @@ int main()
         else
         {
             printf("Menu yang dapat digunakan:\n");
-            printf("1. Register\n2. Login\n3. Logout\n4. Draft Email\n5. Inbox\n6. Balas Pesan\n7. Status Kepentingan\n8. Load\n9. Save\n10. Quit\n");
+            printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. DRAFT EMAIL\n5. INBOX\n6. BALAS PESAN\n7. STATUS KEPENTINGAN\n8. LOAD\n9. SAVE\n10. QUIT\n");
             printf(">> ");
             command = ReadWord();
             if (wordStringCompare(command, "REGISTER"))
