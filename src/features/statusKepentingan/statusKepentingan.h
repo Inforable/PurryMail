@@ -2,9 +2,11 @@
 #define STATUSKEPENTINGAN_H
 
 #include "../../modules/ADT/Matrix/matrix.h"
+#include "../../modules/ADT/Email/email.h"
 #include "../../modules/boolean.h"
 
 /* ********** KELOMPOK OPERASI STATUS KEPENTINGAN********** */
+void loadImportanceMatrix(Matrix *m, ListDinEmail le);
 
 int getImportanceValue(Matrix m, int fromUser, int toUser);
 /* Mendapatkan nilai kepentingan antara dua pengguna dari matriks kepentingan

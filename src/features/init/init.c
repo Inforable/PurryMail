@@ -44,7 +44,7 @@ void cutWord(Word w, char *res)
 }
 
 /* Config Reading Functions */
-void readUmumConfig(char *filename, int *pagination, int *important)
+void readUmumConfig(char *filename, int *pagination, int *importanceThreshold)
 {
     FILE *file = fopen(filename, "r");
     if (file == NULL)
@@ -55,7 +55,7 @@ void readUmumConfig(char *filename, int *pagination, int *important)
     STARTWORD(file, true);
     *pagination = wordToInt(currentWord);
     ADVWORD(true);
-    *important = wordToInt(currentWord);
+    *importanceThreshold = wordToInt(currentWord);
     ADVWORD(true);
     printf("Config umum berhasil dibaca\n");
 }
@@ -140,7 +140,7 @@ void readEmailConfig(char *filename, ListDinEmail *le, Tree *emailThread)
 }
 
 /* Config Saving Functions */
-void saveUmumConfig(char *filename, int pagination, int important)
+void saveUmumConfig(char *filename, int pagination, int importanceThreshold)
 {
     FILE *file = fopen(filename, "w");
     if (file == NULL)
@@ -148,7 +148,7 @@ void saveUmumConfig(char *filename, int pagination, int important)
         printf("Error creating file %s\n", filename);
         return;
     }
-    fprintf(file, "%d\n%d", pagination, important);
+    fprintf(file, "%d\n%d", pagination, importanceThreshold);
     fclose(file);
     printf("Config umum berhasil disimpan\n");
 }
@@ -244,7 +244,7 @@ boolean isExist(char *dirName)
 
 /* Main Save/Load Functions */
 void saveAll(char *dirName, ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanceMatrix,
-             NotificationManager nm, int pagination, int important)
+             NotificationManager nm, int pagination, int importanceThreshold)
 {
     if (!isExist(dirName))
     {
@@ -255,26 +255,26 @@ void saveAll(char *dirName, ListPengguna l, ListDinEmail le, Tree emailThread, M
     }
 
     printf("\nAnda akan melakukan penyimpanan di %s.\n", dirName);
-    saveUmumConfig(concatCharPtr(dirName, "/umum.config"), pagination, important);
+    saveUmumConfig(concatCharPtr(dirName, "/umum.config"), pagination, importanceThreshold);
     savePenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
     saveEmailConfig(concatCharPtr(dirName, "/email.config"), le, emailThread);
 
     // free(dirName);
-    //  printf("\nPenyimpanan berhasil dilakukan!\n");
+    // printf("\nPenyimpanan berhasil dilakukan!\n");
 }
 
 void loadAll(char *dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
-             NotificationManager *nm, int *pagination, int *important)
+             NotificationManager *nm, int *pagination, int *importanceThreshold)
 {
     // Initialize all data structures
-    CreateListPengguna(l);
-    CreateListDinEmail(le);
-    CreateTree(emailThread);
-    createMatrix(CAPACITY_STATIK, CAPACITY_STATIK, importanceMatrix);
-    CreateNotificationManager(nm);
+    // CreateListPengguna(l);
+    // CreateListDinEmail(le);
+    // CreateTree(emailThread);
+    // createMatrix(CAPACITY_STATIK, CAPACITY_STATIK, importanceMatrix);
+    // CreateNotificationManager(nm);
 
     // Read configurations
-    readUmumConfig(concatCharPtr(dirName, "/umum.config"), pagination, important);
+    readUmumConfig(concatCharPtr(dirName, "/umum.config"), pagination, importanceThreshold);
     readPenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
     readEmailConfig(concatCharPtr(dirName, "/email.config"), le, emailThread);
 

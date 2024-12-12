@@ -1,6 +1,16 @@
 #include <stdio.h>
 #include "statusKepentingan.h"
 
+void loadImportanceMatrix(Matrix *m, ListDinEmail le) {
+    for(int i = 0; i < le.neff; i++) {
+        Email e = le.buffer[i];
+        incrementImportance(m, e.senderId, e.recipientId);
+        // if(e.ccRecipientId != -1) {
+        //     incrementImportance(m, e.senderId, e.ccRecipientId);
+        // }
+    }
+}
+
 void displayImportanceMatrix(Matrix m) {
     int borderLength = 6 + (COL_EFF(m) * 5);
 

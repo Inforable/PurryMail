@@ -12,7 +12,7 @@ void createMatrix(int nRows, int nCols, Matrix *m) {
     }
 }
 
-/* *** Selektor "Dunia Matrix" *** */
+/* *** Selektor Matrix *** */
 boolean isMatrixIdxValid(int i, int j) {
     return (i >= 0 && i < ROW_CAP && j >= 0 && j < COL_CAP);
 }
