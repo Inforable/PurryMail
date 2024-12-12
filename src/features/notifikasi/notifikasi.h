@@ -15,6 +15,7 @@
 #define NOTIF_SUBJECT(n) ((n).subject)
 
 /* Definisi Notifikasi sebagai Priority Queue */
+
 typedef PrioQueue Notifikasi;
 
 /* Kreator Notifikasi */

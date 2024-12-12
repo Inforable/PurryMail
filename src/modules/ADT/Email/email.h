@@ -173,4 +173,7 @@ boolean sendEmailWithNotification(ListDinEmail *l, Email draft, Matrix *importan
         - Notifikasi dibuat jika email dianggap penting
         - Mengembalikan true jika berhasil */
 
+void removeEmailNotification(Notifikasi *notif, int emailId);
+
+void displayUnreadNotifications(Notifikasi notif,int importanceThreshold);
 #endif

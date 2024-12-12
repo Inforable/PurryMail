@@ -32,7 +32,7 @@ void AddEmail(Inbox *inbox, Email email);
 /* I.S. inbox terdefinisi, email terdefinisi */
 /* F.S. email ditambahkan ke inbox, diurutkan berdasarkan timestamp */
 
-void ReadEmail(Inbox *inbox, int emailId, Tree emailThread, Matrix *importanceMatrix, ListPengguna l);
+void ReadEmail(Inbox *inbox, int emailId, Tree emailThread, Matrix *importanceMatrix, ListPengguna l, NotificationManager *nm);
 /* I.S. inbox, emailThread, importanceMatrix, dan l terdefinisi, emailId valid */
 /* F.S. email ditampilkan dan status read diupdate */
 

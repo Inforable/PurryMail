@@ -98,6 +98,7 @@ typedef struct
 {
     int time;
     int importance;
+    int emailId;
     char subject[MAX_SUBJECT_LENGTH];
 } Notification;
 

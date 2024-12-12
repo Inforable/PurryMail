@@ -42,7 +42,8 @@ void enqueueNotifikasi(Notifikasi *notif, Notification val) {
         printf("Notification queue is full.\n");
         return;
     }
-    int priority = calculatePriority(val);
+        int priority = (val.importance >= MIN_INTERACTION_THRESHOLD ? 1000000 : 0) - val.time;
+    
     enqueuePQ(notif, priority);
     
     if (notificationCount < MAX_NOTIFICATIONS) {

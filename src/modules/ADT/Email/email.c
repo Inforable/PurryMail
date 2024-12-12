@@ -371,22 +371,15 @@ void formatReplySubject(char *subject, int depth)
 
 void createEmailNotification(Email e, Matrix importanceMatrix, Notifikasi *notif)
 {
-    if (!isNotificationWorthy(e, importanceMatrix))
-    {
+    if (notif == NULL || e.isRead)
         return;
-    }
 
     // Buat notifikasi baru
     Notification newNotif;
-
-    // Convert DATETIME ke detik untuk timestamp notifikasi
     newNotif.time = DATETIMEToSeconds(e.timestamp);
-
-    // Set importance berdasarkan status email
-    newNotif.importance = e.importance;
-
-    // Copy subject
+    newNotif.importance = getEmailImportance(importanceMatrix, e);
     stringCopy(newNotif.subject, e.subject);
+    newNotif.emailId = e.id; // Tambahkan ID email untuk referensi
 
     // Masukkan ke queue notifikasi
     enqueueNotifikasi(notif, newNotif);
@@ -404,6 +397,7 @@ boolean isNotificationWorthy(Email e, Matrix importanceMatrix)
     int importance = getImportanceValue(importanceMatrix, e.senderId, e.recipientId);
     if (importance < MIN_INTERACTION_THRESHOLD)
     {
+        printf("Importance below threshold, no notification created\n");
         return false;
     }
 
@@ -456,4 +450,75 @@ boolean sendEmailWithNotification(ListDinEmail *l, Email draft, Matrix *importan
     return true;
 }
 
+void removeEmailNotification(Notifikasi *notif, int emailId)
+{
+    if (notif == NULL)
+        return;
+
+    // Buat queue temporary untuk menyimpan notifikasi yang masih valid
+    Notifikasi tempNotif;
+    CreateNotifikasi(&tempNotif);
+
+    while (!isNotifikasiEmpty(*notif))
+    {
+        Notification currentNotif;
+        dequeueNotifikasi(notif, &currentNotif);
+
+        // Simpan notifikasi yang bukan untuk email yang dibaca
+        if (currentNotif.emailId != emailId)
+        {
+            enqueueNotifikasi(&tempNotif, currentNotif);
+        }
+    }
+
+    // Kembalikan notifikasi yang masih valid ke queue asli
+    while (!isNotifikasiEmpty(tempNotif))
+    {
+        Notification currentNotif;
+        dequeueNotifikasi(&tempNotif, &currentNotif);
+        enqueueNotifikasi(notif, currentNotif);
+    }
+}
+
+void displayUnreadNotifications(Notifikasi notif, int importanceThreshold)
+{
+    if (isNotifikasiEmpty(notif))
+    {
+        printf("\nTidak ada notifikasi.\n");
+        return;
+    }
+
+    printf("\nNotifikasi:\n");
+
+    // Buat temporary notifikasi untuk menampilkan
+    Notifikasi tempNotif = notif;
+    while (!isNotifikasiEmpty(tempNotif))
+    {
+        Notification currentNotif;
+        dequeueNotifikasi(&tempNotif, &currentNotif);
+
+        // Gunakan DATETIME yang sudah ada
+        DATETIME notifTime;
+        GetCurrentDATETIME(&notifTime);
+
+        // Format waktu dan isi notifikasi
+        printf("%04d-%02d-%02d %02d:%02d:%02d ",
+               GetYear(notifTime),
+               GetMonth(notifTime),
+               GetDay(notifTime),
+               GetHour(notifTime),
+               GetMinute(notifTime),
+               GetSecond(notifTime));
+
+        // Tampilkan tag [IMPORTANT] dan subject dengan format yang benar
+        if (currentNotif.importance >= MIN_INTERACTION_THRESHOLD)
+        {
+            printf("[IMPORTANT] <%s>\n", currentNotif.subject);
+        }
+        else
+        {
+            printf("<%s>\n", currentNotif.subject);
+        }
+    }
+}
 /* Modifikasi fungsi yang sudah ada untuk mendukung notifikasi */

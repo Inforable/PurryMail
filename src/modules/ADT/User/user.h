@@ -9,7 +9,7 @@
 #include "../../../features/notifikasi/notifikasi.h"
 
 /* *** HANDLER LOGIN/REGISTER dengan NOTIFIKASI *** */
-boolean handleLogin(ListPengguna *l, NotificationManager *nm);
+boolean handleLogin(ListPengguna *l, NotificationManager *nm, int importanceThreshold);
 /* Menangani proses login dengan tambahan menampilkan notifikasi
    I.S. l dan nm terdefinisi
    F.S. - jika login berhasil: currentUser terisi dan notifikasi ditampilkan

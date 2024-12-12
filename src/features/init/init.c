@@ -60,16 +60,19 @@ void readUmumConfig(char *filename, int *pagination, int *important)
     printf("Config umum berhasil dibaca\n");
 }
 
-void readPenggunaConfig(char *filename, ListPengguna *l){
+void readPenggunaConfig(char *filename, ListPengguna *l)
+{
     int cnt;
     FILE *file = fopen(filename, "r");
-    if (file == NULL){
+    if (file == NULL)
+    {
         printf("File %s not found\n", filename);
         return;
     }
     STARTWORD(file, true);
     cnt = wordToInt(currentWord);
-    for (int i = 0; i < cnt; i++){
+    for (int i = 0; i < cnt; i++)
+    {
         ADVWORD(true);
         l->contents[i].id = wordToInt(currentWord);
         ADVWORD(true);
@@ -130,7 +133,7 @@ void readEmailConfig(char *filename, ListDinEmail *le, Tree *emailThread)
 
         // Add to list and thread tree
         insertEmail(le, email);
-        //addReply(emailThread, email, email.replyToId);
+        // addReply(emailThread, email, email.replyToId);
     }
     ADVWORD(true);
     printf("Config email berhasil dibaca\n");
@@ -240,7 +243,7 @@ boolean isExist(char *dirName)
 }
 
 /* Main Save/Load Functions */
-void saveAll(char* dirName, ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanceMatrix,
+void saveAll(char *dirName, ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanceMatrix,
              NotificationManager nm, int pagination, int important)
 {
     if (!isExist(dirName))
@@ -256,11 +259,11 @@ void saveAll(char* dirName, ListPengguna l, ListDinEmail le, Tree emailThread, M
     savePenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
     saveEmailConfig(concatCharPtr(dirName, "/email.config"), le, emailThread);
 
-    //free(dirName);
-    // printf("\nPenyimpanan berhasil dilakukan!\n");
+    // free(dirName);
+    //  printf("\nPenyimpanan berhasil dilakukan!\n");
 }
 
-void loadAll(char* dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
+void loadAll(char *dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
              NotificationManager *nm, int *pagination, int *important)
 {
     // Initialize all data structures
@@ -275,12 +278,35 @@ void loadAll(char* dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread
     readPenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
     readEmailConfig(concatCharPtr(dirName, "/email.config"), le, emailThread);
 
-    // Initialize notifications for each user
-    for (int i = 0; i < ListPenggunaLength(*l); i++)
+    for (int i = 0; i < le->neff; i++)
     {
-        addUserNotifications(nm, l->contents[i].id);
+        Email e = le->buffer[i];
+        if (!e.isRead)
+        {
+            Notifikasi *recipientNotif = getUserNotifications(nm, e.recipientId);
+            if (recipientNotif != NULL)
+            {
+                createEmailNotification(e, *importanceMatrix, recipientNotif);
+            }
+
+            // Jika ada CC dan belum dibaca
+            if (e.ccRecipientId != EMAIL_MARK)
+            {
+                Notifikasi *ccNotif = getUserNotifications(nm, e.ccRecipientId);
+                if (ccNotif != NULL)
+                {
+                    createEmailNotification(e, *importanceMatrix, ccNotif);
+                }
+            }
+        }
     }
 
-    //free(dirName);
+    // Initialize notifications for each user
+    // for (int i = 0; i < ListPenggunaLength(*l); i++)
+    // {
+    //     addUserNotifications(nm, l->contents[i].id);
+    // }
+
+    // free(dirName);
     printf("Pemuatan berhasil dilakukan!\n");
 }
