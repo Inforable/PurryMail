@@ -1,4 +1,4 @@
-#include "Matrix.h"
+#include "matrix.h"
 #include <stdio.h>
 
 /* *** Konstruktor membentuk Matrix *** */

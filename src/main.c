@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "modules/boolean.h"
 #include "modules/ADT/MesinKata/mesinkata.h"
-#include "modules/ADT/DateTime/datetime.h"
+#include "modules/ADT/Datetime/datetime.h"
 #include "modules/ADT/types.h"
 #include "modules/ADT/Matrix/matrix.h"
 #include "modules/ADT/Stack/stack.h"
@@ -232,7 +232,7 @@ int main()
     }
 
     // Load configuration
-    loadAll(&userList, &emailList, &emailThread, &importanceMatrix,
+    loadAll(folderPath, &userList, &emailList, &emailThread, &importanceMatrix,
             &notifManager, &paginationSize, &importanceThreshold);
     printf("File konfigurasi berhasil dimuat!\n");
 
@@ -300,7 +300,7 @@ int main()
                 Word saveFolder = ReadWord();
                 char savePath[100];
                 cutWord(saveFolder, savePath);
-                saveAll(userList, emailList, emailThread, importanceMatrix,
+                saveAll(savePath, userList, emailList, emailThread, importanceMatrix,
                         notifManager, paginationSize, importanceThreshold);
             }
             isRunning = false;
@@ -342,7 +342,7 @@ int main()
             Word folderWord = ReadWord();
             char saveFolder[100];
             cutWord(folderWord, saveFolder);
-            saveAll(userList, emailList, emailThread, importanceMatrix,
+            saveAll(saveFolder, userList, emailList, emailThread, importanceMatrix,
                     notifManager, paginationSize, importanceThreshold);
             printf("\nPenyimpanan telah berhasil dilakukan!\n");
         }
@@ -365,7 +365,7 @@ int main()
                     continue;
                 }
 
-                loadAll(&userList, &emailList, &emailThread, &importanceMatrix,
+                loadAll(loadFolder, &userList, &emailList, &emailThread, &importanceMatrix,
                         &notifManager, &paginationSize, &importanceThreshold);
                 printf("\nPemuatan selesai!\n");
             }

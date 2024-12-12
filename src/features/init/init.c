@@ -58,23 +58,18 @@ void readUmumConfig(char *filename, int *pagination, int *important)
     *important = wordToInt(currentWord);
     ADVWORD(true);
     printf("Config umum berhasil dibaca\n");
-    fclose(file);
 }
 
-void readPenggunaConfig(char *filename, ListPengguna *l)
-{
+void readPenggunaConfig(char *filename, ListPengguna *l){
+    int cnt;
     FILE *file = fopen(filename, "r");
-    if (file == NULL)
-    {
+    if (file == NULL){
         printf("File %s not found\n", filename);
         return;
     }
     STARTWORD(file, true);
-    int cnt = wordToInt(currentWord);
-    CreateListPengguna(l);
-
-    for (int i = 0; i < cnt; i++)
-    {
+    cnt = wordToInt(currentWord);
+    for (int i = 0; i < cnt; i++){
         ADVWORD(true);
         l->contents[i].id = wordToInt(currentWord);
         ADVWORD(true);
@@ -82,8 +77,8 @@ void readPenggunaConfig(char *filename, ListPengguna *l)
         ADVWORD(true);
         cutWord(currentWord, l->contents[i].password);
     }
+    ADVWORD(true);
     printf("Config pengguna berhasil dibaca\n");
-    fclose(file);
 }
 
 void readEmailConfig(char *filename, ListDinEmail *le, Tree *emailThread)
@@ -94,18 +89,13 @@ void readEmailConfig(char *filename, ListDinEmail *le, Tree *emailThread)
         printf("File %s not found\n", filename);
         return;
     }
-
-    CreateListDinEmail(le);
-    CreateTree(emailThread);
-
+    Email email;
+    CreateEmail(&email);
     STARTWORD(file, true);
     int cnt = wordToInt(currentWord);
 
     for (int i = 0; i < cnt; i++)
     {
-        Email email;
-        CreateEmail(&email);
-
         // Read basic email info
         ADVWORD(true);
         email.id = wordToInt(currentWord);
@@ -140,11 +130,10 @@ void readEmailConfig(char *filename, ListDinEmail *le, Tree *emailThread)
 
         // Add to list and thread tree
         insertEmail(le, email);
-        addReply(emailThread, email, email.replyToId);
+        //addReply(emailThread, email, email.replyToId);
     }
-
+    ADVWORD(true);
     printf("Config email berhasil dibaca\n");
-    fclose(file);
 }
 
 /* Config Saving Functions */
@@ -251,17 +240,9 @@ boolean isExist(char *dirName)
 }
 
 /* Main Save/Load Functions */
-void saveAll(ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanceMatrix,
+void saveAll(char* dirName, ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanceMatrix,
              NotificationManager nm, int pagination, int important)
 {
-    char *dirName = (char *)malloc(100 * sizeof(char));
-    printf("Masukkan nama folder penyimpanan\n");
-    Word dirWord = ReadWord();
-    for (int i = 0; i <= dirWord.Length; i++)
-    {
-        dirName[i] = (i == dirWord.Length) ? '\0' : dirWord.TabWord[i];
-    }
-
     if (!isExist(dirName))
     {
         printf("Folder %s tidak dapat ditemukan. Akan dilakukan pembuatan %s terlebih dahulu.\n",
@@ -275,28 +256,13 @@ void saveAll(ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanc
     savePenggunaConfig(concatCharPtr(dirName, "/pengguna.config"), l);
     saveEmailConfig(concatCharPtr(dirName, "/email.config"), le, emailThread);
 
-    free(dirName);
+    //free(dirName);
     printf("\nPenyimpanan berhasil dilakukan!\n");
 }
 
-void loadAll(ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
+void loadAll(char* dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
              NotificationManager *nm, int *pagination, int *important)
 {
-    char *dirName = (char *)malloc(100 * sizeof(char));
-    printf("Masukkan nama folder yang ingin dimuat\n");
-    Word dirWord = ReadWord();
-    for (int i = 0; i <= dirWord.Length; i++)
-    {
-        dirName[i] = (i == dirWord.Length) ? '\0' : dirWord.TabWord[i];
-    }
-
-    if (!isExist(dirName))
-    {
-        printf("\nFolder %s tidak dapat ditemukan.\n", dirName);
-        free(dirName);
-        return;
-    }
-
     // Initialize all data structures
     CreateListPengguna(l);
     CreateListDinEmail(le);
@@ -315,6 +281,6 @@ void loadAll(ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *impor
         addUserNotifications(nm, l->contents[i].id);
     }
 
-    free(dirName);
+    //free(dirName);
     printf("Pemuatan berhasil dilakukan!\n");
 }

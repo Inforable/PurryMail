@@ -38,11 +38,11 @@ boolean isExist(char* dirName);
 /* Mengecek keberadaan direktori */
 
 /* Main Save/Load Functions */
-void saveAll(ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanceMatrix,
+void saveAll(char* dirName, ListPengguna l, ListDinEmail le, Tree emailThread, Matrix importanceMatrix,
             NotificationManager nm, int pagination, int important);
 /* Menyimpan seluruh state program ke file-file konfigurasi */
 
-void loadAll(ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
+void loadAll(char* dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
             NotificationManager *nm, int *pagination, int *important);
 /* Memuat seluruh state program dari file-file konfigurasi */
 

@@ -5,7 +5,7 @@
 #include "../types.h"
 #include "../../boolean.h"
 #include "../MesinKata/mesinkata.h"
-#include "../../../features/Init/init.h"
+#include "../../../features/init/init.h"
 #include "../../../features/notifikasi/notifikasi.h"
 
 /* *** HANDLER LOGIN/REGISTER dengan NOTIFIKASI *** */

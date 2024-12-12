@@ -82,7 +82,7 @@
 #include <stdlib.h>
 #include "modules/boolean.h"
 #include "modules/ADT/MesinKata/mesinkata.h"
-#include "modules/ADT/DateTime/datetime.h"
+#include "modules/ADT/Datetime/datetime.h"
 #include "modules/ADT/types.h"
 #include "modules/ADT/Matrix/matrix.h"
 #include "modules/ADT/Stack/stack.h"
