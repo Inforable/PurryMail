@@ -231,12 +231,21 @@ boolean isValidBody(char *body)
     return len > 0 && len < MAX_BODY_LENGTH;
 }
 
-void generateEmailId(Email *email)
+void generateEmailId(Email *email, ListDinEmail *l)
 {
     static int nextId = 1;
+
+    // Inisialisasi nextId berdasarkan ID email terbesar
+    if (nextId == 1) {
+        for (int i = 0; i < l->neff; i++) {
+            if (l->buffer[i].id >= nextId) {
+                nextId = l->buffer[i].id + 1;
+            }
+        }
+    }
+
     email->id = nextId++;
 }
-
 int getEmailDepth(char *subject)
 {
     int depth = 0;
@@ -325,7 +334,7 @@ boolean sendEmail(ListDinEmail *l, Email draft, Matrix *importanceMatrix)
     }
 
     // Generate email ID and set timestamp
-    generateEmailId(&draft);
+    generateEmailId(&draft, l);
     GetCurrentDATETIME(&draft.timestamp);
 
     // Update importance matrix and get importance value
@@ -425,7 +434,7 @@ boolean sendEmailWithNotification(ListDinEmail *l, Email draft, Matrix *importan
     GetCurrentDATETIME(&draft.timestamp);
 
     // Generate ID email
-    generateEmailId(&draft);
+    generateEmailId(&draft, l);
 
     // Update importance matrix dan set nilai importance email
     updateImportanceOnSend(importanceMatrix, draft);

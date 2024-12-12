@@ -97,7 +97,7 @@ boolean isValidBody(char *body);
    - panjang body < MAX_BODY_LENGTH */
 
 /* *** FUNGSI TAMBAHAN UNTUK DRAFT *** */
-void generateEmailId(Email *email);
+void generateEmailId(Email *email, ListDinEmail *l);
 /* Membuat ID unik untuk email baru
    I.S. email terdefinisi
    F.S. email.id terisi dengan ID unik yang baru */
