@@ -35,7 +35,7 @@ boolean sendDraft(Draft *d, ListDinEmail *emails, Matrix *importanceMatrix);
         - Draft menjadi tidak aktif
         - Mengembalikan true jika berhasil */
 
-void displayDraft(Draft d);
+void displayDraft(Draft d, ListPengguna l);
 /* I.S. d terdefinisi
    F.S. Menampilkan konten draft ke layar sesuai format */
 

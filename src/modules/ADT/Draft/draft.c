@@ -185,7 +185,7 @@ boolean sendDraft(Draft *d, ListDinEmail *emails, Matrix *importanceMatrix)
     }
 }
 
-void displayDraft(Draft d)
+void displayDraft(Draft d, ListPengguna l)
 {
     if (!isDraftActive(d))
     {
@@ -193,8 +193,19 @@ void displayDraft(Draft d)
         return;
     }
 
-    printf("\nEmail Penerima: USER%03d", d.content.recipientId);
-    printf("\nPenerima CC: %s", d.content.ccRecipientId == EMAIL_MARK ? "*Tidak Ada*" : "USER%03d");
+    char recipientEmail[MAX_EMAIL_LENGTH];
+    idToEmail(l, d.content.recipientId, recipientEmail);
+    printf("\nEmail Penerima: %s", recipientEmail);
+    if (d.content.ccRecipientId != EMAIL_MARK)
+    {
+        char ccEmail[MAX_EMAIL_LENGTH];
+        idToEmail(l, d.content.ccRecipientId, ccEmail);
+        printf("\nPenerima CC: %s", ccEmail);
+    }
+    else
+    {
+        printf("\nPenerima CC: *Tidak Ada*");
+    }
     printf("\nSubjek: %s", d.content.subject);
     printf("\nBody:\n%s\n", d.content.body);
 }
