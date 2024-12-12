@@ -182,8 +182,7 @@ boolean canAccessCommand(Word command)
 {
     if (wordStringCompare(command, "REGISTER") ||
         wordStringCompare(command, "LOGIN") ||
-        wordStringCompare(command, "QUIT"))
-    {
+        wordStringCompare(command, "QUIT")) {
         return !isLoggedIn();
     }
     return isLoggedIn();

@@ -257,7 +257,7 @@ void saveAll(char* dirName, ListPengguna l, ListDinEmail le, Tree emailThread, M
     saveEmailConfig(concatCharPtr(dirName, "/email.config"), le, emailThread);
 
     //free(dirName);
-    printf("\nPenyimpanan berhasil dilakukan!\n");
+    // printf("\nPenyimpanan berhasil dilakukan!\n");
 }
 
 void loadAll(char* dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread, Matrix *importanceMatrix,
