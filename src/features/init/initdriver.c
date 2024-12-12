@@ -78,275 +78,275 @@
 //     return 0;
 // }
 
-#include <stdio.h>
-#include <stdlib.h>
-#include "modules/boolean.h"
-#include "modules/ADT/MesinKata/mesinkata.h"
-#include "modules/ADT/Datetime/datetime.h"
-#include "modules/ADT/types.h"
-#include "modules/ADT/Matrix/matrix.h"
-#include "modules/ADT/Stack/stack.h"
-#include "modules/ADT/Tree/tree.h"
-#include "modules/ADT/User/user.h"
-#include "modules/ADT/Email/email.h"
-#include "modules/ADT/Draft/draft.h"
-#include "modules/ADT/Pengguna/listpengguna.h"
-#include "features/init/init.h"
-#include "features/inbox/inbox.h"
-#include "features/notifikasi/notifikasi.h"
-#include "features/statusKepentingan/statusKepentingan.h"
+// #include <stdio.h>
+// #include <stdlib.h>
+// #include "modules/boolean.h"
+// #include "modules/ADT/MesinKata/mesinkata.h"
+// #include "modules/ADT/Datetime/datetime.h"
+// #include "modules/ADT/types.h"
+// #include "modules/ADT/Matrix/matrix.h"
+// #include "modules/ADT/Stack/stack.h"
+// #include "modules/ADT/Tree/tree.h"
+// #include "modules/ADT/User/user.h"
+// #include "modules/ADT/Email/email.h"
+// #include "modules/ADT/Draft/draft.h"
+// #include "modules/ADT/Pengguna/listpengguna.h"
+// #include "features/init/init.h"
+// #include "features/inbox/inbox.h"
+// #include "features/notifikasi/notifikasi.h"
+// #include "features/statusKepentingan/statusKepentingan.h"
 
-void displayMenu() {
-    printf("\nPurryMail Init Driver\n");
-    printf("1. Load Configuration\n");
-    printf("2. Test Tree Features\n");
-    printf("3. Test Matrix Features\n");
-    printf("4. Test Notification Features\n");
-    printf("5. Test Draft Features\n");
-    printf("6. Save Configuration\n");
-    printf("7. Exit\n");
-    printf("Choose option: ");
-}
+// void displayMenu() {
+//     printf("\nPurryMail Init Driver\n");
+//     printf("1. Load Configuration\n");
+//     printf("2. Test Tree Features\n");
+//     printf("3. Test Matrix Features\n");
+//     printf("4. Test Notification Features\n");
+//     printf("5. Test Draft Features\n");
+//     printf("6. Save Configuration\n");
+//     printf("7. Exit\n");
+//     printf("Choose option: ");
+// }
 
-void testTreeFeatures(Tree emailThread, ListDinEmail le) {
-    printf("\n=== Testing Tree Features ===\n");
+// void testTreeFeatures(Tree emailThread, ListDinEmail le) {
+//     printf("\n=== Testing Tree Features ===\n");
     
-    // Display all email threads
-    printf("Email Threads:\n");
-    for (int i = 0; i < le.neff; i++) {
-        Email e = le.buffer[i];
-        if (e.replyToId == EMAIL_MARK) { // Root emails
-            printf("\nThread starting with Email %d:\n", e.id);
-            ListDinEmail thread;
-            getEmailThread(emailThread, e.id, &thread);
+//     // Display all email threads
+//     printf("Email Threads:\n");
+//     for (int i = 0; i < le.neff; i++) {
+//         Email e = le.buffer[i];
+//         if (e.replyToId == EMAIL_MARK) { // Root emails
+//             printf("\nThread starting with Email %d:\n", e.id);
+//             ListDinEmail thread;
+//             getEmailThread(emailThread, e.id, &thread);
             
-            for (int j = 0; j < thread.neff; j++) {
-                printf("- Email %d (Depth: %d)\n", 
-                       thread.buffer[j].id,
-                       getThreadDepth(emailThread, thread.buffer[j].id));
-            }
-        }
-    }
+//             for (int j = 0; j < thread.neff; j++) {
+//                 printf("- Email %d (Depth: %d)\n", 
+//                        thread.buffer[j].id,
+//                        getThreadDepth(emailThread, thread.buffer[j].id));
+//             }
+//         }
+//     }
     
-    // Test reply count
-    printf("\nReply counts:\n");
-    for (int i = 0; i < le.neff; i++) {
-        if (le.buffer[i].replyToId == EMAIL_MARK) {
-            printf("Email %d has %d replies\n", 
-                   le.buffer[i].id, 
-                   countReplies(emailThread, le.buffer[i].id));
-        }
-    }
-}
+//     // Test reply count
+//     printf("\nReply counts:\n");
+//     for (int i = 0; i < le.neff; i++) {
+//         if (le.buffer[i].replyToId == EMAIL_MARK) {
+//             printf("Email %d has %d replies\n", 
+//                    le.buffer[i].id, 
+//                    countReplies(emailThread, le.buffer[i].id));
+//         }
+//     }
+// }
 
-void testMatrixFeatures(Matrix importanceMatrix) {
-    printf("\n=== Testing Matrix Features ===\n");
+// void testMatrixFeatures(Matrix importanceMatrix) {
+//     printf("\n=== Testing Matrix Features ===\n");
     
-    // Display current importance matrix
-    printf("Current Importance Matrix:\n");
-    displayImportanceMatrix(importanceMatrix);
+//     // Display current importance matrix
+//     printf("Current Importance Matrix:\n");
+//     displayImportanceMatrix(importanceMatrix);
     
-    // Test getting importance values
-    printf("\nTesting importance values:\n");
-    printf("Importance from User 1 to User 2: %d\n", 
-           getImportanceValue(importanceMatrix, 1, 2));
-    printf("Importance from User 2 to User 1: %d\n", 
-           getImportanceValue(importanceMatrix, 2, 1));
+//     // Test getting importance values
+//     printf("\nTesting importance values:\n");
+//     printf("Importance from User 1 to User 2: %d\n", 
+//            getImportanceValue(importanceMatrix, 1, 2));
+//     printf("Importance from User 2 to User 1: %d\n", 
+//            getImportanceValue(importanceMatrix, 2, 1));
     
-    // Test matrix operations
-    printf("\nTesting matrix operations:\n");
-    printf("Is matrix symmetric: %s\n", 
-           isSymmetric(importanceMatrix) ? "Yes" : "No");
-    printf("Is matrix sparse: %s\n", 
-           isSparse(importanceMatrix) ? "Yes" : "No");
-}
+//     // Test matrix operations
+//     printf("\nTesting matrix operations:\n");
+//     printf("Is matrix symmetric: %s\n", 
+//            isSymmetric(importanceMatrix) ? "Yes" : "No");
+//     printf("Is matrix sparse: %s\n", 
+//            isSparse(importanceMatrix) ? "Yes" : "No");
+// }
 
-void testNotificationFeatures(NotificationManager nm, ListPengguna l) {
-    printf("\n=== Testing Notification Features ===\n");
+// void testNotificationFeatures(NotificationManager nm, ListPengguna l) {
+//     printf("\n=== Testing Notification Features ===\n");
     
-    // Test notifications for each user
-    for (int i = 0; i < ListPenggunaLength(l); i++) {
-        int userId = l.contents[i].id;
-        Notifikasi* userNotif = getUserNotifications(&nm, userId);
+//     // Test notifications for each user
+//     for (int i = 0; i < ListPenggunaLength(l); i++) {
+//         int userId = l.contents[i].id;
+//         Notifikasi* userNotif = getUserNotifications(&nm, userId);
         
-        if (userNotif != NULL) {
-            printf("\nNotifications for User %d (%s):\n", 
-                   userId, l.contents[i].email);
+//         if (userNotif != NULL) {
+//             printf("\nNotifications for User %d (%s):\n", 
+//                    userId, l.contents[i].email);
             
-            if (isNotifikasiEmpty(*userNotif)) {
-                printf("No notifications\n");
-            } else {
-                // Create temporary notification to display without removing from queue
-                Notifikasi tempNotif = *userNotif;
-                while (!isNotifikasiEmpty(tempNotif)) {
-                    Notification notif;
-                    dequeueNotifikasi(&tempNotif, &notif);
-                    printf("- [%d] %s (Importance: %d)\n", 
-                           notif.time, notif.subject, notif.importance);
-                }
-            }
-        }
-    }
-}
+//             if (isNotifikasiEmpty(*userNotif)) {
+//                 printf("No notifications\n");
+//             } else {
+//                 // Create temporary notification to display without removing from queue
+//                 Notifikasi tempNotif = *userNotif;
+//                 while (!isNotifikasiEmpty(tempNotif)) {
+//                     Notification notif;
+//                     dequeueNotifikasi(&tempNotif, &notif);
+//                     printf("- [%d] %s (Importance: %d)\n", 
+//                            notif.time, notif.subject, notif.importance);
+//                 }
+//             }
+//         }
+//     }
+// }
 
-void testDraftFeatures(Draft *draft, ListPengguna l) {
-    printf("\n=== Testing Draft Features ===\n");
+// void testDraftFeatures(Draft *draft, ListPengguna l) {
+//     printf("\n=== Testing Draft Features ===\n");
     
-    // Test creating new draft
-    printf("Creating new draft...\n");
-    Word recipientEmail, ccEmail, subject, body;
+//     // Test creating new draft
+//     printf("Creating new draft...\n");
+//     Word recipientEmail, ccEmail, subject, body;
     
-    // Simulate user input
-    printf("Testing draft creation with sample data...\n");
-    stringCopy(recipientEmail.TabWord, l.contents[1].email);
-    recipientEmail.Length = stringLength(l.contents[1].email);
+//     // Simulate user input
+//     printf("Testing draft creation with sample data...\n");
+//     stringCopy(recipientEmail.TabWord, l.contents[1].email);
+//     recipientEmail.Length = stringLength(l.contents[1].email);
     
-    ccEmail.Length = 0; // No CC
+//     ccEmail.Length = 0; // No CC
     
-    stringCopy(subject.TabWord, "Test Draft Subject");
-    subject.Length = stringLength("Test Draft Subject");
+//     stringCopy(subject.TabWord, "Test Draft Subject");
+//     subject.Length = stringLength("Test Draft Subject");
     
-    stringCopy(body.TabWord, "This is a test draft body.");
-    body.Length = stringLength("This is a test draft body.");
+//     stringCopy(body.TabWord, "This is a test draft body.");
+//     body.Length = stringLength("This is a test draft body.");
     
-    boolean result = createNewDraft(draft, l, 1, recipientEmail, ccEmail, subject, body);
+//     boolean result = createNewDraft(draft, l, 1, recipientEmail, ccEmail, subject, body);
     
-    if (result) {
-        printf("Draft created successfully\n");
-        displayDraft(*draft);
+//     if (result) {
+//         printf("Draft created successfully\n");
+//         displayDraft(*draft);
         
-        // Test undo/redo
-        printf("\nTesting undo/redo...\n");
+//         // Test undo/redo
+//         printf("\nTesting undo/redo...\n");
         
-        // Modify draft
-        stringCopy(body.TabWord, "Modified draft body");
-        body.Length = stringLength("Modified draft body");
-        updateDraft(draft, l, recipientEmail, ccEmail, subject, body);
+//         // Modify draft
+//         stringCopy(body.TabWord, "Modified draft body");
+//         body.Length = stringLength("Modified draft body");
+//         updateDraft(draft, l, recipientEmail, ccEmail, subject, body);
         
-        printf("After modification:\n");
-        displayDraft(*draft);
+//         printf("After modification:\n");
+//         displayDraft(*draft);
         
-        // Test undo
-        undoDraft(draft);
-        printf("\nAfter undo:\n");
-        displayDraft(*draft);
+//         // Test undo
+//         undoDraft(draft);
+//         printf("\nAfter undo:\n");
+//         displayDraft(*draft);
         
-        // Test redo
-        redoDraft(draft);
-        printf("\nAfter redo:\n");
-        displayDraft(*draft);
-    } else {
-        printf("Failed to create draft\n");
-    }
-}
+//         // Test redo
+//         redoDraft(draft);
+//         printf("\nAfter redo:\n");
+//         displayDraft(*draft);
+//     } else {
+//         printf("Failed to create draft\n");
+//     }
+// }
 
-void handleInput(boolean carryOver) {
-    if (!carryOver) {
-        // Discard remaining input until newline or EOF
-        while (currentChar != '\n' && currentChar != EOF) {
-            ADV();
-        }
-        if (currentChar == '\n') {
-            ADV(); // Skip the newline
-        }
-    }
-}
+// void handleInput(boolean carryOver) {
+//     if (!carryOver) {
+//         // Discard remaining input until newline or EOF
+//         while (currentChar != '\n' && currentChar != EOF) {
+//             ADV();
+//         }
+//         if (currentChar == '\n') {
+//             ADV(); // Skip the newline
+//         }
+//     }
+// }
 
-int readChoice() {
-    // Use mesinkata to read input
-    // Word input;
-    int choice = 0;
+// int readChoice() {
+//     // Use mesinkata to read input
+//     // Word input;
+//     int choice = 0;
     
-    START(stdin, false);
-    if (currentChar == '\n') {
-        ADV();
-    }
+//     START(stdin, false);
+//     if (currentChar == '\n') {
+//         ADV();
+//     }
     
-    while (currentChar != MARK && currentChar != '\n' && currentChar != EOF) {
-        if (currentChar >= '0' && currentChar <= '9') {
-            choice = choice * 10 + (currentChar - '0');
-        }
-        ADV();
-    }
+//     while (currentChar != MARK && currentChar != '\n' && currentChar != EOF) {
+//         if (currentChar >= '0' && currentChar <= '9') {
+//             choice = choice * 10 + (currentChar - '0');
+//         }
+//         ADV();
+//     }
     
-    // Handle input after MARK based on preference
-    handleInput(false); // Set to true for carry over
+//     // Handle input after MARK based on preference
+//     handleInput(false); // Set to true for carry over
     
-    return choice;
-}
+//     return choice;
+// }
 
-int main() {
-    ListPengguna l;
-    ListDinEmail le;
-    Tree emailThread;
-    Matrix importanceMatrix;
-    NotificationManager nm;
-    Draft draft;
-    int pagination = 5;
-    int important = 10;
-    boolean isLoaded = false;
+// int main() {
+//     ListPengguna l;
+//     ListDinEmail le;
+//     Tree emailThread;
+//     Matrix importanceMatrix;
+//     NotificationManager nm;
+//     Draft draft;
+//     int pagination = 5;
+//     int important = 10;
+//     boolean isLoaded = false;
     
-    int choice;
-    do {
-        displayMenu();
-        scanf("%d", &choice);
-        choice = readChoice();
+//     int choice;
+//     do {
+//         displayMenu();
+//         scanf("%d", &choice);
+//         choice = readChoice();
         
-        switch (choice) {
-            case 1: {
-                loadAll(&l, &le, &emailThread, &importanceMatrix, &nm, &pagination, &important);
-                isLoaded = true;
-                printf("Load Telah berhasil");
-                break;
-            }
-            case 2: {
-                if (!isLoaded) {
-                    printf("Please load configuration first!\n");
-                    break;
-                }
-                testTreeFeatures(emailThread, le);
-                break;
-            }
-            case 3: {
-                if (!isLoaded) {
-                    printf("Please load configuration first!\n");
-                    break;
-                }
-                testMatrixFeatures(importanceMatrix);
-                break;
-            }
-            case 4: {
-                if (!isLoaded) {
-                    printf("Please load configuration first!\n");
-                    break;
-                }
-                testNotificationFeatures(nm, l);
-                break;
-            }
-            case 5: {
-                if (!isLoaded) {
-                    printf("Please load configuration first!\n");
-                    break;
-                }
-                testDraftFeatures(&draft, l);
-                break;
-            }
-            case 6: {
-                if (!isLoaded) {
-                    printf("Please load configuration first!\n");
-                    break;
-                }
-                saveAll(l, le, emailThread, importanceMatrix, nm, pagination, important);
-                break;
-            }
-            case 7: {
-                printf("Exiting program...\n");
-                break;
-            }
-            default:
-                printf("Invalid option!\n");
-        }
-    } while (choice != 7);
+//         switch (choice) {
+//             case 1: {
+//                 loadAll(&l, &le, &emailThread, &importanceMatrix, &nm, &pagination, &important);
+//                 isLoaded = true;
+//                 printf("Load Telah berhasil");
+//                 break;
+//             }
+//             case 2: {
+//                 if (!isLoaded) {
+//                     printf("Please load configuration first!\n");
+//                     break;
+//                 }
+//                 testTreeFeatures(emailThread, le);
+//                 break;
+//             }
+//             case 3: {
+//                 if (!isLoaded) {
+//                     printf("Please load configuration first!\n");
+//                     break;
+//                 }
+//                 testMatrixFeatures(importanceMatrix);
+//                 break;
+//             }
+//             case 4: {
+//                 if (!isLoaded) {
+//                     printf("Please load configuration first!\n");
+//                     break;
+//                 }
+//                 testNotificationFeatures(nm, l);
+//                 break;
+//             }
+//             case 5: {
+//                 if (!isLoaded) {
+//                     printf("Please load configuration first!\n");
+//                     break;
+//                 }
+//                 testDraftFeatures(&draft, l);
+//                 break;
+//             }
+//             case 6: {
+//                 if (!isLoaded) {
+//                     printf("Please load configuration first!\n");
+//                     break;
+//                 }
+//                 saveAll(l, le, emailThread, importanceMatrix, nm, pagination, important);
+//                 break;
+//             }
+//             case 7: {
+//                 printf("Exiting program...\n");
+//                 break;
+//             }
+//             default:
+//                 printf("Invalid option!\n");
+//         }
+//     } while (choice != 7);
     
-    return 0;
-}
+//     return 0;
+// }
