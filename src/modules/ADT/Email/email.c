@@ -236,9 +236,12 @@ void generateEmailId(Email *email, ListDinEmail *l)
     static int nextId = 1;
 
     // Inisialisasi nextId berdasarkan ID email terbesar
-    if (nextId == 1) {
-        for (int i = 0; i < l->neff; i++) {
-            if (l->buffer[i].id >= nextId) {
+    if (nextId == 1)
+    {
+        for (int i = 0; i < l->neff; i++)
+        {
+            if (l->buffer[i].id >= nextId)
+            {
                 nextId = l->buffer[i].id + 1;
             }
         }
@@ -383,14 +386,12 @@ void createEmailNotification(Email e, Matrix importanceMatrix, Notifikasi *notif
     if (notif == NULL || e.isRead)
         return;
 
-    // Buat notifikasi baru
     Notification newNotif;
     newNotif.time = DATETIMEToSeconds(e.timestamp);
     newNotif.importance = getEmailImportance(importanceMatrix, e);
-    stringCopy(newNotif.subject, e.subject);
-    newNotif.emailId = e.id; // Tambahkan ID email untuk referensi
+    stringCopy(newNotif.subject, e.subject); // Pastikan ini terpanggil
+    newNotif.emailId = e.id;
 
-    // Masukkan ke queue notifikasi
     enqueueNotifikasi(notif, newNotif);
 }
 

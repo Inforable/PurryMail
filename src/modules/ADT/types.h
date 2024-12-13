@@ -8,8 +8,8 @@
 #include "Matrix/matrix.h"
 
 /* Konstanta */
-#define IDX_UNDEF -1 //From PQ
-#define CAPACITY 100 //from PQ
+#define IDX_UNDEF -1 // From PQ
+#define CAPACITY 100 // from PQ
 #define CAPACITY_STATIK 20
 #define IDX_MIN_STATIK 0
 #define IDX_UNDEF_STATIK -1
@@ -27,7 +27,6 @@
 
 /* Tipe data dasar */
 typedef int IdxType;
-typedef int ElType;
 
 /* ADT User dan Pengguna */
 typedef struct User
@@ -67,6 +66,17 @@ typedef struct
 /* ADT Stack untuk Draft */
 typedef Email StackElType;
 
+/* ADT Priority Queue untuk Notifikasi */
+typedef struct
+{
+    int time;
+    int importance;
+    int emailId;
+    char subject[MAX_SUBJECT_LENGTH];
+} Notification;
+
+typedef Notification ElType;
+
 typedef struct
 {
     StackElType buffer[100]; // STACK_CAPACITY
@@ -93,18 +103,9 @@ typedef struct tNode
 
 typedef Address Tree;
 
-/* ADT Priority Queue untuk Notifikasi */
 typedef struct
 {
-    int time;
-    int importance;
-    int emailId;
-    char subject[MAX_SUBJECT_LENGTH];
-} Notification;
-
-typedef struct
-{
-    ElType buffer[100]; // CAPACITY for PrioQueue
+    Notification buffer[100]; // CAPACITY for PrioQueue
     int idxHead;
     int idxTail;
 } PrioQueue;

@@ -8,10 +8,10 @@
 #define COL_CAP 100
 
 typedef int IdxType; /* Index baris, kolom */
-typedef int ElType;
+typedef int ElMatriks;
 typedef struct
 {
-   ElType mem[ROW_CAP][COL_CAP];
+   ElMatriks mem[ROW_CAP][COL_CAP];
    int rowEff; /* banyaknya/ukuran baris yg terdefinisi */
    int colEff; /* banyaknya/ukuran kolom yg terdefinisi */
 } Matrix;
@@ -43,7 +43,7 @@ IdxType getLastIdxCol(Matrix m);
 boolean isIdxEff(Matrix m, IdxType i, IdxType j);
 /* Mengirimkan true jika i, j adalah Index efektif bagi m */
 
-ElType getElmtDiagonal(Matrix m, IdxType i);
+ElMatriks getElmtDiagonal(Matrix m, IdxType i);
 /* Mengirimkan elemen m(i,i) */
 
 void incrementImportance(Matrix *m, int fromUser, int toUser);
@@ -56,12 +56,12 @@ void displayImportanceMatrix(Matrix m);
 /* Menampilkan matriks dengan format sesuai spesifikasi status kepentingan */
 
 boolean isSparse(Matrix m);
-/* Mengirimkan true jika m adalah matriks sparse: matriks “jarang” dengan definisi: 
+/* Mengirimkan true jika m adalah matriks sparse: matriks “jarang” dengan definisi:
    hanya maksimal 5% dari memori matriks yang efektif bukan bernilai 0 */
 
 boolean isSymmetric(Matrix m);
-/* Mengirimkan true jika m adalah matriks simetri : isSquare(m) 
+/* Mengirimkan true jika m adalah matriks simetri : isSquare(m)
    dan untuk setiap elemen m, m(i,j)=m(j,i) */
 
 boolean isSquare(Matrix m);
-#endif 
+#endif

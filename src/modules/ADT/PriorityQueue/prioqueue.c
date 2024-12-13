@@ -39,34 +39,21 @@ void enqueuePQ(PrioQueue *pq, ElType val)
     {
         IDX_HEAD(*pq) = 0;
         IDX_TAIL(*pq) = 0;
-        pq->buffer[0] = val;
+        pq->buffer[0] = val; // Sekarang valid karena keduanya Notification
     }
     else
     {
-        int newTail;
-        if (IDX_TAIL(*pq) == CAPACITY - 1)
-        {
-            newTail = 0;
-        }
-        else
-        {
-            newTail = IDX_TAIL(*pq) + 1;
-        }
+        int newTail = (IDX_TAIL(*pq) + 1) % CAPACITY;
         IDX_TAIL(*pq) = newTail;
         pq->buffer[newTail] = val;
+
+        // Perlu fungsi pembanding khusus untuk Notification
         int i = newTail;
         while (i != IDX_HEAD(*pq))
         {
-            int prev;
-            if (i == 0)
-            {
-                prev = CAPACITY - 1;
-            }
-            else
-            {
-                prev = i - 1;
-            }
-            if (pq->buffer[i] > pq->buffer[prev])
+            int prev = (i - 1 + CAPACITY) % CAPACITY;
+            // Bandingkan berdasarkan importance dan time
+            if (calculatePriorityPQ(pq->buffer[i]) > calculatePriorityPQ(pq->buffer[prev]))
             {
                 ElType temp = pq->buffer[i];
                 pq->buffer[i] = pq->buffer[prev];
@@ -79,6 +66,11 @@ void enqueuePQ(PrioQueue *pq, ElType val)
             }
         }
     }
+}
+
+int calculatePriorityPQ(Notification n)
+{
+    return n.importance * 1000000 - n.time; // importance lebih prioritas, waktu lebih awal lebih prioritas
 }
 
 void dequeuePQ(PrioQueue *pq, ElType *val)
@@ -98,27 +90,22 @@ void dequeuePQ(PrioQueue *pq, ElType *val)
 
 void displayPQ(PrioQueue pq)
 {
-    if (isPQEmpty(pq))
+    printf("[");
+    if (!isPQEmpty(pq))
     {
-        printf("[]\n");
-    }
-    else
-    {
-        printf("[");
         int i = IDX_HEAD(pq);
         while (i != IDX_TAIL(pq))
         {
-            printf("%d,", pq.buffer[i]);
-
-            if (i == CAPACITY - 1)
-            {
-                i = 0;
-            }
-            else
-            {
-                i++;
-            }
+            printf("(%d,%d,%s)", pq.buffer[i].time,
+                   pq.buffer[i].importance,
+                   pq.buffer[i].subject);
+            printf(",");
+            i = (i + 1) % CAPACITY;
         }
-        printf("%d]\n", pq.buffer[i]);
+        // Print elemen terakhir
+        printf("(%d,%d,%s)", pq.buffer[i].time,
+               pq.buffer[i].importance,
+               pq.buffer[i].subject);
     }
+    printf("]\n");
 }

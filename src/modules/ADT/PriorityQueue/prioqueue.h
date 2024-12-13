@@ -57,4 +57,7 @@ void displayPQ(PrioQueue pq);
 /* Contoh : jika ada tiga elemen bernilai 30, 20, 1 akan dicetak: [30,20,1] */
 /* Jika Queue kosong : menulis [] */
 
+
+int calculatePriorityPQ(Notification n);
+
 #endif
