@@ -35,9 +35,21 @@ int paginationSize;
 int importanceThreshold;
 Inbox userInbox;
 
+void PurryMailDisplay()
+{
+    printf("[----------------------------------------------------------------------------]\n");
+    printf("[-------------- ___                        __  __        _  _ ---------------]\n");
+    printf("[--------------| _ \\ _  _  _ _  _ _  _  _ |  \\/  | __ _ (_)| |---------------]\n");
+    printf("[--------------|  _/| || || '_|| '_|| || || |\\/| |/ _` || || |---------------]\n");
+    printf("[--------------|_|   \\_,_||_|  |_|   \\_, ||_|  |_|\\__,_||_||_|---------------]\n");
+    printf("[------------------------------------|__/------------------------------------]\n");
+    printf("[----------------------------------------------------------------------------]\n");
+}
+
 void handleDraftCommand()
 {
     system(CLEAR_SCREEN);
+    PurryMailDisplay();
     if (!isLoggedIn())
     {
         printf("Anda belum login! Silakan login terlebih dahulu.\n");
@@ -83,6 +95,7 @@ void handleDraftCommand()
                                        recipientEmail, ccEmail, subject, body, &importanceMatrix))
     {
         system(CLEAR_SCREEN);
+        PurryMailDisplay();
         printf("\nDraft berhasil dibuat\n");
     }
 }
@@ -92,13 +105,6 @@ void handleDraftMenu()
     boolean inDraftMode = true;
 
     while (inDraftMode) {
-        printf("[----------------------------------------------------------------------------]\n");
-        printf("[-------------- ___                        __  __        _  _ ---------------]\n");
-        printf("[--------------| _ \\ _  _  _ _  _ _  _  _ |  \\/  | __ _ (_)| |---------------]\n");
-        printf("[--------------|  _/| || || '_|| '_|| || || |\\/| |/ _` || || |---------------]\n");
-        printf("[--------------|_|   \\_,_||_|  |_|   \\_, ||_|  |_|\\__,_||_||_|---------------]\n");
-        printf("[------------------------------------|__/------------------------------------]\n");
-        printf("[----------------------------------------------------------------------------]\n");
         printf("Menu yang dapat digunakan:\n");
         printf("1. KIRIM_DRAFT\n2. LIHAT_DRAFT\n3. UBAH_DRAFT\n4. BATAL\n5. UNDO\n6. REDO\n");
         printf(">> ");
@@ -130,16 +136,19 @@ void handleDraftMenu()
         else if (wordStringCompare(command, "LIHAT_DRAFT"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             displayDraft(currentDraft, userList);
         }
         else if (wordStringCompare(command, "UBAH_DRAFT"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             handleDraftCommand();
         }
         else if (wordStringCompare(command, "BATAL"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             clearStack(&currentDraft.undoStack);
             clearStack(&currentDraft.redoStack);
             printf("\nDraft email berhasil dibatalkan!\n");
@@ -148,11 +157,13 @@ void handleDraftMenu()
         else if (wordStringCompare(command, "UNDO"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             undoDraft(&currentDraft);
         }
         else if (wordStringCompare(command, "REDO"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             redoDraft(&currentDraft);
         }
     }
@@ -168,13 +179,6 @@ void handleInboxCommand()
 
     boolean inInboxMode = true;
     while (inInboxMode) {
-        printf("[----------------------------------------------------------------------------]\n");
-        printf("[-------------- ___                        __  __        _  _ ---------------]\n");
-        printf("[--------------| _ \\ _  _  _ _  _ _  _  _ |  \\/  | __ _ (_)| |---------------]\n");
-        printf("[--------------|  _/| || || '_|| '_|| || || |\\/| |/ _` || || |---------------]\n");
-        printf("[--------------|_|   \\_,_||_|  |_|   \\_, ||_|  |_|\\__,_||_||_|---------------]\n");
-        printf("[------------------------------------|__/------------------------------------]\n");
-        printf("[----------------------------------------------------------------------------]\n");
         printf("Anda berada di Mode Inbox:\n");
         printf("Menu yang dapat digunakan:\n");
         printf("1. DAFTAR_INBOX\n2. BACA_PESAN\n3. BALAS_PESAN\n4. LANJUT\n5. SEBELUM\n6. KELUAR\n");
@@ -184,12 +188,14 @@ void handleInboxCommand()
         if (wordStringCompare(command, "DAFTAR_INBOX"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             DisplayInbox(&userInbox, userList);
         }
         // Ini belum sesuai format BACA_PESAN <ID_EMAIL>
         else if (wordStringCompare(command, "BACA_PESAN"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             Word emailIdWord = ReadWord();
             char emailIdStr[10];
             cutWord(emailIdWord, emailIdStr);
@@ -214,6 +220,7 @@ void handleInboxCommand()
         else if (wordStringCompare(command, "LANJUT"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             if (NextPage(&userInbox))
             {
                 DisplayInbox(&userInbox, userList);
@@ -226,6 +233,7 @@ void handleInboxCommand()
         else if (wordStringCompare(command, "SEBELUM"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             if (PreviousPage(&userInbox))
             {
                 DisplayInbox(&userInbox, userList);
@@ -238,6 +246,7 @@ void handleInboxCommand()
         else if (wordStringCompare(command, "KELUAR"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             printf("Anda telah keluar dari INBOX.\n");
             inInboxMode = false;
         }
@@ -338,15 +347,9 @@ void initializeSystem()
 int main()
 {
     system(CLEAR_SCREEN);
+    PurryMailDisplay();
     initializeSystem();
     Word command;
-    printf("[----------------------------------------------------------------------------]\n");
-    printf("[-------------- ___                        __  __        _  _ ---------------]\n");
-    printf("[--------------| _ \\ _  _  _ _  _ _  _  _ |  \\/  | __ _ (_)| |---------------]\n");
-    printf("[--------------|  _/| || || '_|| '_|| || || |\\/| |/ _` || || |---------------]\n");
-    printf("[--------------|_|   \\_,_||_|  |_|   \\_, ||_|  |_|\\__,_||_||_|---------------]\n");
-    printf("[------------------------------------|__/------------------------------------]\n");
-    printf("[----------------------------------------------------------------------------]\n");
     printf("Selamat datang di PurryMail!\n\n");
     printf("Masukkan folder konfigurasi untuk dimuat: ");
     Word configFolder = ReadWord();
@@ -357,12 +360,14 @@ int main()
     while (!isExist(folderPath))
     {
         system(CLEAR_SCREEN);
+        PurryMailDisplay();
         printf("Folder %s tidak ditemukan!\n", folderPath);
         printf("Apakah Anda ingin mencoba lagi? (Y/N)\n");
         command = ReadWord();
         if (wordStringCompare(command, "Y"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             printf("Masukkan folder konfigurasi untuk dimuat: ");
             configFolder = ReadWord();
             cutWord(configFolder, folderPath);
@@ -370,12 +375,14 @@ int main()
         else if (wordStringCompare(command, "N"))
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             printf("Terima kasih telah menggunakan PurryMail!\n");
             return 0;
         }
         else
         {
             system(CLEAR_SCREEN);
+            PurryMailDisplay();
             printf("Input tidak valid!\n");
         }
     }
@@ -393,14 +400,6 @@ int main()
     boolean isRunning = true;
     while (isRunning) {
         if (!isLoggedIn()) {
-            printf("[----------------------------------------------------------------------------]\n");
-            printf("[----------------------------------------------------------------------------]\n");
-            printf("[-------------- ___                        __  __        _  _ ---------------]\n");
-            printf("[--------------| _ \\ _  _  _ _  _ _  _  _ |  \\/  | __ _ (_)| |---------------]\n");
-            printf("[--------------|  _/| || || '_|| '_|| || || |\\/| |/ _` || || |---------------]\n");
-            printf("[--------------|_|   \\_,_||_|  |_|   \\_, ||_|  |_|\\__,_||_||_|---------------]\n");
-            printf("[------------------------------------|__/------------------------------------]\n");
-            printf("[----------------------------------------------------------------------------]\n");
             printf("Menu yang dapat digunakan:\n");
             printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. LOAD\n5. SAVE\n6. QUIT\n");
             printf(">> ");
@@ -409,15 +408,18 @@ int main()
             if (wordStringCompare(command, "REGISTER"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 handleRegister(&userList, &notifManager);
             }
             else if (wordStringCompare(command, "LOGIN"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 if (handleLogin(&userList, &notifManager, importanceThreshold))
                 {
                     // Initialize user's inbox
                     system(CLEAR_SCREEN);
+                    PurryMailDisplay();
                     DestroyInbox(&userInbox);
                     CreateInbox(&userInbox, paginationSize);
 
@@ -442,17 +444,20 @@ int main()
             else if (wordStringCompare(command, "LOGOUT"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 handleLogout();
                 DestroyInbox(&userInbox);
             }
             else if (wordStringCompare(command, "LOAD"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 printf("Ini Load\n");
             }
             else if (wordStringCompare(command, "SAVE"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 printf("\nMasukkan nama folder penyimpanan: ");
                 Word folderWord = ReadWord();
                 char saveFolder[100];
@@ -464,6 +469,7 @@ int main()
             else if (wordStringCompare(command, "QUIT"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 printf("Apakah anda ingin menyimpan perubahan sebelum keluar? (Y/N)\n");
                 Word response = ReadWord();
                 if (response.TabWord[0] == 'Y' || response.TabWord[0] == 'y')
@@ -481,17 +487,10 @@ int main()
             else
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 printf("Inputan tidak valid\n");
             }
         } else {
-            printf("[----------------------------------------------------------------------------]\n");
-            printf("[----------------------------------------------------------------------------]\n");
-            printf("[-------------- ___                        __  __        _  _ ---------------]\n");
-            printf("[--------------| _ \\ _  _  _ _  _ _  _  _ |  \\/  | __ _ (_)| |---------------]\n");
-            printf("[--------------|  _/| || || '_|| '_|| || || |\\/| |/ _` || || |---------------]\n");
-            printf("[--------------|_|   \\_,_||_|  |_|   \\_, ||_|  |_|\\__,_||_||_|---------------]\n");
-            printf("[------------------------------------|__/------------------------------------]\n");
-            printf("[----------------------------------------------------------------------------]\n");
             printf("Menu yang dapat digunakan:\n");
             printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. DRAFT EMAIL\n5. INBOX\n6. BALAS PESAN\n7. STATUS KEPENTINGAN\n8. LOAD\n9. SAVE\n10. QUIT\n");
             printf(">> ");
@@ -499,16 +498,19 @@ int main()
             if (wordStringCompare(command, "REGISTER"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 handleRegister(&userList, &notifManager);
             }
             else if (wordStringCompare(command, "LOGIN"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 handleLogin(&userList, &notifManager, importanceThreshold);
             }
             else if (wordStringCompare(command, "LOGOUT"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 handleLogout();
                 DestroyInbox(&userInbox);
             }
@@ -528,16 +530,19 @@ int main()
             else if (wordStringCompare(command, "INBOX"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 handleInboxCommand();
             }
             else if (wordStringCompare(command, "STATUS_KEPENTINGAN"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 displayImportanceMatrix(importanceMatrix);
             }
             else if (wordStringCompare(command, "SAVE"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 printf("\nMasukkan nama folder penyimpanan: ");
                 Word folderWord = ReadWord();
                 char saveFolder[100];
@@ -549,6 +554,7 @@ int main()
             else if (wordStringCompare(command, "LOAD"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 if (isLoggedIn())
                 {
                     printf("Anda harus logout terlebih dahulu untuk melakukan perintah ini.\n");
@@ -574,6 +580,7 @@ int main()
             else if (wordStringCompare(command, "QUIT"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 printf("Apakah anda ingin menyimpan perubahan sebelum keluar? (Y/N)\n");
                 Word response = ReadWord();
                 if (response.TabWord[0] == 'Y' || response.TabWord[0] == 'y')
@@ -591,6 +598,7 @@ int main()
             else
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 printf("Inputan tidak valid\n");
             }
         }
