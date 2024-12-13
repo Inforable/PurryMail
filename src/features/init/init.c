@@ -282,17 +282,33 @@ void loadAll(char *dirName, ListPengguna *l, ListDinEmail *le, Tree *emailThread
     {
         Email e = le->buffer[i];
         if (!e.isRead)
-        {
+        { // Jika email belum dibaca
+            // Dapatkan queue notifikasi untuk penerima utama
             Notifikasi *recipientNotif = getUserNotifications(nm, e.recipientId);
+            if (recipientNotif == NULL)
+            {
+                // Jika belum ada notifikasi untuk user ini, buat dulu
+                addUserNotifications(nm, e.recipientId);
+                recipientNotif = getUserNotifications(nm, e.recipientId);
+            }
+
+            // Buat notifikasi untuk email unread
             if (recipientNotif != NULL)
             {
+                // Hitung importance berdasarkan matriks
+                e.importance = getEmailImportance(*importanceMatrix, e);
                 createEmailNotification(e, *importanceMatrix, recipientNotif);
             }
 
-            // Jika ada CC dan belum dibaca
+            // Jika ada CC dan juga belum dibaca
             if (e.ccRecipientId != EMAIL_MARK)
             {
                 Notifikasi *ccNotif = getUserNotifications(nm, e.ccRecipientId);
+                if (ccNotif == NULL)
+                {
+                    addUserNotifications(nm, e.ccRecipientId);
+                    ccNotif = getUserNotifications(nm, e.ccRecipientId);
+                }
                 if (ccNotif != NULL)
                 {
                     createEmailNotification(e, *importanceMatrix, ccNotif);

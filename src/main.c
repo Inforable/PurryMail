@@ -35,9 +35,11 @@ int paginationSize;
 int importanceThreshold;
 Inbox userInbox;
 
-void handleDraftCommand() {
+void handleDraftCommand()
+{
     system(CLEAR_SCREEN);
-    if (!isLoggedIn()) {
+    if (!isLoggedIn())
+    {
         printf("Anda belum login! Silakan login terlebih dahulu.\n");
         return;
     }
@@ -45,108 +47,137 @@ void handleDraftCommand() {
     currentDraft = deleteDraft; // mendelete draft sebelumnya (temporary solution)
     printf("\nMasukkan Email Penerima: ");
     Word recipientEmail = ReadWord(); // Read until ;
-    if (!isValidDraftRecipient(userList, recipientEmail)) {
+    if (!isValidDraftRecipient(userList, recipientEmail))
+    {
         return;
     }
 
     printf("Masukkan Penerima CC: ");
     Word ccEmail = ReadWord(); // Read until ;
-    if (ccEmail.Length > 0 && !isValidDraftCc(userList, ccEmail)) {
+    if (ccEmail.Length > 0 && !isValidDraftCc(userList, ccEmail))
+    {
         return;
     }
 
     printf("Masukkan Subjek: ");
     Word subject = ReadWord(); // Read until ;
-    if (!isValidDraftSubject(subject)) {
+    if (!isValidDraftSubject(subject))
+    {
         return;
     }
 
     printf("Masukkan Body:\n");
     Word body = ReadWord(); // Read until ;
-    if (!isValidDraftBody(body)) {
+    if (!isValidDraftBody(body))
+    {
         return;
     }
 
+    if (isDraftActive(currentDraft))
+    {
+        Push(&currentDraft.undoStack, currentDraft.content);
+        clearStack(&currentDraft.redoStack); // Clear redo stack karena ada perubahan baru
+    }
+
     if (createNewDraftWithNotification(&currentDraft, userList, currentUser->id,
-                                       recipientEmail, ccEmail, subject, body, &importanceMatrix)) {
+                                       recipientEmail, ccEmail, subject, body, &importanceMatrix))
+    {
         system(CLEAR_SCREEN);
         printf("\nDraft berhasil dibuat\n");
     }
 }
 
-void handleDraftMenu() {
+void handleDraftMenu()
+{
     boolean inDraftMode = true;
 
-    while (inDraftMode) {
+    while (inDraftMode)
+    {
         printf("Menu yang dapat digunakan:\n");
         printf("1. KIRIM_DRAFT\n2. LIHAT_DRAFT\n3. UBAH_DRAFT\n4. BATAL\n5. UNDO\n6. REDO\n");
         printf(">> ");
         Word command = ReadWord();
 
-        if (wordStringCompare(command, "KIRIM_DRAFT")) {
+        if (wordStringCompare(command, "KIRIM_DRAFT"))
+        {
             printf("Checking notification queue for recipient ID: %d\n", currentDraft.content.recipientId);
             Notifikasi *recipientNotif = getUserNotifications(&notifManager, currentDraft.content.recipientId);
-            if (recipientNotif == NULL) {
+            if (recipientNotif == NULL)
+            {
                 printf("Warning: Notification queue not found for recipient\n");
                 addUserNotifications(&notifManager, currentDraft.content.recipientId);
                 recipientNotif = getUserNotifications(&notifManager, currentDraft.content.recipientId);
             }
-            if (sendDraftWithNotification(&currentDraft, &emailList, &importanceMatrix, &notifManager)) {
+            if (sendDraftWithNotification(&currentDraft, &emailList, &importanceMatrix, &notifManager))
+            {
                 if (currentDraft.content.replyToId != EMAIL_MARK)
                 {
                     handleReplyNotification(currentDraft.content, &emailThread, &importanceMatrix, &notifManager);
                 }
                 incrementImportance(&importanceMatrix, currentDraft.content.senderId, currentDraft.content.recipientId);
+                clearStack(&currentDraft.undoStack);
+                clearStack(&currentDraft.redoStack);
                 printf("\nDraft Email berhasil dikirim!\n");
                 inDraftMode = false;
             }
         }
-        else if (wordStringCompare(command, "LIHAT_DRAFT")) {
+        else if (wordStringCompare(command, "LIHAT_DRAFT"))
+        {
             system(CLEAR_SCREEN);
             displayDraft(currentDraft, userList);
         }
-        else if (wordStringCompare(command, "UBAH_DRAFT")) {
+        else if (wordStringCompare(command, "UBAH_DRAFT"))
+        {
             system(CLEAR_SCREEN);
             handleDraftCommand();
         }
-        else if (wordStringCompare(command, "BATAL")) {
+        else if (wordStringCompare(command, "BATAL"))
+        {
             system(CLEAR_SCREEN);
-            cancelDraft(&currentDraft);
+            clearStack(&currentDraft.undoStack);
+            clearStack(&currentDraft.redoStack);
             printf("\nDraft email berhasil dibatalkan!\n");
             inDraftMode = false;
         }
-        else if (wordStringCompare(command, "UNDO")) {
+        else if (wordStringCompare(command, "UNDO"))
+        {
             system(CLEAR_SCREEN);
             undoDraft(&currentDraft);
         }
-        else if (wordStringCompare(command, "REDO")) {
+        else if (wordStringCompare(command, "REDO"))
+        {
             system(CLEAR_SCREEN);
             redoDraft(&currentDraft);
         }
     }
 }
 
-void handleInboxCommand() {
-    if (!isLoggedIn()) {
+void handleInboxCommand()
+{
+    if (!isLoggedIn())
+    {
         printf("Anda belum login! Silakan login terlebih dahulu.\n");
         return;
     }
 
     boolean inInboxMode = true;
-    while (inInboxMode) {
+    while (inInboxMode)
+    {
         printf("Anda berada di Mode Inbox:\n");
         printf("Menu yang dapat digunakan:\n");
         printf("1. DAFTAR_INBOX\n2. BACA_PESAN\n3. BALAS_PESAN\n4. LANJUT\n5. SEBELUM\n6. KELUAR\n");
         printf("\n>> ");
         Word command = ReadWord();
 
-        if (wordStringCompare(command, "DAFTAR_INBOX")) {
+        if (wordStringCompare(command, "DAFTAR_INBOX"))
+        {
             system(CLEAR_SCREEN);
             DisplayInbox(&userInbox, userList);
         }
         // Ini belum sesuai format BACA_PESAN <ID_EMAIL>
-        else if (wordStringCompare(command, "BACA_PESAN")) {  
-            system(CLEAR_SCREEN);          
+        else if (wordStringCompare(command, "BACA_PESAN"))
+        {
+            system(CLEAR_SCREEN);
             Word emailIdWord = ReadWord();
             char emailIdStr[10];
             cutWord(emailIdWord, emailIdStr);
@@ -154,37 +185,46 @@ void handleInboxCommand() {
             ReadEmail(&userInbox, emailId, emailThread, &importanceMatrix, userList, &notifManager);
         }
         // Ini belom ke-handle
-        else if (wordStringCompare(command, "BALAS_PESAN")) {
+        else if (wordStringCompare(command, "BALAS_PESAN"))
+        {
             Word emailIdWord = ReadWord();
             char emailIdStr[10];
             cutWord(emailIdWord, emailIdStr);
             int emailId = atoi(emailIdStr);
 
             if (createReplyDraftWithNotification(&currentDraft, &emailList, emailId, currentUser->id,
-                                                 &importanceMatrix, &notifManager)) {
+                                                 &importanceMatrix, &notifManager))
+            {
                 handleDraftMenu();
             }
         }
 
-        else if (wordStringCompare(command, "LANJUT")) {
+        else if (wordStringCompare(command, "LANJUT"))
+        {
             system(CLEAR_SCREEN);
-            if (NextPage(&userInbox)) {
+            if (NextPage(&userInbox))
+            {
                 DisplayInbox(&userInbox, userList);
             }
-            else {
+            else
+            {
                 printf("Sudah di halaman terakhir\n");
             }
         }
-        else if (wordStringCompare(command, "SEBELUM")) {
+        else if (wordStringCompare(command, "SEBELUM"))
+        {
             system(CLEAR_SCREEN);
-            if (PreviousPage(&userInbox)) {
+            if (PreviousPage(&userInbox))
+            {
                 DisplayInbox(&userInbox, userList);
             }
-            else {
+            else
+            {
                 printf("Sudah di halaman pertama\n");
             }
         }
-        else if (wordStringCompare(command, "KELUAR")) {
+        else if (wordStringCompare(command, "KELUAR"))
+        {
             system(CLEAR_SCREEN);
             printf("Anda telah keluar dari INBOX.\n");
             inInboxMode = false;
@@ -192,9 +232,11 @@ void handleInboxCommand() {
     }
 }
 
-boolean handleLogin(ListPengguna *l, NotificationManager *nm, int importanceThreshold) {
+boolean handleLogin(ListPengguna *l, NotificationManager *nm, int importanceThreshold)
+{
     // Validasi state awal
-    if (isLoggedIn()) {
+    if (isLoggedIn())
+    {
         displayAlreadyLoggedInError();
         return false;
     }
@@ -208,7 +250,8 @@ boolean handleLogin(ListPengguna *l, NotificationManager *nm, int importanceThre
     boolean emailExist;
     findEmailID(emailInput, l, &userID, &emailExist);
 
-    if (!validateCredentials(l, emailExist, userID, passwordInput)) {
+    if (!validateCredentials(l, emailExist, userID, passwordInput))
+    {
         displayLoginError();
         return false;
     }
@@ -222,15 +265,20 @@ boolean handleLogin(ListPengguna *l, NotificationManager *nm, int importanceThre
     // Dapatkan dan tampilkan notifikasi user
     Notifikasi *userNotif = getUserNotifications(nm, userID);
 
-    if (userNotif == NULL) {
+    if (userNotif == NULL)
+    {
         addUserNotifications(nm, userID);
         userNotif = getUserNotifications(nm, userID);
     }
 
-    if (userNotif != NULL) {
-        if (isNotifikasiEmpty(*userNotif)) {
+    if (userNotif != NULL)
+    {
+        if (isNotifikasiEmpty(*userNotif))
+        {
             printf("\nTidak ada notifikasi.\n");
-        } else {
+        }
+        else
+        {
             printf("\nNotifikasi:\n");
             displayUnreadNotifications(*userNotif, importanceThreshold);
         }
@@ -239,8 +287,10 @@ boolean handleLogin(ListPengguna *l, NotificationManager *nm, int importanceThre
     return true;
 }
 
-void handleLogout() {
-    if (!isLoggedIn()) {
+void handleLogout()
+{
+    if (!isLoggedIn())
+    {
         displayNotLoggedInError();
         return;
     }
@@ -249,19 +299,23 @@ void handleLogout() {
     displayLogoutSuccess();
 }
 
-void setCurrentUser(ListPengguna *l, int userID) {
+void setCurrentUser(ListPengguna *l, int userID)
+{
     currentUser = &(l->contents[userID - 1]);
 }
 
-boolean isLoggedIn() {
+boolean isLoggedIn()
+{
     return currentUser != NULL;
 }
 
-void displayAlreadyLoggedInError() {
+void displayAlreadyLoggedInError()
+{
     printf("\nAnda tidak dapat melakukan registrasi karena telah login sebagai %s\n", currentUser->email);
 }
 
-void initializeSystem() {
+void initializeSystem()
+{
     CreateListPengguna(&userList);
     CreateListDinEmail(&emailList);
     CreateTree(&emailThread);
@@ -269,7 +323,8 @@ void initializeSystem() {
     CreateDraft(&currentDraft);
 }
 
-int main() {
+int main()
+{
     system(CLEAR_SCREEN);
     initializeSystem();
     Word command;
@@ -281,21 +336,27 @@ int main() {
     cutWord(configFolder, folderPath);
 
     // Validasi folder konfigurasi
-    while (!isExist(folderPath)) {
+    while (!isExist(folderPath))
+    {
         system(CLEAR_SCREEN);
         printf("Folder %s tidak ditemukan!\n", folderPath);
         printf("Apakah Anda ingin mencoba lagi? (Y/N)\n");
         command = ReadWord();
-        if (wordStringCompare(command, "Y")) {
+        if (wordStringCompare(command, "Y"))
+        {
             system(CLEAR_SCREEN);
             printf("Masukkan folder konfigurasi untuk dimuat: ");
             configFolder = ReadWord();
             cutWord(configFolder, folderPath);
-        } else if (wordStringCompare(command, "N")) {
+        }
+        else if (wordStringCompare(command, "N"))
+        {
             system(CLEAR_SCREEN);
             printf("Terima kasih telah menggunakan PurryMail!\n");
             return 0;
-        } else {
+        }
+        else
+        {
             system(CLEAR_SCREEN);
             printf("Input tidak valid!\n");
         }
@@ -312,46 +373,61 @@ int main() {
     CreateInbox(&userInbox, paginationSize);
 
     boolean isRunning = true;
-    while (isRunning) {
-        if (!isLoggedIn()) {
+    while (isRunning)
+    {
+        if (!isLoggedIn())
+        {
             printf("Menu yang dapat digunakan:\n");
             printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. LOAD\n5. SAVE\n6. QUIT\n");
             printf(">> ");
             command = ReadWord();
 
-            if (wordStringCompare(command, "REGISTER")) {
+            if (wordStringCompare(command, "REGISTER"))
+            {
                 system(CLEAR_SCREEN);
                 handleRegister(&userList, &notifManager);
-            } else if (wordStringCompare(command, "LOGIN")) {
+            }
+            else if (wordStringCompare(command, "LOGIN"))
+            {
                 system(CLEAR_SCREEN);
-                if (handleLogin(&userList, &notifManager, importanceThreshold)) {
+                if (handleLogin(&userList, &notifManager, importanceThreshold))
+                {
                     // Initialize user's inbox
                     system(CLEAR_SCREEN);
                     DestroyInbox(&userInbox);
                     CreateInbox(&userInbox, paginationSize);
 
                     // Load emails
-                    for (int i = 0; i < emailList.neff; i++) {
+                    for (int i = 0; i < emailList.neff; i++)
+                    {
                         if (emailList.buffer[i].recipientId == currentUser->id ||
-                            emailList.buffer[i].ccRecipientId == currentUser->id) {
+                            emailList.buffer[i].ccRecipientId == currentUser->id)
+                        {
                             AddEmail(&userInbox, emailList.buffer[i]);
                         }
                     }
 
                     // Show notifications
                     Notifikasi *userNotif = getUserNotifications(&notifManager, currentUser->id);
-                    if (userNotif != NULL) {
-                        displayUserNotifications(*userNotif);
+                    if (userNotif != NULL)
+                    {
+                        displayUnreadNotifications(*userNotif, importanceThreshold);
                     }
                 }
-            } else if (wordStringCompare(command, "LOGOUT")) {
+            }
+            else if (wordStringCompare(command, "LOGOUT"))
+            {
                 system(CLEAR_SCREEN);
                 handleLogout();
                 DestroyInbox(&userInbox);
-            } else if (wordStringCompare(command, "LOAD")) {
+            }
+            else if (wordStringCompare(command, "LOAD"))
+            {
                 system(CLEAR_SCREEN);
                 printf("Ini Load\n");
-            } else if (wordStringCompare(command, "SAVE")) {
+            }
+            else if (wordStringCompare(command, "SAVE"))
+            {
                 system(CLEAR_SCREEN);
                 printf("\nMasukkan nama folder penyimpanan: ");
                 Word folderWord = ReadWord();
@@ -360,7 +436,9 @@ int main() {
                 saveAll(saveFolder, userList, emailList, emailThread, importanceMatrix,
                         notifManager, paginationSize, importanceThreshold);
                 printf("\nPenyimpanan telah berhasil dilakukan!\n");
-            } else if (wordStringCompare(command, "QUIT")) {
+            }
+            else if (wordStringCompare(command, "QUIT"))
+            {
                 system(CLEAR_SCREEN);
                 printf("Apakah anda ingin menyimpan perubahan sebelum keluar? (Y/N)\n");
                 Word response = ReadWord();
@@ -375,27 +453,39 @@ int main() {
                             notifManager, paginationSize, importanceThreshold);
                 }
                 isRunning = false;
-            } else {
+            }
+            else
+            {
                 system(CLEAR_SCREEN);
                 printf("Inputan tidak valid\n");
             }
-        } else {
+        }
+        else
+        {
             printf("Menu yang dapat digunakan:\n");
             printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. DRAFT EMAIL\n5. INBOX\n6. BALAS PESAN\n7. STATUS KEPENTINGAN\n8. LOAD\n9. SAVE\n10. QUIT\n");
             printf(">> ");
             command = ReadWord();
-            if (wordStringCompare(command, "REGISTER")) {
+            if (wordStringCompare(command, "REGISTER"))
+            {
                 system(CLEAR_SCREEN);
                 handleRegister(&userList, &notifManager);
-            } else if (wordStringCompare(command, "LOGIN")) {
+            }
+            else if (wordStringCompare(command, "LOGIN"))
+            {
                 system(CLEAR_SCREEN);
                 handleLogin(&userList, &notifManager, importanceThreshold);
-            } else if (wordStringCompare(command, "LOGOUT")) {
+            }
+            else if (wordStringCompare(command, "LOGOUT"))
+            {
                 system(CLEAR_SCREEN);
                 handleLogout();
                 DestroyInbox(&userInbox);
-            } else if (wordStringCompare(command, "BUAT_DRAFT")) {
-                if (isDraftActive(currentDraft)) {
+            }
+            else if (wordStringCompare(command, "BUAT_DRAFT"))
+            {
+                if (isDraftActive(currentDraft))
+                {
                     printf("\nMaaf, sudah ada draft terbuat! Silahkan finalisasi draft yang sudah dibuat.\n");
                     continue;
                 }

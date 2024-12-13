@@ -386,12 +386,16 @@ void createEmailNotification(Email e, Matrix importanceMatrix, Notifikasi *notif
     if (notif == NULL || e.isRead)
         return;
 
+    // Buat notifikasi baru
     Notification newNotif;
     newNotif.time = DATETIMEToSeconds(e.timestamp);
-    newNotif.importance = getEmailImportance(importanceMatrix, e);
-    stringCopy(newNotif.subject, e.subject); // Pastikan ini terpanggil
+    newNotif.importance = e.importance; // Gunakan importance yang sudah dihitung
     newNotif.emailId = e.id;
 
+    // Pastikan subject disalin dengan benar
+    stringCopy(newNotif.subject, e.subject);
+
+    // Masukkan ke queue notifikasi
     enqueueNotifikasi(notif, newNotif);
 }
 
@@ -507,28 +511,17 @@ void displayUnreadNotifications(Notifikasi notif, int importanceThreshold)
         Notification currentNotif;
         dequeueNotifikasi(&tempNotif, &currentNotif);
 
-        // Gunakan DATETIME yang sudah ada
-        DATETIME notifTime;
-        GetCurrentDATETIME(&notifTime);
+        // PERBAIKAN: Gunakan timestamp dari notifikasi, bukan waktu sekarang
+        time_t timestamp = currentNotif.time; // Langsung gunakan time dari notifikasi
+        struct tm *timeinfo = localtime(&timestamp);
+        char timeStr[20];
+        strftime(timeStr, sizeof(timeStr), "%Y-%m-%d %H:%M:%S", timeinfo);
 
-        // Format waktu dan isi notifikasi
-        printf("%04d-%02d-%02d %02d:%02d:%02d ",
-               GetYear(notifTime),
-               GetMonth(notifTime),
-               GetDay(notifTime),
-               GetHour(notifTime),
-               GetMinute(notifTime),
-               GetSecond(notifTime));
-
-        // Tampilkan tag [IMPORTANT] dan subject dengan format yang benar
-        if (currentNotif.importance >= MIN_INTERACTION_THRESHOLD)
-        {
-            printf("[IMPORTANT] <%s>\n", currentNotif.subject);
-        }
-        else
-        {
-            printf("<%s>\n", currentNotif.subject);
-        }
+        // Tampilkan notifikasi
+        printf("%s %s%s\n",
+               timeStr,
+               currentNotif.importance >= MIN_INTERACTION_THRESHOLD ? "[IMPORTANT] " : "",
+               currentNotif.subject);
     }
 }
 /* Modifikasi fungsi yang sudah ada untuk mendukung notifikasi */
