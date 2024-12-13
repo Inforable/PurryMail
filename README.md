@@ -1,115 +1,175 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/OxmXQmdu)
-# IF2110 - Algoritma dan Struktur Data 2024 
-> Tugas Besar - IF2110 Algoritma dan Struktur Data 2024
-# NOTE: README INI MASIH BERSIFAT SEMENTARA
 # PurryMail
 
 PurryMail adalah aplikasi klien email berbasis CLI (Command-Line Interface) yang dikembangkan khusus untuk OWCA (Organization Without a Cool Acronym). Aplikasi ini dibuat sebagai respons terhadap insiden keamanan serius yang terjadi pada sistem email sebelumnya, ZMail, di mana kerentanan kritis memungkinkan pihak luar mengakses pesan rahasia OWCA.
 
-## 📋 Daftar Isi
-- [Fitur Utama](#fitur-utama)
-- [Struktur Program](#struktur-program)
-- [Daftar ADT](#daftar-adt)
-- [Perintah Program](#perintah-program)
-- [Fitur Bonus](#fitur-bonus)
-- [Cara Kompilasi](#cara-kompilasi)
-- [Batasan Program](#batasan-program)
-
 ## 🌟 Fitur Utama
-1. Manajemen Pengguna (Register, Login, Logout)
-2. Manajemen Draft Email
-3. Inbox Utama Email
-4. Sistem Balas Email
-5. Status Kepentingan
-6. Notifikasi Email
-7. Save & Load Data
 
-## 🏗️ Struktur Program
-Program diimplementasikan dalam bahasa C dengan struktur direktori sebagai berikut:
-```
-.
-├── bin/                    
-├── config/                
-├── doc/                    
-│   └── .gitkeep
-├── src/
-│   ├── modules/           
-│   │   ├── Matrix/        
-│   │   │   ├── matrix.c
-│   │   │   └── matrix.h
-│   │   ├── MesinKarakter/ 
-│   │   │   ├── mesinkarakter.c
-│   │   │   └── mesinkarakter.h
-│   │   └── MesinKata/    
-│   │       ├── mesinkata.c
-│   │       └── mesinkata.h
-│   ├── boolean.h          
-│   └── main.c             
-├── .gitignore
-├── Makefile               
-└── README.md              
+1. **Manajemen Pengguna**
+   - Sistem registrasi dan autentikasi
+   - Fungsi login/logout yang aman
+   - Mendukung hingga 20 pengguna
+
+2. **Manajemen Email**
+   - Pembuatan dan penyuntingan draft
+   - Kotak masuk utama dengan paginasi
+   - Sistem balasan email dengan threading
+   - Pelacakan status kepentingan antar pengguna
+   - Notifikasi real-time untuk pesan yang belum dibaca
+
+3. **Penyimpanan Data**
+   - Sistem simpan dan muat keadaan
+   - Pengelolaan berkas konfigurasi
+
+## 🛠️ Persyaratan Teknis
+
+- Kompilator GCC (standar C17)
+- Sistem berbasis UNIX atau WSL untuk pengguna Windows
+- Sistem build Make
+
+## 📋 Instalasi
+
+1. Clone repositori:
+```bash
+git clone <url-repositori>
 ```
 
-## 📚 Daftar ADT
-Program menggunakan beberapa ADT berikut:
-1. ADT Datetime 
-2. ADT Matriks
-3. Mesin Karakter
-4. Mesin Kata
-5. ADT Priority Queue/Queue
-6. ADT Tree
+2. Masuk ke direktori proyek:
+```bash
+cd purrymail
+```
 
-## 💻 Perintah Program
+3. Kompilasi proyek:
+```bash
+make build
+```
 
-### 1. Manajemen Pengguna
-- `REGISTER` - Mendaftarkan pengguna baru
-- `LOGIN` - Masuk ke akun
-- `LOGOUT` - Keluar dari akun
+4. Jalankan aplikasi:
+```bash
+make run
+```
 
-### 2. Manajemen Draft
+## 💻 Penggunaan
+
+### Perintah Dasar
+- `REGISTER` - Membuat akun pengguna baru
+- `LOGIN` - Mengakses akun Anda
+- `LOGOUT` - Keluar dari sesi saat ini
+- `QUIT` - Keluar aplikasi
+
+### Manajemen Email
 - `BUAT_DRAFT` - Membuat draft email baru
-- `BATAL` - Membatalkan draft
-- `UBAH_DRAFT` - Mengubah draft
 - `KIRIM_DRAFT` - Mengirim draft
-- `LIHAT_DRAFT` - Melihat draft
-- `UNDO` - Membatalkan perubahan terakhir
-- `REDO` - Mengulangi perubahan yang dibatalkan
-
-### 3. Inbox
-- `DAFTAR_INBOX` - Melihat daftar email
-- `BACA_PESAN <ID_EMAIL>` - Membaca email
-- `LANJUT` - Melihat halaman berikutnya
-- `SEBELUM` - Melihat halaman sebelumnya
-
-### 4. Balas Email
+- `INBOX` - Mengakses kotak masuk
+- `BACA_PESAN <EMAIL_ID>` - Membaca email tertentu
 - `BALAS_PESAN <EMAIL_ID>` - Membalas email
 
-### 5. Status & Notifikasi
-- `STATUS_KEPENTINGAN` - Melihat status interaksi antar pengguna
+### Perintah Sistem
+- `SAVE` - Menyimpan keadaan saat ini
+- `LOAD` - Memuat keadaan tersimpan
 
-### 6. Save & Load
-- `SAVE` - Menyimpan kondisi program
-- `LOAD` - Memuat kondisi program
+## 🏗️ Struktur Proyek
+```
+.
+├── bin/                    # Berkas binary hasil kompilasi
+├── config/                # Berkas konfigurasi
+├── doc/                    # Dokumentasi
+├── src/
+│   ├── modules/           # Modul inti
+│   │   ├── ADT/          # Tipe Data Abstrak
+│   │   └── ...
+│   ├── features/         # Fitur utama
+│   └── main.c            # Titik masuk program
+├── Makefile              # Konfigurasi build
+└── README.md
+```
 
-## 🎯 Fitur Bonus (Yang 'kalo sempet' dikerjakan)
+## 📚 ADT yang Digunakan
 
-### 1. Starred Email
-- `STAR [EmailID]` - Menandai email sebagai penting
-- `UNSTAR [EmailID]` - Menghapus tanda penting
-- `DAFTAR_STARRED` - Melihat daftar email penting
+1. **ADT Datetime (ADT Sederhana)**
+   - Menangani operasi timestamp dan waktu
+   - Implementasi:
+     - Tipe bentukan berisi tahun, bulan, tanggal, jam, menit, detik
+     - Operasi dasar: pembuatan, pengaturan, dan pembacaan komponen waktu
+     - Fitur konversi format dan perbandingan waktu
+   - Digunakan dalam:
+     - Pencatatan waktu pengiriman email
+     - Pengurutan email berdasarkan waktu
+     - Manajemen notifikasi berbasis waktu
 
-### 2. Mailing List
-- `BUAT_GROUP` - Membuat grup email
-- `DAFTAR_GROUP` - Melihat daftar grup
-- `BROADCAST [GroupID]` - Mengirim email ke grup
+2. **ADT List dengan Struktur Data Array Statik**
+   - Implementasi menggunakan array dengan ukuran tetap
+   - Komponen:
+     - Array penampung elemen dengan kapasitas maksimal tetap
+     - Jumlah elemen efektif yang tersimpan
+   - Digunakan untuk:
+     - Manajemen daftar pengguna (maksimal 20 pengguna)
+     - Penyimpanan data yang memiliki batas maksimal tetap
 
-## 🛠️ Cara Kompilasi
-Program wajib dapat dikompilasi menggunakan Makefile pada sistem UNIX. Untuk Windows, gunakan WSL.
+3. **ADT List dengan Struktur Data Array Dinamik**
+   - Implementasi menggunakan array dengan alokasi dinamis
+   - Fitur:
+     - Kapasitas dapat bertambah sesuai kebutuhan
+     - Alokasi dan dealokasi memori secara dinamis
+   - Digunakan dalam:
+     - Pengelolaan daftar email
+     - Penyimpanan data yang ukurannya tidak dapat diprediksi
 
-## ⚠️ Batasan Program
-Program hanya diperbolehkan menggunakan pustaka eksternal berikut:
-- Math
-- Stdio
-- Stdlib
-- Time
-- Sys/stat
+4. **ADT Matriks**
+   - Implementasi matriks 2 dimensi untuk status kepentingan
+   - Karakteristik:
+     - Ukuran maksimal ROW_CAP × COL_CAP
+     - Indeks efektif disesuaikan dengan jumlah pengguna
+   - Digunakan untuk:
+     - Pelacakan frekuensi interaksi antar pengguna
+     - Penentuan tingkat kepentingan pesan
+
+5. **Mesin Karakter dan Mesin Kata**
+   - Mesin Karakter:
+     - Membaca input per karakter
+     - Menangani input/output dari terminal dan file
+   - Mesin Kata:
+     - Membaca input per kata dengan delimiter
+     - Memproses perintah dan input pengguna
+   - Digunakan dalam:
+     - Pembacaan perintah
+     - Pemrosesan input/output
+     - Manajemen berkas konfigurasi
+
+6. **ADT Stack**
+   - Implementasi struktur data LIFO (Last In First Out)
+   - Operasi utama:
+     - Push: menambah elemen di top
+     - Pop: mengambil elemen dari top
+     - Peek: melihat elemen top tanpa menghapus
+   - Digunakan dalam:
+     - Fitur undo/redo pada draft email
+     - Penyimpanan riwayat perubahan draft
+
+7. **ADT Priority Queue (ADT Queue)**
+   - Implementasi antrian dengan prioritas
+   - Karakteristik:
+     - Elemen dengan prioritas lebih tinggi diproses lebih dulu
+     - Menggunakan array siklik untuk efisiensi memori
+   - Digunakan untuk:
+     - Sistem notifikasi dengan prioritas
+     - Manajemen pesan berdasarkan tingkat kepentingan
+
+8. **ADT Tree**
+   - Implementasi struktur data hierarkis
+   - Komponen:
+     - Node berisi informasi email
+     - Pointer ke child (balasan) dan sibling (balasan setingkat)
+   - Digunakan dalam:
+     - Manajemen thread email (email beserta balasan-balasannya)
+     - Pelacakan hubungan antar email
+     - Visualisasi rantai balasan email
+
+## 👥 Tim Pengembang
+#### Amira Izani (13523143)
+#### Andri Nurdianto (13523145)
+#### Frederiko Eldad Mugiyono (13523147)
+#### M. Abizzar Gamadrian (13523155)
+#### Hasri Fayadh Muqaffa (13523156)
+
+## 📄 Lisensi
+Proyek ini merupakan bagian dari mata kuliah IF2110 Algoritma dan Struktur Data di ITB.
