@@ -194,7 +194,7 @@ void handleInboxCommand()
             char emailIdStr[10];
             cutWord(emailIdWord, emailIdStr);
             int emailId = atoi(emailIdStr);
-            ReadEmail(&userInbox, emailId, emailThread, &importanceMatrix, userList, &notifManager);
+            ReadEmail(&userInbox, emailId, emailThread, &importanceMatrix, userList, &notifManager, &emailList);
         }
         // Ini belom ke-handle
         else if (wordStringCompare(command, "BALAS_PESAN"))

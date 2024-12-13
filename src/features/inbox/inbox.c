@@ -109,7 +109,7 @@ void DisplayInbox(Inbox *inbox, ListPengguna l)
     printf("[---------------------------------------------------------------------]\n");
 }
 
-void ReadEmail(Inbox *inbox, int emailId, Tree emailThread, Matrix *importanceMatrix, ListPengguna l, NotificationManager *nm)
+void ReadEmail(Inbox *inbox, int emailId, Tree emailThread, Matrix *importanceMatrix, ListPengguna l, NotificationManager *nm, ListDinEmail *le)
 {
     if (!validateEmailId(emailId, inbox))
     {
@@ -133,7 +133,7 @@ void ReadEmail(Inbox *inbox, int emailId, Tree emailThread, Matrix *importanceMa
         return;
     }
 
-    // Display header
+    // Tampilkan header
     printf("[----------------------------[ Baca Pesan ]---------------------------]\n");
     printf("| Inbox ID: EMAIL%03d                                                  |\n", email->id);
     printf("| Subject: %-52s|\n", email->subject);
@@ -150,13 +150,13 @@ void ReadEmail(Inbox *inbox, int emailId, Tree emailThread, Matrix *importanceMa
     printf("                                       |\n");
     printf("[---------------------------------------------------------------------]\n");
 
-    // Display thread history jika ada
+    // Tampilkan history thread jika ada
     if (email->replyToId != EMAIL_MARK && emailThread != NULL)
     {
         displayEmailThread(emailThread, email->id);
     }
 
-    // Display body
+    // Tampilkan body
     printf("%s\n", email->body);
     printf("[---------------------------------------------------------------------]\n");
 
@@ -164,6 +164,16 @@ void ReadEmail(Inbox *inbox, int emailId, Tree emailThread, Matrix *importanceMa
     if (!email->isRead)
     {
         email->isRead = true;
+
+        // Update isRead pada global email list
+        for (int i = 0; i < le->neff; i++)
+        {
+            if (le->buffer[i].id == emailId)
+            {
+                le->buffer[i].isRead = true;
+                break;
+            }
+        }
 
         // Hapus notifikasi untuk email yang dibaca
         Notifikasi *userNotif = getUserNotifications(nm, currentUser->id);
