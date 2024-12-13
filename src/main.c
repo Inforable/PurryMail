@@ -451,8 +451,23 @@ int main()
             else if (wordStringCompare(command, "LOAD"))
             {
                 system(CLEAR_SCREEN);
-                PurryMailDisplay();
-                printf("Ini Load\n");
+                {
+                    initializeSystem(); // Reset state supaya gak ketimpa gan
+                    printf("\nMasukkan nama folder yang hendak dimuat.\n");
+                    Word folderWord = ReadWord();
+                    char loadFolder[100];
+                    cutWord(folderWord, loadFolder);
+
+                    if (!isExist(loadFolder))
+                    {
+                        printf("\nTidak ada folder yang dimaksud!\n");
+                        continue;
+                    }
+
+                    loadAll(loadFolder, &userList, &emailList, &emailThread, &importanceMatrix,
+                            &notifManager, &paginationSize, &importanceThreshold);
+                    printf("\nPemuatan selesai!\n");
+                }
             }
             else if (wordStringCompare(command, "SAVE"))
             {
@@ -561,6 +576,7 @@ int main()
                 }
                 else
                 {
+                    initializeSystem(); // Reset state supaya gak ketimpa gan
                     printf("\nMasukkan nama folder yang hendak dimuat.\n");
                     Word folderWord = ReadWord();
                     char loadFolder[100];
