@@ -585,7 +585,7 @@ int main()
             }
         } else {
             printf("Menu yang dapat digunakan:\n");
-            printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. DRAFT EMAIL\n5. INBOX\n6. BALAS PESAN\n7. STATUS KEPENTINGAN\n8. LOAD\n9. SAVE\n10. QUIT\n");
+            printf("1. REGISTER\n2. LOGIN\n3. LOGOUT\n4. BUAT DRAFT\n5. INBOX\n6. STATUS KEPENTINGAN\n7. LOAD\n8. SAVE\n9. QUIT\n");
             printf(">> ");
             command = ReadWord();
             if (wordStringCompare(command, "REGISTER"))
