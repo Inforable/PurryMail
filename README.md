@@ -166,10 +166,15 @@ make run
 
 ## 👥 Tim Pengembang
 #### Amira Izani (13523143)
+Menulis Laporan Bab 1 dan 3
 #### Andri Nurdianto (13523145)
+Main, Draft, Email, Laporan Bab 1, 2, 3, 4, 6, 7, 8, 9, Notulen
 #### Frederiko Eldad Mugiyono (13523147)
+Inisialisasi, Main, ADT, Save, Load, Config
 #### M. Abizzar Gamadrian (13523155)
+Main, ADT, Reply, Draft, Inbox, Notifikasi, Laporan Bab 9, README
 #### Hasri Fayadh Muqaffa (13523156)
+Laporan Bab 1 dan 4, Reply, Main, ADT, Notifikasi, Status Kepentingan
 
 ## 📄 Lisensi
 Proyek ini merupakan bagian dari mata kuliah IF2110 Algoritma dan Struktur Data di ITB.
