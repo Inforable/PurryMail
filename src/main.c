@@ -451,6 +451,7 @@ int main()
             else if (wordStringCompare(command, "LOAD"))
             {
                 system(CLEAR_SCREEN);
+                PurryMailDisplay();
                 {
                     initializeSystem(); // Reset state supaya gak ketimpa gan
                     printf("\nMasukkan nama folder yang hendak dimuat.\n");
