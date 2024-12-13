@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 #include "email.h"
 #include "../Draft/draft.h"
 #include "../Tree/tree.h"
@@ -475,6 +474,31 @@ void removeEmailNotification(Notifikasi *notif, int emailId)
     }
 }
 
+void intToStrWithZeroPadding(int value, char *str, int length)
+{
+    for (int i = length - 1; i >= 0; i--)
+    {
+        str[i] = '0' + (value % 10);
+        value /= 10;
+    }
+    str[length] = '\0';
+}
+
+void formatTime(struct tm *timeinfo, char *timeStr)
+{
+    char year[5], month[3], day[3], hour[3], minute[3], second[3];
+
+    intToStrWithZeroPadding(timeinfo->tm_year + 1900, year, 4);
+    intToStrWithZeroPadding(timeinfo->tm_mon + 1, month, 2);
+    intToStrWithZeroPadding(timeinfo->tm_mday, day, 2);
+    intToStrWithZeroPadding(timeinfo->tm_hour, hour, 2);
+    intToStrWithZeroPadding(timeinfo->tm_min, minute, 2);
+    intToStrWithZeroPadding(timeinfo->tm_sec, second, 2);
+
+    // Gabungkan semua bagian menjadi satu string
+    sprintf(timeStr, "%s-%s-%s %s:%s:%s", year, month, day, hour, minute, second);
+}
+
 void displayUnreadNotifications(Notifikasi notif, int importanceThreshold)
 {
     if (isNotifikasiEmpty(notif))
@@ -492,11 +516,11 @@ void displayUnreadNotifications(Notifikasi notif, int importanceThreshold)
         Notification currentNotif;
         dequeueNotifikasi(&tempNotif, &currentNotif);
 
-        // PERBAIKAN: Gunakan timestamp dari notifikasi, bukan waktu sekarang
+        // Gunakan timestamp dari notifikasi
         time_t timestamp = currentNotif.time; // Langsung gunakan time dari notifikasi
         struct tm *timeinfo = localtime(&timestamp);
         char timeStr[20];
-        strftime(timeStr, sizeof(timeStr), "%Y-%m-%d %H:%M:%S", timeinfo);
+        formatTime(timeinfo, timeStr);
 
         // Tampilkan notifikasi
         printf("%s %s%s\n",

@@ -175,5 +175,9 @@ boolean sendEmailWithNotification(ListDinEmail *l, Email draft, Matrix *importan
 
 void removeEmailNotification(Notifikasi *notif, int emailId);
 
+void intToStrWithZeroPadding(int value, char *str, int length);
+
+void formatTime(struct tm *timeinfo, char *timeStr);
+
 void displayUnreadNotifications(Notifikasi notif,int importanceThreshold);
 #endif
