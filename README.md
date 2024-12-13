@@ -178,3 +178,5 @@ Laporan Bab 1 dan 4, Reply, Main, ADT, Notifikasi, Status Kepentingan
 
 ## 📄 Lisensi
 Proyek ini merupakan bagian dari mata kuliah IF2110 Algoritma dan Struktur Data di ITB.
+
+## STATUS PENGERJAAN: SELESAI
