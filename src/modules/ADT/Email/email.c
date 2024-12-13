@@ -249,27 +249,25 @@ void generateEmailId(Email *email, ListDinEmail *l)
 
     email->id = nextId++;
 }
-int getEmailDepth(char *subject)
+int getEmailDepth(Tree t, int emailId)
 {
-    int depth = 0;
-    // Format: "Re[X]: Subject"
-    if (stringNCompare(subject, "Re[", 3))
-    {
-        // Cari angka setelah "Re["
-        int i = 3; // posisi setelah "Re["
-        int num = 0;
+    Address emailNode = findEmailNode(t, emailId);
+    if (emailNode == NULL)
+        return 0;
 
-        // Baca angka sampai bertemu ']'
-        while (subject[i] != ']' && subject[i] != '\0')
-        {
-            if (subject[i] >= '0' && subject[i] <= '9')
-            {
-                num = num * 10 + (subject[i] - '0');
-            }
-            i++;
-        }
-        depth = num;
+    int depth = 1;
+    Address current = emailNode;
+
+    // Traverse up the tree until root
+    while (current->info.replyToId != EMAIL_MARK)
+    {
+        Address parent = findEmailNode(t, current->info.replyToId);
+        if (parent == NULL)
+            break;
+        depth++;
+        current = parent;
     }
+
     return depth;
 }
 
@@ -359,24 +357,7 @@ int calculateReplyDepth(Tree t, int emailId)
 
 void formatReplySubject(char *subject, int depth)
 {
-    char temp[MAX_SUBJECT_LENGTH];
-    stringCopy(temp, subject);
-
-    // If the subject is already a reply, extract the original subject
-    if (stringNCompare(temp, "Re[", 3))
-    {
-        // Find the original subject after ": "
-        char *originalSubject = strstr(temp, ": ");
-        if (originalSubject != NULL)
-        {
-            originalSubject += 2; // Skip ": "
-            sprintf(subject, "Re[%d]: %s", depth, originalSubject);
-            return;
-        }
-    }
-
-    // If it's a new reply
-    sprintf(subject, "Re[%d]: %s", depth, temp);
+    sprintf(subject, "Re[%d]: Subyek%d", depth, depth);
 }
 
 /* *** NOTIFICATION RELATED FUNCTIONS *** */

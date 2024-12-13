@@ -667,10 +667,13 @@ boolean sendDraftWithNotification(Draft *d, ListDinEmail *emails,
     return true;
 }
 
-boolean createReplyDraftWithNotification(Draft *d, ListDinEmail *emails,
-                                         int originalEmailId, int senderId, Matrix *importanceMatrix, NotificationManager *nm)
+boolean isReplySubject(char *subject)
 {
+    return stringNCompare(subject, "Re[", 3);
+}
 
+boolean createReplyDraftWithNotification(Draft *d, ListDinEmail *emails, int originalEmailId, int senderId, Matrix *importanceMatrix, NotificationManager *nm, Tree emailThread)
+{
     if (isDraftActive(*d))
     {
         printf("\nMaaf, sudah ada draft terbuat! Silahkan finalisasi draft yang sudah dibuat.\n");
@@ -698,17 +701,24 @@ boolean createReplyDraftWithNotification(Draft *d, ListDinEmail *emails,
     CreateDraft(d);
     d->content.senderId = senderId;
     d->content.recipientId = originalEmail->senderId;
-    d->content.ccRecipientId = EMAIL_MARK; // CC perlu diisi manual
+    d->content.ccRecipientId = EMAIL_MARK; // CC diisi nanti oleh pengguna
     d->content.replyToId = originalEmailId;
 
     // Format subject untuk reply
-    char replySubject[MAX_SUBJECT_LENGTH];
-    int depth = getEmailDepth(originalEmail->subject);
-    formatReplySubject(replySubject, depth + 1);
+    int depth = getEmailDepth(emailThread, originalEmailId) + 1;
+    char replySubject[MAX_SUBJECT_LENGTH + 20]; // Tambahkan buffer untuk "Re[i]: "
+    if (isReplySubject(originalEmail->subject))
+    {
+        sprintf(replySubject, "Re[%d]: %s", depth, originalEmail->subject + 6); // Skip "Re[i]: "
+    }
+    else
+    {
+        sprintf(replySubject, "Re[%d]: %s", depth, originalEmail->subject);
+    }
     stringCopy(d->content.subject, replySubject);
 
-    // Set importance awal berdasarkan importance email original
-    d->content.importance = originalEmail->importance;
+    // Isi body kosong, nanti diisi oleh pengguna
+    d->content.body[0] = '\0';
 
     d->isActive = true;
     Push(&d->undoStack, d->content);

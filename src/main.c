@@ -100,6 +100,69 @@ void handleDraftCommand()
     }
 }
 
+void handleReplyInput(Draft *draft, ListPengguna userList, Tree emailThread)
+{
+    printf("Masukkan Email Penerima: ");
+    Word recipientEmail = ReadWord();
+
+    printf("Masukkan Penerima CC: ");
+    Word ccEmail = ReadWord();
+
+    // Set subject secara otomatis
+    int depth = getEmailDepth(emailThread, draft->content.replyToId) + 1;
+    char subjectStr[MAX_SUBJECT_LENGTH + 20]; // Tambahkan buffer untuk "Re[i]: "
+    sprintf(subjectStr, "Re[%d]: %s", depth, draft->content.subject);
+    stringCopy(draft->content.subject, subjectStr);
+    printf("Subjek: %s\n", draft->content.subject);
+
+    printf("Masukkan Body:\n");
+    Word body = ReadWord();
+
+    // Validasi dan set penerima
+    if (isValidDraftRecipient(userList, recipientEmail))
+    {
+        char recipientStr[255];
+        cutWord(recipientEmail, recipientStr);
+        int recipientId;
+        boolean emailExists;
+        findEmailID(recipientEmail, &userList, &recipientId, &emailExists);
+        draft->content.recipientId = recipientId;
+    }
+    else
+    {
+        printf("Penerima tidak valid.\n");
+        return;
+    }
+
+    // Validasi dan set CC jika ada
+    if (ccEmail.Length > 0)
+    {
+        if (isValidDraftCc(userList, ccEmail))
+        {
+            char ccStr[255];
+            cutWord(ccEmail, ccStr);
+            int ccId;
+            boolean emailExists;
+            findEmailID(ccEmail, &userList, &ccId, &emailExists);
+            draft->content.ccRecipientId = ccId;
+        }
+        else
+        {
+            printf("Penerima CC tidak valid.\n");
+            return;
+        }
+    }
+    else
+    {
+        draft->content.ccRecipientId = EMAIL_MARK;
+    }
+
+    // Set body
+    char bodyStr[MAX_BODY_LENGTH];
+    cutWord(body, bodyStr);
+    stringCopy(draft->content.body, bodyStr);
+}
+
 void handleDraftMenu()
 {
     boolean inDraftMode = true;
@@ -210,13 +273,27 @@ void handleInboxCommand()
             cutWord(emailIdWord, emailIdStr);
             int emailId = atoi(emailIdStr);
 
-            if (createReplyDraftWithNotification(&currentDraft, &emailList, emailId, currentUser->id,
-                                                 &importanceMatrix, &notifManager))
+            if (createReplyDraftWithNotification(&currentDraft, &emailList, emailId, currentUser->id, &importanceMatrix, &notifManager, emailThread))
             {
-                handleDraftMenu();
+                // Langsung minta input dari pengguna
+                handleReplyInput(&currentDraft, userList, emailThread);
+                // Kirim draft
+                if (sendDraftWithNotification(&currentDraft, &emailList, &importanceMatrix, &notifManager))
+                {
+                    printf("\nDraft Email berhasil dikirim!\n");
+                    // Reset draft
+                    CreateDraft(&currentDraft);
+                }
+                else
+                {
+                    printf("Gagal mengirim email.\n");
+                }
+            }
+            else
+            {
+                printf("Gagal membuat draft balasan.\n");
             }
         }
-
         else if (wordStringCompare(command, "LANJUT"))
         {
             system(CLEAR_SCREEN);

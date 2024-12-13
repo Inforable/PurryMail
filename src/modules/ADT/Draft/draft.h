@@ -104,8 +104,9 @@ boolean sendDraftWithNotification(Draft *d, ListDinEmail *emails,
         - Mengembalikan true jika berhasil */
 
 /* *** OPERASI REPLY DENGAN NOTIFIKASI *** */
-boolean createReplyDraftWithNotification(Draft *d, ListDinEmail *emails,
-                                         int originalEmailId, int senderId, Matrix *importanceMatrix, NotificationManager *nm);
+boolean isReplySubject(char *subject);
+
+boolean createReplyDraftWithNotification(Draft *d, ListDinEmail *emails, int originalEmailId, int senderId, Matrix *importanceMatrix, NotificationManager *nm, Tree emailThread);
 /* Membuat draft balasan dengan persiapan notifikasi
    I.S. d terdefinisi, emails terdefinisi, originalEmailId valid
    F.S. Draft balasan dibuat dengan format yang sesuai dan persiapan notifikasi */

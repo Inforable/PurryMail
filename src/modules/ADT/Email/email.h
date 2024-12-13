@@ -107,7 +107,7 @@ void formatReplySubject(char *subject, int depth);
    I.S. subject terdefinisi, depth >= 1
    F.S. subject terformat menjadi "Re[depth]: <subject awal>" */
 
-int getEmailDepth(char *subject);
+int getEmailDepth(Tree t, int emailId);
 /* Mendapatkan kedalaman balasan dari subject
    Mengembalikan:
    - 0 jika bukan email balasan

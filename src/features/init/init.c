@@ -57,7 +57,7 @@ void readUmumConfig(char *filename, int *pagination, int *importanceThreshold)
     ADVWORD(true);
     *importanceThreshold = wordToInt(currentWord);
     ADVWORD(true);
-    printf("Config umum berhasil dibaca\n");
+    // printf("Config umum berhasil dibaca\n");
 }
 
 void readPenggunaConfig(char *filename, ListPengguna *l)
@@ -81,7 +81,7 @@ void readPenggunaConfig(char *filename, ListPengguna *l)
         cutWord(currentWord, l->contents[i].password);
     }
     ADVWORD(true);
-    printf("Config pengguna berhasil dibaca\n");
+    // printf("Config pengguna berhasil dibaca\n");
 }
 
 void readEmailConfig(char *filename, ListDinEmail *le, Tree *emailThread)
@@ -136,7 +136,7 @@ void readEmailConfig(char *filename, ListDinEmail *le, Tree *emailThread)
         // addReply(emailThread, email, email.replyToId);
     }
     ADVWORD(true);
-    printf("Config email berhasil dibaca\n");
+    // printf("Config email berhasil dibaca\n");
 }
 
 /* Config Saving Functions */
@@ -150,7 +150,7 @@ void saveUmumConfig(char *filename, int pagination, int importanceThreshold)
     }
     fprintf(file, "%d\n%d", pagination, importanceThreshold);
     fclose(file);
-    printf("Config umum berhasil disimpan\n");
+    // printf("Config umum berhasil disimpan\n");
 }
 
 void savePenggunaConfig(char *filename, ListPengguna l)
@@ -179,7 +179,7 @@ void savePenggunaConfig(char *filename, ListPengguna l)
     }
 
     fclose(file);
-    printf("Config pengguna berhasil disimpan\n");
+    // printf("Config pengguna berhasil disimpan\n");
 }
 
 void saveEmailConfig(char *filename, ListDinEmail le, Tree emailThread)
@@ -232,7 +232,7 @@ void saveEmailConfig(char *filename, ListDinEmail le, Tree emailThread)
     }
 
     fclose(file);
-    printf("Config email berhasil disimpan\n");
+    // printf("Config email berhasil disimpan\n");
 }
 
 /* File System Functions */
